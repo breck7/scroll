@@ -25,6 +25,13 @@ css
  tr[hidden] { display:none; }
  svg { max-width:100%; height:auto; }
  @media(max-width:760px) { .metrics{grid-template-columns:repeat(3,1fr)} body{padding:32px 14px 60px} }
+ .about { margin-top:56px; padding-top:32px; border-top:1px solid var(--line); }
+ .about h2 { margin:0 0 12px; font-size:1.35rem; letter-spacing:-.03em; }
+ .about p { max-width:650px; margin:0 0 14px; color:var(--muted); font-size:1.05rem; line-height:1.55; }
+ .about a { color:var(--accent); }
+ .codeWithHeader { max-width:650px; margin:0 0 14px; }
+ .codeHeader { margin:0 0 8px; color:var(--muted); font-size:.72rem; text-transform:uppercase; letter-spacing:.07em; }
+ .scrollCodeBlock { display:block; max-width:650px; margin:0; padding:16px 18px; border:1px solid var(--line); border-radius:14px; background:white; overflow:auto; white-space:pre; font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--ink); }
 
 div
  class hero
@@ -70,3 +77,26 @@ script
  }
  input.addEventListener("input", applyFilter)
  applyFilter()
+
+div
+ class about
+ h2 What is a ScrollSet?
+ p A ScrollSet is a plain text database written in Scroll. Parsers define the schema: the measures (columns) and their types. Concepts (rows) begin with an id line. Each line after that is a measurement — a measure name and a value. You can add comments and notes under any line; they stay in the source and are stripped when the data is compiled.
+ p A buildConcepts command compiles the set to CSV, TSV, and JSON (and JS). This page is built from points.scroll, which compiles to points.csv, points.tsv, points.json, and points.js. Types are preserved in the JSON. Schema, data, and documentation can live in one file (or several), so a ScrollSet is easy to read, share, and track in git.
+  link points.scroll points.scroll
+  link points.csv points.csv
+  link points.tsv points.tsv
+  link points.json points.json
+ p The table above is a small example: the speed of sound in different materials. The same pattern scales to large projects with thousands of concepts, such as PLDB.
+  link https://pldb.io PLDB
+ p A longer introduction is in the ScrollSets post.
+  link ../blog/scrollsets.html ScrollSets post
+
+codeWithHeader points.scroll
+ idParser
+  extends abstractIdParser
+ speedParser
+  extends abstractIntegerMeasureParser
+ id Air
+ speed 343
+ buildConcepts points.csv points.tsv points.json
