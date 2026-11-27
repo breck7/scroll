@@ -21,7 +21,14 @@ tr:last-child td { border-bottom:0; }
 tbody tr:hover { background:#f4f7f5; }
 tr[hidden] { display:none; }
 svg { max-width:100%; height:auto; }
-@media(max-width:760px) { .metrics{grid-template-columns:repeat(3,1fr)} body{padding:32px 14px 60px} }</style>
+@media(max-width:760px) { .metrics{grid-template-columns:repeat(3,1fr)} body{padding:32px 14px 60px} }
+.about { margin-top:56px; padding-top:32px; border-top:1px solid var(--line); }
+.about h2 { margin:0 0 12px; font-size:1.35rem; letter-spacing:-.03em; }
+.about p { max-width:650px; margin:0 0 14px; color:var(--muted); font-size:1.05rem; line-height:1.55; }
+.about a { color:var(--accent); }
+.codeWithHeader { max-width:650px; margin:0 0 14px; }
+.codeHeader { margin:0 0 8px; color:var(--muted); font-size:.72rem; text-transform:uppercase; letter-spacing:.07em; }
+.scrollCodeBlock { display:block; max-width:650px; margin:0; padding:16px 18px; border:1px solid var(--line); border-radius:14px; background:white; overflow:auto; white-space:pre; font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--ink); }</style>
 <div id="particle8" class="hero" class="hero"><h1 id="particle1" >ScrollSets Starter Page</h1>
 <p id="particle2" class="scrollParagraph">A text file can be your database.</p></div>
 <div id="particle10" class="toolbar" class="toolbar"><input id="search" type="search" placeholder="Search records…" autocomplete="off"  />
@@ -194,5 +201,17 @@ const applyFilter = () => {
 }
 input.addEventListener("input", applyFilter)
 applyFilter()</script>
+<div id="particle19" class="about" class="about"><h2 id="particle1" >What is a ScrollSet?</h2>
+<p id="particle2" class="scrollParagraph">A ScrollSet is a plain text database written in Scroll. Parsers define the schema: the measures (columns) and their types. Concepts (rows) begin with an id line. Each line after that is a measurement — a measure name and a value. You can add comments and notes under any line; they stay in the source and are stripped when the data is compiled.</p>
+<p id="particle3" class="scrollParagraph">A buildConcepts command compiles the set to CSV, TSV, and JSON (and JS). This page is built from <a href="points.scroll">points.scroll</a>, which compiles to <a href="points.csv">points.csv</a>, <a href="points.tsv">points.tsv</a>, <a href="points.json">points.json</a>, and points.js. Types are preserved in the JSON. Schema, data, and documentation can live in one file (or several), so a ScrollSet is easy to read, share, and track in git.</p>
+<p id="particle4" class="scrollParagraph">The table above is a small example: the speed of sound in different materials. The same pattern scales to large projects with thousands of concepts, such as <a href="https://pldb.io">PLDB</a>.</p>
+<p id="particle5" class="scrollParagraph">A longer introduction is in the <a href="../blog/scrollsets.html">ScrollSets post</a>.</p></div>
+<div class="codeWithHeader"><div class="codeHeader">points.scroll</div><code class="scrollCodeBlock">idParser
+ extends abstractIdParser
+speedParser
+ extends abstractIntegerMeasureParser
+id Air
+speed 343
+buildConcepts points.csv points.tsv points.json</code></div>
 </body>
 </html>

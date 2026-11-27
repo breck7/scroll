@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "marked": "^18.2.1",
+    "marked": "^18.3.0",
     "textile-js": "^2.1.1",
     "ya-bbcode": "^7.1.0"
   }
