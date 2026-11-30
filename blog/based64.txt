@@ -76,7 +76,7 @@ That's my photo, reduced to 64×64 pixels and compiled to Based64, a Base64 + AS
 Try Now
 =======
 
-Choose an image, GIF, video, or audio file. Edit the text and watch it change. Everything happens locally.
+Choose an image, GIF, video, or audio file, or paste an image. Edit the text and watch it change. Everything happens locally.
 
 based64Studio
 
