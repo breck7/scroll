@@ -197,13 +197,40 @@ i+++){tt{tttXttfff}tttjtXXXXXXUYap0XXUXXUXttttt/ttttttft}{{{ti!I
   const report = error => {
     status.textContent = error.message
   }
+  let file, revision = 0,
+    timer,
+    writtenHash = ""
+  const syncHash = () => {
+    const next = text.value ? "#" + encodeURIComponent(text.value) : ""
+    if (location.hash === next && !location.search) {
+      writtenHash = next
+      return
+    }
+    writtenHash = next
+    history.replaceState(null, "", location.pathname + next)
+  }
   const render = () => {
     const decoded = B.decode(text.value)
     result.innerHTML = B.html(text.value, false)
     status.textContent = `${decoded.width ? decoded.width + "×" + decoded.height + " · " : ""}${text.value.length.toLocaleString()} characters. Edit the text to change the result.`
+    syncHash()
   }
-  let file, revision = 0,
-    timer
+  const applyUrl = () => {
+    if (location.hash === writtenHash && !location.search.slice(1)) return
+    const encoded = location.hash.slice(1) || location.search.slice(1)
+    let source = ""
+    if (encoded) {
+      try {
+        source = decodeURIComponent(encoded)
+      } catch {
+        source = encoded
+      }
+    }
+    text.value = source
+    revision++
+    clearTimeout(timer)
+    render()
+  }
   text.oninput = () => {
     revision++
     clearTimeout(timer)
@@ -389,6 +416,8 @@ i+++){tt{tttXttfff}tttjtXXXXXXUYap0XXUXXUXttttt/ttttttft}{{{ti!I
     useFile(pasted)
   })
   for (const selector of [".edge", ".start", ".duration", ".fps"]) $(selector).onchange = encode
+  addEventListener("hashchange", applyUrl)
+  applyUrl()
 })(document.currentScript.previousElementSibling, (function() {
   // This class is also serialized into the studio: no Node-only dependencies.
   return class Based64 {
