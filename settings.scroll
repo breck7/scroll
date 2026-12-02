@@ -1,6 +1,7 @@
 baseUrl https://scroll.surf/
 editBaseUrl https://github.com/breck7/scroll/blob/main
 
+twitter @breckyunits
 metaTags
 .gazette.css
 .scroll.css
