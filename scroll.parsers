@@ -528,6 +528,7 @@
 
 
 
+
 assertionKindAtom
  enum includes excludes equals
  paint constant
@@ -2828,6 +2829,14 @@ inlineMarkupsParser
     // Disable * for bold
    _ u
     // Make _ underline
+twitterParser
+ popularity 0.000001
+ cue twitter
+ catchAllAtomType stringAtom
+ description Twitter/X handle for the twitter:creator meta tag.
+ extends abstractTopLevelSingleMetaParser
+ example
+  twitter @breckyunits
 htmlLangParser
  atoms metaCommandAtom stringAtom
  // for the <html lang=""> tag. If not specified will be "en". See https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/lang
@@ -5584,6 +5593,9 @@ metaTagsParser
    const { title, description, canonicalUrl, gitRepo, scrollVersion, openGraphImage, keywords, filename } = root
    const rssFeedUrl = root.get("rssFeedUrl")
    const favicon = root.get("favicon")
+   let handle = (root.get("twitter") || "").trim()
+   if (handle && !handle.startsWith("@")) handle = "@" + handle
+   const twitterCreatorTag = handle ? `<meta name="twitter:creator" content="${handle}">` : ""
    const faviconTag = favicon ? `<link rel="icon" href="${favicon}">` : ""
    const keywordsTag = keywords ? `<meta name="keywords" content="${keywords}">` : ""
    const rssTag = rssFeedUrl ? `<link rel="alternate" type="application/rss+xml" title="${title}" href="${rssFeedUrl}">` : ""
@@ -5605,6 +5617,7 @@ metaTagsParser
    ${gitTag}
    ${rssTag}
    <meta name="twitter:card" content="summary_large_image">
+   ${twitterCreatorTag}
   </head>
   <body>`
   }
@@ -8078,7 +8091,7 @@ scrollParser
   }
   get scrollVersion() {
     // Keep in sync with package.json; checked by the scrollVersion test.
-    return "180.2.0"
+    return "180.3.0"
   }
   // Use the first paragraph for the description
   // todo: add a particle method version of get that gets you the first particle. (actulaly make get return array?)

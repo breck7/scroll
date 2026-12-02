@@ -1,7 +1,7 @@
 parserId,uses
-blankLineParser,1233
-versionParser,703
-newFeatureParser,690
+blankLineParser,1234
+versionParser,704
+newFeatureParser,693
 catchAllParagraphParser,313
 bugFixParser,277
 breakingChangeParser,248
@@ -26,6 +26,7 @@ baseUrlParser,14
 homeButtonParser,13
 scrollInlineCssParser,13
 metaTagsParser,13
+twitterParser,13
 editBaseUrlParser,13
 buildHtmlParser,13
 h1Parser,12

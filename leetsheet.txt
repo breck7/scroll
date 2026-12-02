@@ -239,6 +239,7 @@ thinColumns - Thin columns.
 title - Set title.
 toStamp - Print a directory to stamp with configurable filters.
 tr - HTML tag.
+twitter - Twitter/X handle for the twitter:creator meta tag.
 ul - HTML tag.
 useParserPool - Load a cached parser pool.
 video - Play video files.
@@ -258,4 +259,4 @@ Links - Try Scroll · r/WorldWideScroll · Parsers LeetSheet · Particles LeetSh
 Parser usage rankings
 A rough _estimate_ of the parser usage in Scroll. Not all parsers have stats available yet.
 
-Built with Scroll v180.2.0
+Built with Scroll v180.3.0

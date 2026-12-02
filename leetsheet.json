@@ -1359,6 +1359,12 @@
     "example": "tr\n td Cell 1"
   },
   {
+    "id": "twitter",
+    "description": "Twitter/X handle for the twitter:creator meta tag.",
+    "popularity": 1,
+    "example": "twitter @breckyunits"
+  },
+  {
     "id": "ul",
     "description": "HTML tag.",
     "popularity": 0,

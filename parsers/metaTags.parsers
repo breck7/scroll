@@ -1,3 +1,12 @@
+twitterParser
+ popularity 0.000001
+ cue twitter
+ catchAllAtomType stringAtom
+ description Twitter/X handle for the twitter:creator meta tag.
+ extends abstractTopLevelSingleMetaParser
+ example
+  twitter @breckyunits
+
 canonicalUrlParser
  description Override canonical URL.
  extends abstractUrlSettingParser
@@ -19,6 +28,9 @@ metaTagsParser
    const { title, description, canonicalUrl, gitRepo, scrollVersion, openGraphImage, keywords, filename } = root
    const rssFeedUrl = root.get("rssFeedUrl")
    const favicon = root.get("favicon")
+   let handle = (root.get("twitter") || "").trim()
+   if (handle && !handle.startsWith("@")) handle = "@" + handle
+   const twitterCreatorTag = handle ? `<meta name="twitter:creator" content="${handle}">` : ""
    const faviconTag = favicon ? `<link rel="icon" href="${favicon}">` : ""
    const keywordsTag = keywords ? `<meta name="keywords" content="${keywords}">` : ""
    const rssTag = rssFeedUrl ? `<link rel="alternate" type="application/rss+xml" title="${title}" href="${rssFeedUrl}">` : ""
@@ -40,6 +52,7 @@ metaTagsParser
    ${gitTag}
    ${rssTag}
    <meta name="twitter:card" content="summary_large_image">
+   ${twitterCreatorTag}
   </head>
   <body>`
   }

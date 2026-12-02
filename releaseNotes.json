@@ -1,5 +1,12 @@
 [
   {
+    "version": "180.3.0",
+    "releaseDate": "12/1/2026",
+    "bugFixes": 0,
+    "newFeatures": 3,
+    "breakingChanges": 0
+  },
+  {
     "version": "180.2.0",
     "releaseDate": "9/29/2026",
     "bugFixes": 0,

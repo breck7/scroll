@@ -419,6 +419,7 @@ thinColumns,,Thin columns.,369,,
 toStamp,,Print a directory to stamp with configurable filters.,0,,
 tr,,HTML tag.,0,"tr
 td Cell 1",
+twitter,,Twitter/X handle for the twitter:creator meta tag.,1,twitter @breckyunits,
 ul,,HTML tag.,0,"ul
 li A list",
 useParserPool,,Load a cached parser pool.,0,,

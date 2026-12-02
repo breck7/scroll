@@ -27,6 +27,14 @@ testParticles.scrollVersion = async areEqual => {
   areEqual(html.includes(`<meta name="generator" content="Scroll v${version}">`), true, "generator version matches package.json")
 }
 
+testParticles.twitterCreator = async areEqual => {
+  const html = await cli.scrollToHtml("twitter @breckyunits\nmetaTags")
+  areEqual(html.includes(`<meta name="twitter:creator" content="@breckyunits">`), true, "twitter setting emits twitter:creator in head")
+  const start = html.indexOf("<head")
+  const end = html.indexOf("</head>")
+  areEqual(start > -1 && end > start && html.slice(start, end).includes(`<meta name="twitter:creator" content="@breckyunits">`), true, "twitter:creator is inside <head>")
+}
+
 testParticles.nativeCheckoutElements = async areEqual => {
   for (const tag of ["small", "summary", "output", "b", "i", "dt", "dd", "noscript"]) {
     const html = await cli.scrollToHtml(`${tag} Example
