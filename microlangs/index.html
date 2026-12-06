@@ -1,90 +1,294 @@
 <!DOCTYPE html>
 <html lang="en">
-<body>
 <link rel="stylesheet" type="text/css" href=".gazette.css">
 <link rel="stylesheet" type="text/css" href=".scroll.css">
-<div class="scrollSection"><h1 id="particle8" class="printTitleParser"><a href="index.html">Scroll Microlangs</a></h1>
-</div>
-<div class="scrollColumns" style="column-width:65ch;column-count:1;max-width:65ch;">
-<p id="particle12" class="scrollParagraph"><span class="scrollDateline">December 6, 2026 — </span>A microlang is a tiny language for one job, written as a single <code class="scrollInlineCode">.parsers</code> file. You write the most minimal plain text you can, import the parsers, and Scroll compiles your text to a page (and sometimes CSV, TSV and JSON too).</p>
-<p id="particle14" class="scrollParagraph">To use one, add a line that imports the file to the top of a <code class="scrollInlineCode">.scroll</code> file, then run <code class="scrollInlineCode">scroll build</code> in that folder.</p>
-<div class="abstractDinkusParser"><span>*</span></div>
-<div class="scrollSection"><h1 id="particle18" class="scrollParagraph">Contacts</h1>
-<p id="particle19" class="scrollParagraph">Keep your family, friends and colleagues in one plain text file. Compiles to a searchable table, and to CSV, TSV and JSON.</p>
-</div>
-<code class="scrollCodeBlock">👤 Jill Smith
-phone +1 (555) 123-4562
-email jill@gmail.com
-birthday 1/23/80
-notes Daughter - Samantha.</code>
-<p id="particle23" class="scrollParagraph">Source: <code class="scrollInlineCode">contacts.parsers</code> (23 lines). A <code class="scrollInlineCode">👤</code> line starts a contact; every other line is a field.</p>
-<p id="particle24" class="scrollParagraph">Builds to: <code class="scrollInlineCode">buildHtml</code> writes <code class="scrollInlineCode">yourFile.html</code>; <code class="scrollInlineCode">buildConcepts contacts.csv contacts.json contacts.tsv</code> writes the data files.</p>
-<p id="particle25" class="scrollParagraph"><a href="../blog/contacts.html">Read the Contacts blog post</a>.</p>
-<div class="abstractDinkusParser"><span>*</span></div>
-<div class="scrollSection"><h1 id="particle29" class="scrollParagraph">Changes</h1>
-<p id="particle30" class="scrollParagraph">Write a change log as plain text. Compiles to a release notes page plus summary stats (bug fixes, new features and breaking changes per release).</p>
-</div>
-<code class="scrollCodeBlock">📦 0.1.1 7/1/2024
-🏥 fixed bug in command line app
-🎉 added command line app
-⚠️ BREAKING: renamed a setting
-🎨 tweaked the colors</code>
-<p id="particle34" class="scrollParagraph">Source: <code class="scrollInlineCode">changes.parsers</code> (70 lines). <code class="scrollInlineCode">📦</code> starts a release, <code class="scrollInlineCode">🏥</code> is a bug fix, <code class="scrollInlineCode">🎉</code> a new feature, <code class="scrollInlineCode">⚠️</code> a breaking change and <code class="scrollInlineCode">🎨</code> a style tweak.</p>
-<p id="particle35" class="scrollParagraph">Builds to: <code class="scrollInlineCode">buildHtml</code> writes <code class="scrollInlineCode">yourFile.html</code>; <code class="scrollInlineCode">buildConcepts releaseNotes.csv releaseNotes.json releaseNotes.tsv</code> writes the data files.</p>
-<p id="particle36" class="scrollParagraph"><a href="../releaseNotes.html">See it running on the Scroll release notes</a>.</p>
-<p id="particle37" class="scrollParagraph"><a href="../blog/changes.html">Read the Changes blog post</a>.</p>
-<div class="abstractDinkusParser"><span>*</span></div>
-<div class="scrollSection"><h1 id="particle41" class="scrollParagraph">Based64</h1>
-<p id="particle42" class="scrollParagraph">Intentionally lossy images, animations and audio, stored as readable text. The text is both the compressed file and a preview of it, so editing the text edits the media. <code class="scrollInlineCode">based64Studio</code> adds a drag-and-drop page that converts files for you.</p>
-</div>
-<code class="scrollCodeBlock">based64
- colors ddddccff 99aa99ff 333333ff
- ..""
- ,,~~
- ii++</code>
-<p id="particle46" class="scrollParagraph">Source: <code class="scrollInlineCode">based64.scroll</code> (a file of parsers, imported like any <code class="scrollInlineCode">.parsers</code> file). Cues: <code class="scrollInlineCode">based64</code> (with optional <code class="scrollInlineCode">image</code>, <code class="scrollInlineCode">animation</code> or <code class="scrollInlineCode">audio</code>), <code class="scrollInlineCode">colors</code>, <code class="scrollInlineCode">delay</code>, <code class="scrollInlineCode">rate</code> and <code class="scrollInlineCode">frame</code>. Add <code class="scrollInlineCode">based64Studio</code> on its own line to get the converter tool.</p>
-<p id="particle47" class="scrollParagraph">Builds to: an inline image, animation or audio player in <code class="scrollInlineCode">yourFile.html</code>. It has no build file of its own.</p>
-<p id="particle48" class="scrollParagraph"><a href="../blog/based64.html">Try it in the Based64 blog post</a>.</p>
-<div class="abstractDinkusParser"><span>*</span></div>
-<div class="scrollSection"><h1 id="particle52" class="scrollParagraph">Jeopardy</h1>
-<p id="particle53" class="scrollParagraph">A Jeopardy board with sounds and a 3-player scoreboard. Each <code class="scrollInlineCode">#</code> line is a category; each <code class="scrollInlineCode">A:</code> is a clue and the <code class="scrollInlineCode">Q:</code> after it is the response.</p>
-</div>
-<code class="scrollCodeBlock">jeopardy</code>
-<p id="particle58" class="scrollParagraph">Source: <code class="scrollInlineCode">jeopardy.parsers</code>. Example: <code class="scrollInlineCode">jeopardyTest.scroll</code>.</p>
-<p id="particle59" class="scrollParagraph">Builds to: <code class="scrollInlineCode">jeopardyTest.html</code> (set by the <code class="scrollInlineCode">permalink jeopardyTest.html</code> line in the example).</p>
-<p id="particle60" class="scrollParagraph"><a href="jeopardyTest.html">Play the Jeopardy example</a>.</p>
-<div class="abstractDinkusParser"><span>*</span></div>
-<div class="scrollSection"><h1 id="particle64" class="scrollParagraph">Wheel of Fortune</h1>
-<p id="particle65" class="scrollParagraph">A Wheel of Fortune game with a spinning wheel, letter board, sounds and a 3-player scoreboard. Each <code class="scrollInlineCode">#</code> line is a category; each line under it is a puzzle.</p>
-</div>
-<code class="scrollCodeBlock">wheelOfFortune</code>
-<p id="particle70" class="scrollParagraph">Source: <code class="scrollInlineCode">wheelOfFortune.parsers</code>. Example: <code class="scrollInlineCode">wheelOfFortuneTest.scroll</code>.</p>
-<p id="particle71" class="scrollParagraph">Builds to: <code class="scrollInlineCode">wheelOfFortuneTest.html</code>.</p>
-<p id="particle72" class="scrollParagraph"><a href="wheelOfFortuneTest.html">Play the Wheel of Fortune example</a>.</p>
-<div class="abstractDinkusParser"><span>*</span></div>
-<div class="scrollSection"><h1 id="particle76" class="scrollParagraph">Family Feud</h1>
-<p id="particle77" class="scrollParagraph">A Family Feud game with a flip-over survey board, strikes, two team scoreboards and sounds embedded as MP3s. Each <code class="scrollInlineCode">#</code> line is a survey question. The lines under it are its answers, written as points then answer or answer then points, top answer first. An optional <code class="scrollInlineCode">teams</code> line names the two teams.</p>
-</div>
-<code class="scrollCodeBlock">familyFeud
-teams The Kamas, The Nakamuras</code>
-<p id="particle82" class="scrollParagraph">Source: <code class="scrollInlineCode">familyFeud.parsers</code>. Example: <code class="scrollInlineCode">familyFeudExample.scroll</code>.</p>
-<p id="particle83" class="scrollParagraph">Builds to: <code class="scrollInlineCode">familyFeudExample.html</code> (set by the <code class="scrollInlineCode">permalink familyFeudExample.html</code> line in the example).</p>
-<p id="particle84" class="scrollParagraph">Keys: 1-8 reveal an answer, X strike, A or L award the bank to a team, R reveal all, left and right arrows change rounds, M mutes.</p>
-<p id="particle86" class="scrollParagraph"><a href="familyFeudExample.html">Play the Family Feud example</a>.</p>
-<div class="abstractDinkusParser"><span>*</span></div>
-<div class="scrollSection"><h1 id="particle90" class="scrollParagraph">Who Wants to Be a Millionaire</h1>
-<p id="particle91" class="scrollParagraph">A Who Wants to Be a Millionaire game with a money ladder, final answer lock-in, 3 lifelines and sounds. Each <code class="scrollInlineCode">#</code> line is a question; the 4 lines under it are the options, and a trailing <code class="scrollInlineCode">*</code> marks the correct one. An optional <code class="scrollInlineCode">prizes</code> line sets the money ladder, lowest to highest.</p>
-</div>
-<code class="scrollCodeBlock">millionaire</code>
-<p id="particle96" class="scrollParagraph">Source: <code class="scrollInlineCode">millionaire.parsers</code>. Example: <code class="scrollInlineCode">millionaireTest.scroll</code>.</p>
-<p id="particle97" class="scrollParagraph">Builds to: <code class="scrollInlineCode">millionaireTest.html</code>.</p>
-<p id="particle98" class="scrollParagraph"><a href="millionaireTest.html">Play the Millionaire example</a>.</p>
-<div class="abstractDinkusParser"><span>*</span></div>
-<div class="scrollSection"><h1 id="particle102" class="scrollParagraph">Building these pages</h1>
-</div>
-<p id="particle104" class="scrollParagraph">To build a page under a different name than <code class="scrollInlineCode">index.html</code>, add a <code class="scrollInlineCode">permalink</code> line to its <code class="scrollInlineCode">.scroll</code> file. This index is <code class="scrollInlineCode">permalink index.html</code>. The game examples build to <code class="scrollInlineCode">jeopardyTest.html</code>, <code class="scrollInlineCode">wheelOfFortuneTest.html</code>, <code class="scrollInlineCode">familyFeudExample.html</code> and <code class="scrollInlineCode">millionaireTest.html</code>.</p>
-<code class="scrollCodeBlock">cd microlangs
-scroll build</code>
+<head>
+ <meta charset="utf-8">
+ <title>Scroll Microlangs</title>
+ <script>/* This HTML was generated from readme.scroll by 📜 Scroll v180.3.0. https://scroll.surf */</script>
+ <style>@media print {.doNotPrint {display: none !important;}}</style>
+ <link rel="canonical" href="/index.html">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="Tiny languages for one job, written as plain text and compiled to a living page.">
+ 
+ <meta name="generator" content="Scroll v180.3.0">
+ <meta property="og:title" content="Scroll Microlangs">
+ <meta property="og:description" content="Tiny languages for one job, written as plain text and compiled to a living page.">
+ <meta property="og:image" content="">
+ 
+ <link rel="source" type="application/git" title="Source Code Repository" href="readme.scroll">
+ 
+ <meta name="twitter:card" content="summary_large_image">
+ 
+</head>
+<body>
+<style>
+:root {
+  --ml-bg: #f3eee4;
+  --ml-ink: #161410;
+  --ml-muted: #5a544a;
+  --ml-paper: #fffcf7;
+  --ml-line: rgba(22, 20, 16, 0.14);
+  --ml-accent: #0b4aa2;
+  --ml-try: #c2410c;
+  --ml-try-ink: #fffaf5;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  background: var(--ml-bg) !important;
+  color: var(--ml-ink);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  hyphens: none;
+}
+body {
+  font-family: var(--scrollFontPrimary), Georgia, serif;
+}
+.ml-shell {
+  width: 100%;
+}
+.ml-hero {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem 1.1rem;
+  flex-wrap: wrap;
+  padding: 0 0 0.35rem;
+}
+.ml-hero h1 {
+  font-size: 1.28rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0;
+  font-weight: 700;
+}
+.ml-lede {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--ml-muted);
+  max-width: 46rem;
+}
+.ml-lede code, .ml-footer code, .ml-info code {
+  font-family: var(--scrollFontMono), monospace;
+  font-size: 0.92em;
+}
+.ml-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.ml-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--ml-paper);
+  border: 1px solid var(--ml-line);
+  border-radius: 10px;
+  padding: 7px 8px 8px;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset;
+  overflow: hidden;
+}
+.ml-tile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  min-height: 1.4rem;
+}
+.ml-tile h2 {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ml-actions {
+  display: flex;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+a.ml-try, a.ml-open {
+  font-family: var(--scrollFontUi), "Helvetica Neue", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 650;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 0.16rem 0.5rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+a.ml-try {
+  background: var(--ml-try);
+  color: var(--ml-try-ink) !important;
+}
+a.ml-try:hover { filter: brightness(1.08); }
+a.ml-open {
+  color: var(--ml-accent) !important;
+  border: 1px solid var(--ml-line);
+  background: transparent;
+}
+a.ml-open:hover { border-color: var(--ml-accent); }
+.ml-one {
+  margin: 0.15rem 0 0.35rem;
+  font-size: 0.7rem;
+  line-height: 1.25;
+  color: var(--ml-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ml-thumb {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 7rem;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #111;
+  pointer-events: none;
+}
+.ml-thumb iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% / 0.34);
+  height: calc(100% / 0.34);
+  transform: scale(0.34);
+  transform-origin: top left;
+  border: 0;
+  pointer-events: none;
+  background: #fff;
+}
+.ml-info {
+  display: none;
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  max-height: 70%;
+  overflow: auto;
+  background: rgba(255,252,247,0.96);
+  border: 1px solid var(--ml-line);
+  border-radius: 8px;
+  padding: 0.45rem 0.55rem;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: var(--ml-ink);
+  z-index: 2;
+  box-shadow: 0 8px 24px rgba(22,20,16,0.12);
+}
+.ml-info p { margin: 0 0 0.35rem; }
+.ml-info p:last-child { margin: 0; }
+.ml-tile:hover .ml-info,
+.ml-tile:focus-within .ml-info { display: block; }
+.ml-footer {
+  font-family: var(--scrollFontUi), "Helvetica Neue", sans-serif;
+  font-size: 0.68rem;
+  color: var(--ml-muted);
+  margin: 0.35rem 0 0;
+  line-height: 1.3;
+}
+@media (min-width: 900px) {
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+  body {
+    height: 100vh;
+    height: 100dvh;
+  }
+  .ml-shell {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px 6px;
+  }
+  .ml-hero, .ml-footer { flex: 0 0 auto; }
+  .ml-grid {
+    flex: 1 1 auto;
+    grid-template-rows: 1fr 1fr;
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+@media (max-width: 899px) {
+  html, body { overflow: auto; height: auto; }
+  .ml-shell { padding: 12px 12px 2rem; }
+  .ml-grid { grid-template-columns: 1fr; gap: 12px; }
+  .ml-thumb { height: 200px; flex: none; }
+  .ml-one { white-space: normal; }
+  .ml-info {
+    display: block;
+    position: static;
+    max-height: none;
+    margin-top: 0.45rem;
+    box-shadow: none;
+  }
+  .ml-hero { padding-bottom: 0.6rem; }
+  .ml-hero h1 { font-size: 1.8rem; }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  .ml-hero h1 { font-size: 1.12rem; }
+  .ml-lede, .ml-one, .ml-footer { font-size: 0.65rem; }
+  .ml-tile { padding: 5px 6px 6px; border-radius: 8px; }
+  .ml-grid { gap: 6px; }
+  .ml-shell { padding: 6px 8px 4px; }
+}
+</style>
+
+<div class="ml-shell">
+<header class="ml-hero">
+<h1>Microlangs</h1>
+<p class="ml-lede">Tiny languages for one job, written as plain text. Import a <code>.parsers</code> file and run <code>scroll build</code>, or hit Try Now to edit a sample at try.scroll.surf. Hover a tile for details.</p>
+</header>
+<div class="ml-grid">
+<article class="ml-tile" id="family-feud"><div class="ml-tile-head"><h2>Family Feud</h2><div class="ml-actions"><a class="ml-try" href="https://try.scroll.surf/#%2F%2F%20Demonstrates%20a%20Family%20Feud%20Microlang%0A%2F%2F%20The%20game%20is%20just%20plain%20text%3A%20a%20survey%20question%2C%20then%20its%20answers%20ranked%20by%20points.%0A%0Apermalink%20familyFeudExample.html%0AbuildHtml%0A%0Ahttps%3A%2F%2Fscroll.surf%2Fmicrolangs%2FfamilyFeud.parsers%0A%0AfamilyFeud%0Ateams%20The%20Kamas%2C%20The%20Nakamuras%0A%0A%23%20Name%20something%20you%20take%20to%20the%20beach%0A38%20Sunscreen%0A27%20Towel%0A15%20Sunglasses%0A9%20Snacks%0A6%20Umbrella%0A5%20Surfboard%0A%0A%23%20Name%20a%20reason%20you%20might%20be%20late%20to%20work%0A34%20Traffic%0A26%20Overslept%0A17%20Car%20trouble%0A11%20Kids%0A7%20Bad%20weather%0A5%20Couldn't%20find%20keys%0A%0A%23%20Name%20something%20people%20do%20on%20a%20first%20date%0A31%20Dinner%0A24%20Movie%0A18%20Talk%0A12%20Kiss%0A9%20Drinks%0A6%20Walk%20on%20the%20beach%0A%0A%23%20Name%20a%20food%20you%20would%20find%20at%20a%20luau%0A29%20Kalua%20pig%0A22%20Poi%0A17%20Lomi%20salmon%0A13%20Haupia%0A10%20Poke%0A9%20Laulau%0A%0A%23%20Name%20something%20you%20do%20before%20you%20leave%20the%20house%0A36%20Brush%20teeth%0A23%20Lock%20the%20door%0A16%20Get%20dressed%0A12%20Eat%20breakfast%0A8%20Check%20the%20mirror%0A5%20Grab%20keys%0A" target="_blank" rel="noopener">Try Now</a><a class="ml-open" href="familyFeudExample.html" target="_blank" rel="noopener">Open</a></div></div>
+<p class="ml-one">A survey board with strikes, two team scores and sounds.</p>
+<div class="ml-thumb"><iframe src="familyFeudExample.html" title="Family Feud preview" tabindex="-1" loading="lazy"></iframe></div>
+<div class="ml-info"><p>Each <code>#</code> line is a survey question. Answers are points then answer, or answer then points, top answer first. An optional <code>teams</code> line names the two teams.</p>
+<p>Keys: 1-8 reveal an answer, X strike, A or L award the bank, R reveal all, arrows change rounds, M mutes.</p>
+<p>Source: <code>familyFeud.parsers</code>. Example: <code>familyFeudExample.scroll</code>.</p></div>
+</article>
+<article class="ml-tile" id="millionaire"><div class="ml-tile-head"><h2>Millionaire</h2><div class="ml-actions"><a class="ml-try" href="https://try.scroll.surf/#%2F%2F%20Demonstrates%20a%20Who%20Wants%20to%20Be%20a%20Millionaire%20Microlang%0A%0Apermalink%20millionaireTest.html%0AbuildHtml%0A%0Ahttps%3A%2F%2Fscroll.surf%2Fmicrolangs%2Fmillionaire.parsers%0A%0Amillionaire%0A%0A%23%20What%20color%20do%20you%20get%20by%20mixing%20blue%20and%20yellow%3F%0APurple%0AGreen%20*%0AOrange%0ABrown%0A%0A%23%20How%20many%20legs%20does%20a%20spider%20have%3F%0ASix%0ATen%0AEight%20*%0ATwelve%0A%0A%23%20Which%20planet%20is%20known%20as%20the%20Red%20Planet%3F%0AVenus%0AJupiter%0ASaturn%0AMars%20*%0A%0A%23%20What%20is%20the%20largest%20ocean%20on%20Earth%3F%0AAtlantic%0APacific%20*%0AIndian%0AArctic%0A%0A%23%20In%20what%20year%20did%20humans%20first%20land%20on%20the%20Moon%3F%0A1965%0A1969%20*%0A1972%0A1959%0A%0A%23%20Which%20element%20has%20the%20chemical%20symbol%20%22Fe%22%3F%0AFluorine%0ALead%0AIron%20*%0AFrancium%0A%0A%23%20Who%20painted%20the%20ceiling%20of%20the%20Sistine%20Chapel%3F%0AMichelangelo%20*%0ARaphael%0ALeonardo%20da%20Vinci%0ADonatello%0A%0A%23%20What%20is%20the%20smallest%20prime%20number%3F%0A0%0A1%0A2%20*%0A3%0A%0A%23%20Which%20country%20gifted%20the%20Statue%20of%20Liberty%20to%20the%20United%20States%3F%0AEngland%0ASpain%0AItaly%0AFrance%20*%0A%0A%23%20The%20Declaration%20of%20Independence%20was%20primarily%20drafted%20by%20whom%3F%0AGeorge%20Washington%0ABenjamin%20Franklin%0AThomas%20Jefferson%20*%0AJohn%20Adams%0A%0A%23%20What%20is%20the%20hardest%20natural%20substance%3F%0AQuartz%0ADiamond%20*%0AGranite%0ATitanium%0A%0A%23%20How%20many%20bones%20are%20in%20the%20adult%20human%20body%3F%0A186%0A206%20*%0A226%0A256%0A%0A%23%20Which%20language%20has%20the%20most%20native%20speakers%3F%0AEnglish%0ASpanish%0AHindi%0AMandarin%20Chinese%20*%0A%0A%23%20What%20does%20%22www%22%20stand%20for%20in%20a%20web%20address%3F%0AWorld%20Wide%20Web%20*%0AWeb%20World%20Wide%0AWide%20World%20Web%0AWorld%20Web%20Wire%0A%0A%23%20Which%20mathematician%20proved%20Fermat's%20Last%20Theorem%20in%201994%3F%0AAndrew%20Wiles%20*%0ATerence%20Tao%0AGrigori%20Perelman%0AJohn%20Nash%0A" target="_blank" rel="noopener">Try Now</a><a class="ml-open" href="millionaireTest.html" target="_blank" rel="noopener">Open</a></div></div>
+<p class="ml-one">A money ladder with lock-in, 3 lifelines and sounds.</p>
+<div class="ml-thumb"><iframe src="millionaireTest.html" title="Millionaire preview" tabindex="-1" loading="lazy"></iframe></div>
+<div class="ml-info"><p>Each <code>#</code> line is a question; the 4 lines under it are the options, and a trailing <code>*</code> marks the correct one. An optional <code>prizes</code> line sets the ladder, lowest to highest.</p>
+<p>Source: <code>millionaire.parsers</code>. Example: <code>millionaireTest.scroll</code>.</p></div>
+</article>
+<article class="ml-tile" id="wheel-of-fortune"><div class="ml-tile-head"><h2>Wheel of Fortune</h2><div class="ml-actions"><a class="ml-try" href="https://try.scroll.surf/#%2F%2F%20Demonstrates%20a%20Wheel%20of%20Fortune%20Microlang%0A%0Apermalink%20wheelOfFortuneTest.html%0AbuildHtml%0A%0Ahttps%3A%2F%2Fscroll.surf%2Fmicrolangs%2FwheelOfFortune.parsers%0A%0AwheelOfFortune%0A%0A%23%20Phrase%0ABetter%20late%20than%20never%0ABite%20the%20bullet%0A%0A%23%20Food%20%26%20Drink%0AHot%20fudge%20sundae%0A%0A%23%20Before%20%26%20After%0APeanut%20butter%20cup%20of%20coffee%0A%0A%23%20Place%0AThe%20Grand%20Canyon%0A%0A%23%20What%20Are%20You%20Doing%3F%0ASpinning%20the%20wheel%0A" target="_blank" rel="noopener">Try Now</a><a class="ml-open" href="wheelOfFortuneTest.html" target="_blank" rel="noopener">Open</a></div></div>
+<p class="ml-one">A spinning wheel, letter board, sounds and a 3-player scoreboard.</p>
+<div class="ml-thumb"><iframe src="wheelOfFortuneTest.html" title="Wheel of Fortune preview" tabindex="-1" loading="lazy"></iframe></div>
+<div class="ml-info"><p>Each <code>#</code> line is a category; each line under it is a puzzle.</p>
+<p>Source: <code>wheelOfFortune.parsers</code>. Example: <code>wheelOfFortuneTest.scroll</code>.</p></div>
+</article>
+<article class="ml-tile" id="jeopardy"><div class="ml-tile-head"><h2>Jeopardy</h2><div class="ml-actions"><a class="ml-try" href="https://try.scroll.surf/#%2F%2F%20Demonstrates%20a%20Jeopardy%20Microlang%0A%0Apermalink%20jeopardyTest.html%0AbuildHtml%0A%0Ahttps%3A%2F%2Fscroll.surf%2Fmicrolangs%2Fjeopardy.parsers%0A%0Ajeopardy%0A%0A%23%20Science%0AA%3A%20This%20gas%20makes%20up%20about%2078%25%20of%20Earth%E2%80%99s%20atmosphere.%0AQ%3A%20What%20is%20nitrogen%3F%0AA%3A%20The%20SI%20unit%20of%20force%20is%20named%20after%20this%20English%20scientist.%0AQ%3A%20Who%20is%20Isaac%20Newton%3F%0AA%3A%20This%20organ%20produces%20insulin.%0AQ%3A%20What%20is%20the%20pancreas%3F%0AA%3A%20The%20chemical%20symbol%20for%20gold.%0AQ%3A%20What%20is%20Au%3F%0AA%3A%20This%20process%20converts%20light%20energy%20into%20chemical%20energy%20in%20plants.%0AQ%3A%20What%20is%20photosynthesis%3F%0AA%3A%20The%20number%20of%20planets%20in%20our%20solar%20system%20(as%20of%202006%20definition).%0AQ%3A%20What%20is%208%3F%0A%0A%23%20History%0AA%3A%20This%20empire%20built%20the%20Colosseum.%0AQ%3A%20What%20is%20the%20Roman%20Empire%3F%0AA%3A%20The%20year%20the%20Berlin%20Wall%20fell.%0AQ%3A%20What%20is%201989%3F%0AA%3A%20He%20was%20the%20first%20Holy%20Roman%20Emperor.%0AQ%3A%20Who%20is%20Charlemagne%3F%0AA%3A%20This%20French%20queen%20was%20executed%20during%20the%20Revolution.%0AQ%3A%20Who%20is%20Marie%20Antoinette%3F%0AA%3A%20The%20ancient%20wonder%20of%20the%20world%20located%20in%20Egypt.%0AQ%3A%20What%20is%20the%20Great%20Pyramid%20of%20Giza%3F%0AA%3A%20This%20war%20began%20in%201914.%0AQ%3A%20What%20is%20World%20War%20I%3F%0A%0A%23%20American%20History%0AA%3A%20He%20was%20the%20first%20President%20of%20the%20United%20States.%0AQ%3A%20Who%20is%20George%20Washington%3F%0AA%3A%20This%20document%20was%20signed%20in%201776.%0AQ%3A%20What%20is%20the%20Declaration%20of%20Independence%3F%0AA%3A%20She%20was%20the%20first%20woman%20to%20fly%20solo%20across%20the%20Atlantic.%0AQ%3A%20Who%20is%20Amelia%20Earhart%3F%0AA%3A%20This%20war%20was%20fought%20between%20the%20North%20and%20South%20from%201861%E2%80%931865.%0AQ%3A%20What%20is%20the%20Civil%20War%3F%0AA%3A%20The%20year%20the%20stock%20market%20crashed%2C%20starting%20the%20Great%20Depression.%0AQ%3A%20What%20is%201929%3F%0AA%3A%20He%20delivered%20the%20Gettysburg%20Address.%0AQ%3A%20Who%20is%20Abraham%20Lincoln%3F%0A%0A%23%20Literature%0AA%3A%20Author%20of%20*Pride%20and%20Prejudice*.%0AQ%3A%20Who%20is%20Jane%20Austen%3F%0AA%3A%20This%20Shakespeare%20play%20features%20the%20characters%20Romeo%20and%20Juliet.%0AQ%3A%20What%20is%20*Romeo%20and%20Juliet*%3F%0AA%3A%20The%20author%20of%20*1984*%20and%20*Animal%20Farm*.%0AQ%3A%20Who%20is%20George%20Orwell%3F%0AA%3A%20This%20novel%20begins%20%E2%80%9CIt%20was%20the%20best%20of%20times%2C%20it%20was%20the%20worst%20of%20times.%E2%80%9D%0AQ%3A%20What%20is%20*A%20Tale%20of%20Two%20Cities*%3F%0AA%3A%20The%20Russian%20author%20of%20*War%20and%20Peace*.%0AQ%3A%20Who%20is%20Leo%20Tolstoy%3F%0AA%3A%20This%20poet%20wrote%20%E2%80%9CThe%20Raven.%E2%80%9D%0AQ%3A%20Who%20is%20Edgar%20Allan%20Poe%3F%0A%0A%23%20Potpourri%0AA%3A%20This%20is%20the%20world%E2%80%99s%20largest%20ocean.%0AQ%3A%20What%20is%20the%20Pacific%20Ocean%3F%0AA%3A%20The%20capital%20of%20Canada.%0AQ%3A%20What%20is%20Ottawa%3F%0AA%3A%20This%20fruit%20is%20also%20known%20as%20a%20%E2%80%9CChinese%20gooseberry.%E2%80%9D%0AQ%3A%20What%20is%20a%20kiwi%3F%0AA%3A%20The%20primary%20language%20spoken%20in%20Brazil.%0AQ%3A%20What%20is%20Portuguese%3F%0AA%3A%20This%20planet%20is%20known%20as%20the%20Red%20Planet.%0AQ%3A%20What%20is%20Mars%3F%0AA%3A%20The%20number%20of%20keys%20on%20a%20standard%20piano.%0AQ%3A%20What%20is%2088%3F%0A%0A%23%20Sports%0AA%3A%20This%20country%20has%20won%20the%20most%20FIFA%20World%20Cups.%0AQ%3A%20What%20is%20Brazil%3F%0AA%3A%20He%20is%20widely%20regarded%20as%20the%20greatest%20basketball%20player%20of%20all%20time.%0AQ%3A%20Who%20is%20Michael%20Jordan%3F%0AA%3A%20This%20event%20is%20held%20every%20four%20years%20and%20features%20summer%20and%20winter%20editions.%0AQ%3A%20What%20are%20the%20Olympic%20Games%3F%0AA%3A%20The%20only%20sport%20played%20on%20a%20diamond.%0AQ%3A%20What%20is%20baseball%3F%0AA%3A%20This%20American%20football%20team%20has%20won%20the%20most%20Super%20Bowls.%0AQ%3A%20Who%20are%20the%20New%20England%20Patriots%3F%20(or%20Pittsburgh%20Steelers%20%E2%80%94%20tied%20at%206)%0AA%3A%20The%20sport%20in%20which%20a%20shuttlecock%20is%20used.%0AQ%3A%20What%20is%20badminton%3F%0A" target="_blank" rel="noopener">Try Now</a><a class="ml-open" href="jeopardyTest.html" target="_blank" rel="noopener">Open</a></div></div>
+<p class="ml-one">A Jeopardy board with sounds and a 3-player scoreboard.</p>
+<div class="ml-thumb"><iframe src="jeopardyTest.html" title="Jeopardy preview" tabindex="-1" loading="lazy"></iframe></div>
+<div class="ml-info"><p>Each <code>#</code> line is a category; each <code>A:</code> is a clue and the <code>Q:</code> after it is the response.</p>
+<p>Source: <code>jeopardy.parsers</code>. Example: <code>jeopardyTest.scroll</code>.</p></div>
+</article>
+<article class="ml-tile" id="based64"><div class="ml-tile-head"><h2>Based64</h2><div class="ml-actions"><a class="ml-try" href="https://try.scroll.surf/#%2F%2F%20A%20compact%20Based64%20microlang%20example%20for%20the%20showcase%20and%20Try%20Now.%0A%0Apermalink%20based64Example.html%0Atitle%20Based64%0AbuildHtml%0Atheme%20gazette%0A%0Ahttps%3A%2F%2Fscroll.surf%2Fmicrolangs%2Fbased64.scroll%0A%0AmediumColumns%201%0AprintTitle%0A%0AA%20tiny%20image%2C%20then%20a%20two-frame%20animation.%20The%20text%20is%20the%20file%2C%20the%20preview%2C%20and%20the%20editor.%0A%0Abased64%0A%20...%24...%0A%20..%24%24%24..%0A%20.%24%24%24%24%24.%0A%20...%24...%0A%0Abased64%20animation%0A%20colors%20ffffffff%20222222ff%0A%20delay%20400%0A%20frame%0A%20%20.......%0A%20%20...%24...%0A%20%20..%24%24%24..%0A%20%20.%24%24%24%24%24.%0A%20%20...%24...%0A%20%20.......%0A%20frame%0A%20%20.......%0A%20%20.......%0A%20%20...%24...%0A%20%20..%24%24%24..%0A%20%20.%24%24%24%24%24.%0A%20%20...%24...%0A" target="_blank" rel="noopener">Try Now</a><a class="ml-open" href="based64Example.html" target="_blank" rel="noopener">Open</a></div></div>
+<p class="ml-one">Lossy images, animation and audio stored as readable, editable text.</p>
+<div class="ml-thumb"><iframe src="based64Example.html" title="Based64 preview" tabindex="-1" loading="lazy"></iframe></div>
+<div class="ml-info"><p>The text is both the compressed file and a preview, so editing it edits the media. Cues: <code>based64</code> (optional <code>image</code>, <code>animation</code> or <code>audio</code>), <code>colors</code>, <code>delay</code>, <code>rate</code> and <code>frame</code>. <code>based64Studio</code> adds a drag-and-drop converter.</p>
+<p>Source: <code>based64.scroll</code>. <a href="../blog/based64.html">Based64 blog post</a></p></div>
+</article>
+<article class="ml-tile" id="contacts"><div class="ml-tile-head"><h2>Contacts</h2><div class="ml-actions"><a class="ml-try" href="https://try.scroll.surf/#%2F%2F%20A%20compact%20Contacts%20microlang%20example%20for%20the%20showcase%20and%20Try%20Now.%0A%0Apermalink%20contactsExample.html%0Atitle%20My%20Contacts%0AbuildHtml%0AbuildConcepts%20contactsExample.csv%20contactsExample.json%20contactsExample.tsv%0Atheme%20gazette%0A%0Ahttps%3A%2F%2Fscroll.surf%2Fmicrolangs%2Fcontacts.parsers%0A%0AmediumColumns%201%0AprintTitle%0Adatatable%20contactsExample.csv%0A%20printTable%0AtableSearch%0A%0A%F0%9F%91%A4%20Jack%20Doe%0Aphone%20%2B1%20(555)%20123-4567%0Aemail%20jack.doe%40example.com%0Abirthday%202%2F23%2F84%0Anotes%20Daughter%20-%20Samantha.%0A%0A%F0%9F%91%A4%20Jill%20Smith%0Aphone%20%2B1%20(555)%20123-4562%0Aemail%20jill%40gmail.com%0Abirthday%201%2F23%2F80%0Anotes%20Prefers%20text%20messages.%0A%0A%F0%9F%91%A4%20Sam%20Rivera%0Aphone%20%2B1%20(555)%20867-5309%0Aemail%20sam%40example.com%0Abirthday%2011%2F2%2F91%0Anotes%20Book%20club%2C%20Thursdays.%0A%0A%F0%9F%91%A4%20Ada%20Chen%0Aphone%20%2B1%20(555)%20222-0188%0Aemail%20ada%40example.com%0Abirthday%205%2F14%2F88%0Anotes%20Sends%20postcards.%0A" target="_blank" rel="noopener">Try Now</a><a class="ml-open" href="contactsExample.html" target="_blank" rel="noopener">Open</a></div></div>
+<p class="ml-one">An address book as plain text, compiled to a searchable table, CSV, TSV and JSON.</p>
+<div class="ml-thumb"><iframe src="contactsExample.html" title="Contacts preview" tabindex="-1" loading="lazy"></iframe></div>
+<div class="ml-info"><p>A <code>👤</code> line starts a contact; every other line is a field. Source: <code>contacts.parsers</code> (23 lines).</p>
+<p><code>buildHtml</code> writes the page; <code>buildConcepts</code> writes CSV, TSV and JSON.</p>
+<p><a href="../blog/contacts.html">Read the Contacts blog post</a></p></div>
+</article>
+<article class="ml-tile" id="changes"><div class="ml-tile-head"><h2>Changes</h2><div class="ml-actions"><a class="ml-try" href="https://try.scroll.surf/#%2F%2F%20A%20compact%20Changes%20microlang%20example%20for%20the%20showcase%20and%20Try%20Now.%0A%0Apermalink%20changesExample.html%0Atitle%20Release%20Notes%0AbuildHtml%0AbuildConcepts%20changesExample.csv%20changesExample.json%20changesExample.tsv%0Atheme%20gazette%0A%0Ahttps%3A%2F%2Fscroll.surf%2Fmicrolangs%2Fchanges.parsers%0A%0AmediumColumns%201%0AprintTitle%0A%0A%F0%9F%93%A6%200.3.0%2012%2F5%2F2026%0A%F0%9F%8E%89%20added%20a%20Family%20Feud%20microlang%0A%F0%9F%8E%89%20added%20a%20Wheel%20of%20Fortune%20microlang%0A%F0%9F%8F%A5%20fixed%20a%20broken%20map%20on%20file%3A%2F%2F%20pages%0A%0A%F0%9F%93%A6%200.2.0%207%2F1%2F2024%0A%F0%9F%8E%89%20added%20command%20line%20app%0A%F0%9F%8E%A8%20tweaked%20the%20colors%0A%0A%F0%9F%93%A6%200.1.0%207%2F1%2F2024%0A%F0%9F%8E%89%20first%20release%0A%E2%9A%A0%EF%B8%8F%20BREAKING%3A%20renamed%20a%20setting%0A%F0%9F%8F%A5%20fixed%20bug%20in%20command%20line%20app%0A" target="_blank" rel="noopener">Try Now</a><a class="ml-open" href="changesExample.html" target="_blank" rel="noopener">Open</a></div></div>
+<p class="ml-one">Release notes as plain text, plus stats for fixes, features and breaking changes.</p>
+<div class="ml-thumb"><iframe src="changesExample.html" title="Changes preview" tabindex="-1" loading="lazy"></iframe></div>
+<div class="ml-info"><p><code>📦</code> starts a release, <code>🏥</code> a bug fix, <code>🎉</code> a new feature, <code>⚠️</code> a breaking change and <code>🎨</code> a style tweak. Source: <code>changes.parsers</code> (70 lines).</p>
+<p><a href="../releaseNotes.html">Scroll release notes</a> · <a href="../blog/changes.html">Changes blog post</a></p></div>
+</article>
+</div><footer class="ml-footer">This folder builds with <code>scroll build</code>. Examples use local parser imports so that works; Try Now loads the same samples from <code>https://scroll.surf/microlangs/</code>.</footer>
 </div>
 </body>
 </html>

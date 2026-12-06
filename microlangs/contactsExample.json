@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Jack Doe",
+    "email": "jack.doe@example.com",
+    "phone": "+1 (555) 123-4567",
+    "birthday": "2/23/84",
+    "notes": "Daughter - Samantha."
+  },
+  {
+    "name": "Jill Smith",
+    "email": "jill@gmail.com",
+    "phone": "+1 (555) 123-4562",
+    "birthday": "1/23/80",
+    "notes": "Prefers text messages."
+  },
+  {
+    "name": "Sam Rivera",
+    "email": "sam@example.com",
+    "phone": "+1 (555) 867-5309",
+    "birthday": "11/2/91",
+    "notes": "Book club, Thursdays."
+  },
+  {
+    "name": "Ada Chen",
+    "email": "ada@example.com",
+    "phone": "+1 (555) 222-0188",
+    "birthday": "5/14/88",
+    "notes": "Sends postcards."
+  }
+]

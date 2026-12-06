@@ -34,7 +34,7 @@ svg { max-width:100%; height:auto; }
 <div id="particle10" class="toolbar" class="toolbar"><input id="search" type="search" placeholder="Search records…" autocomplete="off"  />
 <span id="status" >0 matching</span></div>
 <details><summary id="particle12" >Analyze</summary>
-<table id="table57" class="scrollTable">
+<table id="table58" class="scrollTable">
  <thead><tr><th>name</th>
 
 <th>type</th>
@@ -97,7 +97,7 @@ svg { max-width:100%; height:auto; }
 <script src=".d3.js"></script>
 <script src=".plot.js"></script>
 
-<div id="plot58"></div><script>
+<div id="plot59"></div><script>
  {
   let loadChart = async () => {
   const data = d3.csvParse(`id,description,speed
@@ -112,7 +112,7 @@ Concrete,"A composite material used in construction, with speed influenced by it
 Copper,"A highly conductive metal, also known for its high speed of sound",3900
 Lead,A dense metal with a relatively slower speed of sound due to its softness,1200`, d3.autoType)
   const get = (col, index ) => col !== "undefined" ? col : (index === undefined ? undefined : Object.keys(data[0])[index])
-  document.querySelector("#plot58").append(Plot.plot({
+  document.querySelector("#plot59").append(Plot.plot({
     title: "",
     subtitle: "",
     caption: "",
@@ -135,7 +135,7 @@ Lead,A dense metal with a relatively slower speed of sound due to its softness,1
   </script>
 </details>
 <div class="records">
-<table id="table59" class="scrollTable">
+<table id="table60" class="scrollTable">
  <thead><tr><th>id</th>
 
 <th>description</th>
