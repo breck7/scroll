@@ -1,0 +1,50 @@
+// Demonstrates a Family Feud Microlang
+// The game is just plain text: a survey question, then its answers ranked by points.
+
+permalink familyFeudExample.html
+buildHtml
+
+familyFeud.parsers
+
+familyFeud
+teams The Kamas, The Nakamuras
+
+# Name something you take to the beach
+38 Sunscreen
+27 Towel
+15 Sunglasses
+9 Snacks
+6 Umbrella
+5 Surfboard
+
+# Name a reason you might be late to work
+34 Traffic
+26 Overslept
+17 Car trouble
+11 Kids
+7 Bad weather
+5 Couldn't find keys
+
+# Name something people do on a first date
+31 Dinner
+24 Movie
+18 Talk
+12 Kiss
+9 Drinks
+6 Walk on the beach
+
+# Name a food you would find at a luau
+29 Kalua pig
+22 Poi
+17 Lomi salmon
+13 Haupia
+10 Poke
+9 Laulau
+
+# Name something you do before you leave the house
+36 Brush teeth
+23 Lock the door
+16 Get dressed
+12 Eat breakfast
+8 Check the mirror
+5 Grab keys

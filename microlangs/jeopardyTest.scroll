@@ -1,6 +1,6 @@
 // Demonstrates a Jeopardy Microlang
 
-permalink index.html
+permalink jeopardyTest.html
 buildHtml
 
 jeopardy.parsers

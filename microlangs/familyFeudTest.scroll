@@ -1,0 +1,46 @@
+// Demonstrates a Family Feud Microlang
+
+buildHtml
+
+familyFeud.parsers
+
+familyFeud
+teams The Smiths, The Joneses
+
+# Name something people bring to the beach
+Towel 36
+Sunscreen 24
+Umbrella 15
+Cooler 9
+Sunglasses 7
+Book 4
+
+# Name a reason you might be late to work
+Traffic 41
+Overslept 29
+Kids 11
+Car trouble 8
+Weather 5
+
+# Name something you find in a junk drawer
+Batteries 30
+Rubber bands 22
+Scissors 16
+Tape 12
+Pens 9
+Takeout menus 6
+Keys 3
+
+# Name a famous ship
+Titanic 52
+Mayflower 18
+Santa Maria 10
+Enterprise 8
+Black Pearl 6
+
+# Name something that has wheels
+Car 44
+Bike 27
+Skateboard 12
+Wheelchair 8
+Shopping cart 5
