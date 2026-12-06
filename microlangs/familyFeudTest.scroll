@@ -1,5 +1,6 @@
 // Demonstrates a Family Feud Microlang
 
+permalink familyFeudTest.html
 buildHtml
 
 familyFeud.parsers

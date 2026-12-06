@@ -1,0 +1,39 @@
+// A compact Contacts microlang example for the showcase and Try Now.
+
+permalink contactsExample.html
+title My Contacts
+buildHtml
+buildConcepts contactsExample.csv contactsExample.json contactsExample.tsv
+theme gazette
+
+contacts.parsers
+
+mediumColumns 1
+printTitle
+datatable contactsExample.csv
+ printTable
+tableSearch
+
+👤 Jack Doe
+phone +1 (555) 123-4567
+email jack.doe@example.com
+birthday 2/23/84
+notes Daughter - Samantha.
+
+👤 Jill Smith
+phone +1 (555) 123-4562
+email jill@gmail.com
+birthday 1/23/80
+notes Prefers text messages.
+
+👤 Sam Rivera
+phone +1 (555) 867-5309
+email sam@example.com
+birthday 11/2/91
+notes Book club, Thursdays.
+
+👤 Ada Chen
+phone +1 (555) 222-0188
+email ada@example.com
+birthday 5/14/88
+notes Sends postcards.

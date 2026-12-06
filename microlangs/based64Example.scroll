@@ -1,0 +1,37 @@
+// A compact Based64 microlang example for the showcase and Try Now.
+
+permalink based64Example.html
+title Based64
+buildHtml
+theme gazette
+
+based64.scroll
+
+mediumColumns 1
+printTitle
+
+A tiny image, then a two-frame animation. The text is the file, the preview, and the editor.
+
+based64
+ ...$...
+ ..$$$..
+ .$$$$$.
+ ...$...
+
+based64 animation
+ colors ffffffff 222222ff
+ delay 400
+ frame
+  .......
+  ...$...
+  ..$$$..
+  .$$$$$.
+  ...$...
+  .......
+ frame
+  .......
+  .......
+  ...$...
+  ..$$$..
+  .$$$$$.
+  ...$...

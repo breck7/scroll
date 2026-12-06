@@ -1,5 +1,6 @@
 // Demonstrates a Wheel of Fortune Microlang
 
+permalink wheelOfFortuneTest.html
 buildHtml
 
 wheelOfFortune.parsers

@@ -1,5 +1,6 @@
 // Demonstrates a Who Wants to Be a Millionaire Microlang
 
+permalink millionaireTest.html
 buildHtml
 
 millionaire.parsers
