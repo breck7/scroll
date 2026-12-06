@@ -1,0 +1,97 @@
+// Demonstrates a Who Wants to Be a Millionaire Microlang
+
+buildHtml
+
+millionaire.parsers
+
+millionaire
+
+# What color do you get by mixing blue and yellow?
+Purple
+Green *
+Orange
+Brown
+
+# How many legs does a spider have?
+Six
+Ten
+Eight *
+Twelve
+
+# Which planet is known as the Red Planet?
+Venus
+Jupiter
+Saturn
+Mars *
+
+# What is the largest ocean on Earth?
+Atlantic
+Pacific *
+Indian
+Arctic
+
+# In what year did humans first land on the Moon?
+1965
+1969 *
+1972
+1959
+
+# Which element has the chemical symbol "Fe"?
+Fluorine
+Lead
+Iron *
+Francium
+
+# Who painted the ceiling of the Sistine Chapel?
+Michelangelo *
+Raphael
+Leonardo da Vinci
+Donatello
+
+# What is the smallest prime number?
+0
+1
+2 *
+3
+
+# Which country gifted the Statue of Liberty to the United States?
+England
+Spain
+Italy
+France *
+
+# The Declaration of Independence was primarily drafted by whom?
+George Washington
+Benjamin Franklin
+Thomas Jefferson *
+John Adams
+
+# What is the hardest natural substance?
+Quartz
+Diamond *
+Granite
+Titanium
+
+# How many bones are in the adult human body?
+186
+206 *
+226
+256
+
+# Which language has the most native speakers?
+English
+Spanish
+Hindi
+Mandarin Chinese *
+
+# What does "www" stand for in a web address?
+World Wide Web *
+Web World Wide
+Wide World Web
+World Web Wire
+
+# Which mathematician proved Fermat's Last Theorem in 1994?
+Andrew Wiles *
+Terence Tao
+Grigori Perelman
+John Nash

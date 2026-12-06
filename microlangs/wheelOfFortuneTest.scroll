@@ -1,0 +1,23 @@
+// Demonstrates a Wheel of Fortune Microlang
+
+buildHtml
+
+wheelOfFortune.parsers
+
+wheelOfFortune
+
+# Phrase
+Better late than never
+Bite the bullet
+
+# Food & Drink
+Hot fudge sundae
+
+# Before & After
+Peanut butter cup of coffee
+
+# Place
+The Grand Canyon
+
+# What Are You Doing?
+Spinning the wheel

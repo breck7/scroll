@@ -1,0 +1,157 @@
+// This file builds the index page for the microlangs folder.
+// Each microlang is a single parsers file. Import it, write plain text, run `scroll build`.
+
+permalink index.html
+title Scroll Microlangs
+buildHtml
+theme gazette
+
+printTitle
+
+mediumColumns 1
+
+A microlang is a tiny language for one job, written as a single `.parsers` file. You write the most minimal plain text you can, import the parsers, and Scroll compiles your text to a page (and sometimes CSV, TSV and JSON too).
+ dateline
+
+To use one, add a line that imports the file to the top of a `.scroll` file, then run `scroll build` in that folder.
+
+***
+
+# Contacts
+Keep your family, friends and colleagues in one plain text file. Compiles to a searchable table, and to CSV, TSV and JSON.
+
+code
+ 👤 Jill Smith
+ phone +1 (555) 123-4562
+ email jill@gmail.com
+ birthday 1/23/80
+ notes Daughter - Samantha.
+
+Source: `contacts.parsers` (23 lines). A `👤` line starts a contact; every other line is a field.
+Builds to: `buildHtml` writes `yourFile.html`; `buildConcepts contacts.csv contacts.json contacts.tsv` writes the data files.
+Read the Contacts blog post.
+ ../blog/contacts.html Read the Contacts blog post
+
+***
+
+# Changes
+Write a change log as plain text. Compiles to a release notes page plus summary stats (bug fixes, new features and breaking changes per release).
+
+code
+ 📦 0.1.1 7/1/2024
+ 🏥 fixed bug in command line app
+ 🎉 added command line app
+ ⚠️ BREAKING: renamed a setting
+ 🎨 tweaked the colors
+
+Source: `changes.parsers` (70 lines). `📦` starts a release, `🏥` is a bug fix, `🎉` a new feature, `⚠️` a breaking change and `🎨` a style tweak.
+Builds to: `buildHtml` writes `yourFile.html`; `buildConcepts releaseNotes.csv releaseNotes.json releaseNotes.tsv` writes the data files.
+See it running on the Scroll release notes.
+ ../releaseNotes.html See it running on the Scroll release notes
+Read the Changes blog post.
+ ../blog/changes.html Read the Changes blog post
+
+***
+
+# Based64
+Intentionally lossy images, animations and audio, stored as readable text. The text is both the compressed file and a preview of it, so editing the text edits the media. `based64Studio` adds a drag-and-drop page that converts files for you.
+
+code
+ based64
+  colors ddddccff 99aa99ff 333333ff
+  ..""
+  ,,~~
+  ii++
+
+Source: `based64.scroll` (a file of parsers, imported like any `.parsers` file). Cues: `based64` (with optional `image`, `animation` or `audio`), `colors`, `delay`, `rate` and `frame`. Add `based64Studio` on its own line to get the converter tool.
+Builds to: an inline image, animation or audio player in `yourFile.html`. It has no build file of its own.
+Try it in the Based64 blog post.
+ ../blog/based64.html Try it in the Based64 blog post
+
+***
+
+# Jeopardy
+A Jeopardy board with sounds and a 3-player scoreboard. Each `#` line is a category; each `A:` is a clue and the `Q:` after it is the response.
+
+code
+ jeopardy
+
+ # Science
+ A: This gas makes up about 78% of Earth’s atmosphere.
+ Q: What is nitrogen?
+ A: This organ produces insulin.
+ Q: What is the pancreas?
+
+Source: `jeopardy.parsers`. Example: `jeopardyTest.scroll`.
+Builds to: `jeopardyTest.html` (set by the `permalink jeopardyTest.html` line in the example).
+Play the Jeopardy example.
+ jeopardyTest.html Play the Jeopardy example
+
+***
+
+# Wheel of Fortune
+A Wheel of Fortune game with a spinning wheel, letter board, sounds and a 3-player scoreboard. Each `#` line is a category; each line under it is a puzzle.
+
+code
+ wheelOfFortune
+
+ # Phrase
+ Better late than never
+ Bite the bullet
+
+Source: `wheelOfFortune.parsers`. Example: `wheelOfFortuneTest.scroll`.
+Builds to: `wheelOfFortuneTest.html`.
+Play the Wheel of Fortune example.
+ wheelOfFortuneTest.html Play the Wheel of Fortune example
+
+***
+
+# Family Feud
+A Family Feud game with a flip-over survey board, strikes, two team scoreboards and sounds embedded as MP3s. Each `#` line is a survey question. The lines under it are its answers, written as points then answer or answer then points, top answer first. An optional `teams` line names the two teams.
+
+code
+ familyFeud
+ teams The Kamas, The Nakamuras
+
+ # Name something you take to the beach
+ 38 Sunscreen
+ 27 Towel
+ 15 Sunglasses
+
+Source: `familyFeud.parsers`. Example: `familyFeudExample.scroll`.
+Builds to: `familyFeudExample.html` (set by the `permalink familyFeudExample.html` line in the example).
+Keys: 1-8 reveal an answer, X strike, A or L award the bank to a team, R reveal all, left and right arrows change rounds, M mutes.
+
+Play the Family Feud example.
+ familyFeudExample.html Play the Family Feud example
+
+***
+
+# Who Wants to Be a Millionaire
+A Who Wants to Be a Millionaire game with a money ladder, final answer lock-in, 3 lifelines and sounds. Each `#` line is a question; the 4 lines under it are the options, and a trailing `*` marks the correct one. An optional `prizes` line sets the money ladder, lowest to highest.
+
+code
+ millionaire
+
+ # Which planet is known as the Red Planet?
+ Venus
+ Mars *
+ Jupiter
+ Saturn
+
+Source: `millionaire.parsers`. Example: `millionaireTest.scroll`.
+Builds to: `millionaireTest.html`.
+Play the Millionaire example.
+ millionaireTest.html Play the Millionaire example
+
+***
+
+# Building these pages
+
+To build a page under a different name than `index.html`, add a `permalink` line to its `.scroll` file. This index is `permalink index.html`. The game examples build to `jeopardyTest.html`, `wheelOfFortuneTest.html`, `familyFeudExample.html` and `millionaireTest.html`.
+
+code
+ cd microlangs
+ scroll build
+
+endColumns
