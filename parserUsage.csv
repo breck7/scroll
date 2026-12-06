@@ -15,7 +15,7 @@ codeParser,51
 scrollImportedParser,48
 slashCommentParser,43
 belowAsCodeParser,31
-quickRelativeLinkParser,28
+quickRelativeLinkParser,29
 scrollCenterParser,26
 quickCssParser,26
 cssLineParser,25

@@ -1316,7 +1316,7 @@ date,year,title,permalink,authors,tags,wordCount,minutes
 12/06/2026,2026,Parser Usage,parserUsage.html,,,276,1.4
 12/06/2026,2026,Parsers,parsers.html,,,30230,151.2
 12/06/2026,2026,Particles LeetSheet,particlesLeetsheet.html,,,124,0.6
-12/06/2026,2026,Scroll is a language for scientists of all ages,index.html,,,158,0.8
+12/06/2026,2026,Scroll is a language for scientists of all ages,index.html,,,166,0.8
 12/06/2026,2026,Scroll Release Notes,releaseNotes.html,,main,17520,87.6
 12/06/2026,2026,Scroll Roadmap,roadmap.html,,main,137,0.7
 12/06/2026,2026,Scroll Infographic Spec,scrollInfographicSpec.html,,,1136,5.7
