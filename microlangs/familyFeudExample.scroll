@@ -3,6 +3,11 @@
 
 permalink familyFeudExample.html
 buildHtml
+title Family Feud
+description A survey board with strikes, two team scores and sounds.
+baseUrl https://example.com/
+twitter @breckyunits
+twitterPlayerMetaTags
 
 familyFeud.parsers
 

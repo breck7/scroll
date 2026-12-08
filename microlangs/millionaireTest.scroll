@@ -2,6 +2,11 @@
 
 permalink millionaireTest.html
 buildHtml
+title Millionaire
+description A money ladder with lock-in, 3 lifelines and sounds.
+baseUrl https://example.com/
+twitter @breckyunits
+twitterPlayerMetaTags
 
 millionaire.parsers
 

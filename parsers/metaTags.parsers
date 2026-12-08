@@ -7,6 +7,37 @@ twitterParser
  example
   twitter @breckyunits
 
+twitterPlayerMetaTagsParser
+ popularity 0.000001
+ cue twitterPlayerMetaTags
+ description Twitter/X player card meta tags for embeddable pages (480x480 by default). Reuses title, description, baseUrl, permalink and the twitter setting. Placed in <head> by the page wrapper.
+ extends abstractTopLevelSingleMetaParser
+ example
+  title Wheel of Fortune
+  description A spinning wheel, letter board, sounds and a 3-player scoreboard.
+  baseUrl https://example.com/
+  twitter @breckyunits
+  twitterPlayerMetaTags
+ javascript
+  getTwitterPlayerMetaTagsHtml() {
+   const {root} = this
+   const escape = str => String(str ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+   let site = (root.get("twitter") || "").trim()
+   if (site && !site.startsWith("@")) site = "@" + site
+   const image = root.permalink.replace(/\.html?$/, "") + ".png"
+   const tags = [
+    ["twitter:card", "player"],
+    ["twitter:site", site],
+    ["twitter:title", root.title],
+    ["twitter:description", root.description],
+    ["twitter:image", root.ensureAbsoluteLink(image)],
+    ["twitter:player", root.absoluteLink],
+    ["twitter:player:width", "480"],
+    ["twitter:player:height", "480"]
+   ]
+   return tags.map(([name, content]) => `<meta name="${name}" content="${escape(content)}">`).join("\n")
+  }
+
 canonicalUrlParser
  description Override canonical URL.
  extends abstractUrlSettingParser

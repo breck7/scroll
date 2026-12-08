@@ -2,6 +2,11 @@
 
 permalink jeopardyTest.html
 buildHtml
+title Jeopardy
+description A Jeopardy board with sounds and a 3-player scoreboard.
+baseUrl https://example.com/
+twitter @breckyunits
+twitterPlayerMetaTags
 
 jeopardy.parsers
 

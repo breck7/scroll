@@ -35,6 +35,36 @@ testParticles.twitterCreator = async areEqual => {
   areEqual(start > -1 && end > start && html.slice(start, end).includes(`<meta name="twitter:creator" content="@breckyunits">`), true, "twitter:creator is inside <head>")
 }
 
+testParticles.twitterPlayerMetaTags = async areEqual => {
+  const expected = `<head>
+<meta name="twitter:card" content="player">
+<meta name="twitter:site" content="@breckyunits">
+<meta name="twitter:title" content="Wheel of Fortune">
+<meta name="twitter:description" content="A spinning wheel.">
+<meta name="twitter:image" content="https://example.com/wheel.png">
+<meta name="twitter:player" content="https://example.com/wheel.html">
+<meta name="twitter:player:width" content="480">
+<meta name="twitter:player:height" content="480">
+</head>
+<body>`
+  const source = `permalink wheel.html
+buildHtml
+baseUrl https://example.com/
+twitter @breckyunits
+title Wheel of Fortune
+description A spinning wheel.
+twitterPlayerMetaTags
+`
+  const html = await cli.scrollToHtml(source)
+  areEqual(html.includes(expected), true, "twitterPlayerMetaTags puts the 8 player card tags in <head> before <body>")
+  areEqual(html.split("<body>").length, 2, "twitterPlayerMetaTags does not produce a double <body>")
+
+  const withMetaTags = await cli.scrollToHtml(source.replace("buildHtml\n", "buildHtml\nmetaTags\n"))
+  const head = withMetaTags.slice(withMetaTags.indexOf("<head"), withMetaTags.indexOf("</head>"))
+  areEqual(head.includes(`<meta name="twitter:player" content="https://example.com/wheel.html">`), true, "twitterPlayerMetaTags lands inside an existing <head> from metaTags")
+  areEqual(withMetaTags.split("<body>").length, 2, "no double <body> when metaTags is also present")
+}
+
 testParticles.nativeCheckoutElements = async areEqual => {
   for (const tag of ["small", "summary", "output", "b", "i", "dt", "dd", "noscript"]) {
     const html = await cli.scrollToHtml(`${tag} Example
