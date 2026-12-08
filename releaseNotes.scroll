@@ -22,10 +22,12 @@ ciBadges.scroll
 br
 thinColumns
 
+📦 180.5.0 12/8/2026
+🎉 New `twitterPlayerMetaTags`: adds the 8 Twitter/X player card meta tags (480x480) to `<head>`, reusing title, description, baseUrl, permalink and the twitter setting. Used by the 4 game microlang examples.
+
 📦 180.4.0 12/7/2026
 🎉 New `.ttf` import: a line like `pixie.ttf` emits `@font-face`, with an optional family name (`pixie.ttf Pixie`). Also `.otf`, `.woff`, `.woff2`.
 🎉 New Fontz microlang for making TTF fonts from plain text.
-🎉 New `twitterPlayerMetaTags`: adds the 8 Twitter/X player card meta tags (480x480) to `<head>`, reusing title, description, baseUrl, permalink and the twitter setting. Used by the 4 game microlang examples.
 
 📦 180.3.0 12/1/2026
 🎉 Added a `twitter` setting that emits `<meta name="twitter:creator">` in `<head>`. Example: `twitter @breckyunits`
