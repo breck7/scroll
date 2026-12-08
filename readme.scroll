@@ -19,6 +19,7 @@
 
 permalink index.html
 title Scroll is a language for scientists of all ages
+openGraphImage og.png
 
 header.scroll
 
