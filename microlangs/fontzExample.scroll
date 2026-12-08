@@ -1,0 +1,124 @@
+// A compact Fontz microlang example for the showcase and Try Now.
+
+permalink fontzExample.html
+title Fontz
+buildHtml
+theme gazette
+
+fontz.parsers
+buildTtf fontzExample.ttf
+
+mediumColumns 1
+printTitle
+
+fontz Pixie
+ sample hello fontz ♥
+ a
+  grid
+   .###.
+   ....#
+   .####
+   #...#
+   .####
+ b
+  grid
+   #....
+   #....
+   ####.
+   #...#
+   #...#
+   #...#
+   ####.
+ c
+  grid
+   .####
+   #....
+   #....
+   #....
+   .####
+ e
+  grid
+   .###.
+   #...#
+   #####
+   #....
+   .####
+ f
+  grid
+   ..##
+   .#..
+   ####
+   .#..
+   .#..
+   .#..
+   .#..
+ h
+  grid
+   #....
+   #....
+   ####.
+   #...#
+   #...#
+   #...#
+   #...#
+ l
+  grid
+   ##.
+   .#.
+   .#.
+   .#.
+   .#.
+   .#.
+   .##
+ n
+  grid
+   ####.
+   #...#
+   #...#
+   #...#
+   #...#
+ o
+  grid
+   .###.
+   #...#
+   #...#
+   #...#
+   .###.
+ t
+  grid
+   .#..
+   .#..
+   ####
+   .#..
+   .#..
+   .#..
+   ..##
+ z
+  grid
+   #####
+   ...#.
+   ..#..
+   .#...
+   #####
+ ff
+  grid
+   ..##.##
+   .#..#..
+   #######
+   .#..#..
+   .#..#..
+   .#..#..
+   .#..#..
+ ♥
+  width 700
+  svg M350 700 C350 700 50 520 50 330 C50 220 130 160 210 160 C270 160 320 190 350 240 C380 190 430 160 490 160 C570 160 650 220 650 330 C650 520 350 700 350 700 Z
+ .
+  width 200
+  rect 0 0 100 100
+ space 300
+ kern f o -100
+
+fontzExample.ttf
+
+* hello fontz ♥
+ style font-family:fontzExample;font-size:72px

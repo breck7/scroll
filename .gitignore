@@ -25,6 +25,7 @@ tests/defs.parsers
 *.json
 *.tsv
 *.css
+*.ttf
 *.js
 # Do not check in hidden files by default
 .*
