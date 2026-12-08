@@ -101,6 +101,28 @@ quickCssParser
    return `<link rel="stylesheet" type="text/css" href="${this.filename}">`
   }
 
+quickFontParser
+ popularity 0.000024
+ description Load a font file. Family defaults to the filename.
+ extends abstractQuickIncludeParser
+ example
+  pixie.ttf
+  * Hello
+   style font-family:pixie
+ atoms urlAtom
+ catchAllAtomType stringAtom
+ pattern ^[^\s]+\.(ttf|otf|woff2?)(?:\?[^\s]*)?(?:\s+.+)?$
+ boolean noSnippet true
+ javascript
+  get family() {
+   return this.getAtomsFrom(1).join(" ") || this.filename.split("/").pop().split("?")[0].replace(/\.[^.]+$/, "")
+  }
+  buildHtml() {
+   const ext = this.filename.split("?")[0].split(".").pop()
+   const format = { ttf: "truetype", otf: "opentype", woff: "woff", woff2: "woff2" }[ext]
+   return `<style>@font-face{font-family:"${this.family}";src:url("${this.filename}") format("${format}")}</style>`
+  }
+
 cssSelectorAtom
  paint keyword.control
  examples body h1

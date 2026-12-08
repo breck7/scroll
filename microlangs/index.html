@@ -5,13 +5,13 @@
 <head>
  <meta charset="utf-8">
  <title>Scroll Microlangs</title>
- <script>/* This HTML was generated from readme.scroll by 📜 Scroll v180.3.0. https://scroll.surf */</script>
+ <script>/* This HTML was generated from readme.scroll by 📜 Scroll v180.4.0. https://scroll.surf */</script>
  <style>@media print {.doNotPrint {display: none !important;}}</style>
  <link rel="canonical" href="/index.html">
  <meta name="viewport" content="width=device-width,initial-scale=1">
  <meta name="description" content="Tiny languages for one job, written as plain text and compiled to a living page.">
  
- <meta name="generator" content="Scroll v180.3.0">
+ <meta name="generator" content="Scroll v180.4.0">
  <meta property="og:title" content="Scroll Microlangs">
  <meta property="og:description" content="Tiny languages for one job, written as plain text and compiled to a living page.">
  <meta property="og:image" content="">
@@ -287,6 +287,12 @@ a.ml-open:hover { border-color: var(--ml-accent); }
 <div class="ml-thumb"><iframe src="changesExample.html" title="Changes preview" tabindex="-1" loading="lazy"></iframe></div>
 <div class="ml-info"><p><code>📦</code> starts a release, <code>🏥</code> a bug fix, <code>🎉</code> a new feature, <code>⚠️</code> a breaking change and <code>🎨</code> a style tweak. Source: <code>changes.parsers</code> (70 lines).</p>
 <p><a href="../releaseNotes.html">Scroll release notes</a> · <a href="../blog/changes.html">Changes blog post</a></p></div>
+</article>
+<article class="ml-tile" id="fontz"><div class="ml-tile-head"><h2>Fontz</h2><div class="ml-actions"><a class="ml-try" href="https://try.scroll.surf/#%2F%2F%20A%20compact%20Fontz%20microlang%20example%20for%20the%20showcase%20and%20Try%20Now.%0A%0Apermalink%20fontzExample.html%0Atitle%20Fontz%0AbuildHtml%0Atheme%20gazette%0A%0Ahttps%3A%2F%2Fscroll.surf%2Fmicrolangs%2Ffontz.parsers%0AbuildTtf%20fontzExample.ttf%0A%0AmediumColumns%201%0AprintTitle%0A%0Afontz%20Pixie%0A%20sample%20hello%20fontz%20%E2%99%A5%0A%20a%0A%20%20grid%0A%20%20%20.%23%23%23.%0A%20%20%20....%23%0A%20%20%20.%23%23%23%23%0A%20%20%20%23...%23%0A%20%20%20.%23%23%23%23%0A%20b%0A%20%20grid%0A%20%20%20%23....%0A%20%20%20%23....%0A%20%20%20%23%23%23%23.%0A%20%20%20%23...%23%0A%20%20%20%23...%23%0A%20%20%20%23...%23%0A%20%20%20%23%23%23%23.%0A%20c%0A%20%20grid%0A%20%20%20.%23%23%23%23%0A%20%20%20%23....%0A%20%20%20%23....%0A%20%20%20%23....%0A%20%20%20.%23%23%23%23%0A%20e%0A%20%20grid%0A%20%20%20.%23%23%23.%0A%20%20%20%23...%23%0A%20%20%20%23%23%23%23%23%0A%20%20%20%23....%0A%20%20%20.%23%23%23%23%0A%20f%0A%20%20grid%0A%20%20%20..%23%23%0A%20%20%20.%23..%0A%20%20%20%23%23%23%23%0A%20%20%20.%23..%0A%20%20%20.%23..%0A%20%20%20.%23..%0A%20%20%20.%23..%0A%20h%0A%20%20grid%0A%20%20%20%23....%0A%20%20%20%23....%0A%20%20%20%23%23%23%23.%0A%20%20%20%23...%23%0A%20%20%20%23...%23%0A%20%20%20%23...%23%0A%20%20%20%23...%23%0A%20l%0A%20%20grid%0A%20%20%20%23%23.%0A%20%20%20.%23.%0A%20%20%20.%23.%0A%20%20%20.%23.%0A%20%20%20.%23.%0A%20%20%20.%23.%0A%20%20%20.%23%23%0A%20n%0A%20%20grid%0A%20%20%20%23%23%23%23.%0A%20%20%20%23...%23%0A%20%20%20%23...%23%0A%20%20%20%23...%23%0A%20%20%20%23...%23%0A%20o%0A%20%20grid%0A%20%20%20.%23%23%23.%0A%20%20%20%23...%23%0A%20%20%20%23...%23%0A%20%20%20%23...%23%0A%20%20%20.%23%23%23.%0A%20t%0A%20%20grid%0A%20%20%20.%23..%0A%20%20%20.%23..%0A%20%20%20%23%23%23%23%0A%20%20%20.%23..%0A%20%20%20.%23..%0A%20%20%20.%23..%0A%20%20%20..%23%23%0A%20z%0A%20%20grid%0A%20%20%20%23%23%23%23%23%0A%20%20%20...%23.%0A%20%20%20..%23..%0A%20%20%20.%23...%0A%20%20%20%23%23%23%23%23%0A%20ff%0A%20%20grid%0A%20%20%20..%23%23.%23%23%0A%20%20%20.%23..%23..%0A%20%20%20%23%23%23%23%23%23%23%0A%20%20%20.%23..%23..%0A%20%20%20.%23..%23..%0A%20%20%20.%23..%23..%0A%20%20%20.%23..%23..%0A%20%E2%99%A5%0A%20%20width%20700%0A%20%20svg%20M350%20700%20C350%20700%2050%20520%2050%20330%20C50%20220%20130%20160%20210%20160%20C270%20160%20320%20190%20350%20240%20C380%20190%20430%20160%20490%20160%20C570%20160%20650%20220%20650%20330%20C650%20520%20350%20700%20350%20700%20Z%0A%20.%0A%20%20width%20200%0A%20%20rect%200%200%20100%20100%0A%20space%20300%0A%20kern%20f%20o%20-100%0A" target="_blank" rel="noopener">Try Now</a><a class="ml-open" href="fontzExample.html" target="_blank" rel="noopener">Open</a></div></div>
+<p class="ml-one">Fonts as plain text, compiled to TTF.</p>
+<div class="ml-thumb"><iframe src="fontzExample.html" title="Fontz preview" tabindex="-1" loading="lazy"></iframe></div>
+<div class="ml-info"><p>Each line under <code>fontz</code> is a glyph: a character, <code>space</code>, <code>U+00E9</code>, or several characters for a ligature. Shapes: <code>grid</code> (each <code>#</code> is a square), <code>path</code>, <code>svg</code>, <code>rect</code>, <code>circle</code> and <code>ring</code>. <code>kern</code> adjusts a pair.</p>
+<p><code>buildTtf</code> writes the font. Source: <code>fontz.parsers</code>. Example: <code>fontzExample.scroll</code>.</p></div>
 </article>
 </div><footer class="ml-footer">This folder builds with <code>scroll build</code>. Examples use local parser imports so that works; Try Now loads the same samples from <code>https://scroll.surf/microlangs/</code>.</footer>
 </div>

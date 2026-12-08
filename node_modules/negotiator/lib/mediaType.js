@@ -29,7 +29,7 @@ var simpleMediaTypeRegExp = /^\s*([^\s\/;]+)\/([^;\s]+)\s*(?:;(.*))?$/;
  */
 
 function parseAccept(accept) {
-  var accepts = splitMediaTypes(accept);
+  var accepts = splitQuoted(accept, ',');
 
   for (var i = 0, j = 0; i < accepts.length; i++) {
     var mediaType = parseMediaType(accepts[i].trim(), i);
@@ -209,23 +209,6 @@ function isQuality(spec) {
 }
 
 /**
- * Count the number of quotes in a string.
- * @private
- */
-
-function quoteCount(string) {
-  var count = 0;
-  var index = 0;
-
-  while ((index = string.indexOf('"', index)) !== -1) {
-    count++;
-    index++;
-  }
-
-  return count;
-}
-
-/**
  * Split a key value pair.
  * @private
  */
@@ -246,25 +229,36 @@ function splitKeyValuePair(str) {
 }
 
 /**
- * Split an Accept header into media types.
+ * Split a string at delimiters outside double quotes.
  * @private
  */
 
-function splitMediaTypes(accept) {
-  var accepts = accept.split(',');
+function splitQuoted(str, delimiter) {
+  var quote = str.indexOf('"');
+  if (quote === -1) {
+    return str.split(delimiter);
+  }
 
-  for (var i = 1, j = 0; i < accepts.length; i++) {
-    if (quoteCount(accepts[j]) % 2 == 0) {
-      accepts[++j] = accepts[i];
+  var parts = [];
+  var start = 0;
+  var end = str.indexOf(delimiter);
+
+  while (end !== -1) {
+    if (quote !== -1 && quote < end) {
+      var close = str.indexOf('"', quote + 1);
+      if (close === -1) break;
+
+      quote = str.indexOf('"', close + 1);
+      if (end < close) end = str.indexOf(delimiter, close + 1);
     } else {
-      accepts[j] += ',' + accepts[i];
+      parts.push(str.slice(start, end));
+      start = end + 1;
+      end = str.indexOf(delimiter, start);
     }
   }
 
-  // trim accepts
-  accepts.length = j + 1;
-
-  return accepts;
+  parts.push(str.slice(start));
+  return parts;
 }
 
 /**
@@ -273,18 +267,7 @@ function splitMediaTypes(accept) {
  */
 
 function splitParameters(str) {
-  var parameters = str.split(';');
-
-  for (var i = 1, j = 0; i < parameters.length; i++) {
-    if (quoteCount(parameters[j]) % 2 == 0) {
-      parameters[++j] = parameters[i];
-    } else {
-      parameters[j] += ';' + parameters[i];
-    }
-  }
-
-  // trim parameters
-  parameters.length = j + 1;
+  var parameters = splitQuoted(str, ';');
 
   for (var i = 0; i < parameters.length; i++) {
     parameters[i] = parameters[i].trim();

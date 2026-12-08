@@ -1,0 +1,734 @@
+// Fontz: A Microlang for making fonts in plain text.
+// Under fontz, each line is a glyph: a character, space, U+00E9, or several characters for a ligature.
+// Shapes: grid (each # is a square), path (SVG path data, y up from the baseline), svg (SVG path data, y down from the ascender), rect, circle and ring.
+// buildTtf writes the font file.
+
+fontzNumberAtom
+ extends floatAtom
+
+fontzGlyphNameAtom
+ extends stringAtom
+ paint keyword
+
+fontzTextAtom
+ extends stringAtom
+
+abstractFontzSettingParser
+ atoms cueAtom
+ catchAllAtomType fontzTextAtom
+fontzFamilyParser
+ cue family
+ extends abstractFontzSettingParser
+fontzStyleParser
+ cue style
+ description Regular, Bold, Italic, Bold Italic, or any other style name.
+ extends abstractFontzSettingParser
+fontzVersionParser
+ cue version
+ extends abstractFontzSettingParser
+fontzDesignerParser
+ cue designer
+ extends abstractFontzSettingParser
+fontzLicenseParser
+ cue license
+ extends abstractFontzSettingParser
+fontzSampleParser
+ cue sample
+ description Preview text.
+ extends abstractFontzSettingParser
+
+abstractFontzMetricParser
+ atoms cueAtom fontzNumberAtom
+fontzUnitsPerEmParser
+ cue unitsPerEm
+ extends abstractFontzMetricParser
+fontzAscenderParser
+ cue ascender
+ extends abstractFontzMetricParser
+fontzDescenderParser
+ cue descender
+ extends abstractFontzMetricParser
+fontzLineGapParser
+ cue lineGap
+ extends abstractFontzMetricParser
+fontzPixelParser
+ cue pixel
+ description Size of each grid square. Defaults to unitsPerEm / 10.
+ extends abstractFontzMetricParser
+
+fontzKernParser
+ cue kern
+ description Adjust the space between two glyphs.
+ atoms cueAtom fontzGlyphNameAtom fontzGlyphNameAtom fontzNumberAtom
+
+fontzWidthParser
+ cue width
+ description Advance width.
+ atoms cueAtom fontzNumberAtom
+
+fontzPathParser
+ cue path
+ description SVG path data in font units, y up from the baseline. M L H V Q T C S Z.
+ catchAllAtomType fontzTextAtom
+ javascript
+  toContours(ctx) {
+    return ctx.Fontz.path(this.content || "")
+  }
+
+fontzSvgParser
+ cue svg
+ description SVG path data, y down from the ascender, as drawn in most SVG editors.
+ catchAllAtomType fontzTextAtom
+ javascript
+  toContours(ctx) {
+    return ctx.Fontz.path(this.content || "", (x, y) => ({ x, y: ctx.ascender - y })).map(contour => contour.reverse())
+  }
+
+fontzRectParser
+ cue rect
+ description x y width height
+ atoms cueAtom fontzNumberAtom fontzNumberAtom fontzNumberAtom fontzNumberAtom
+ javascript
+  toContours(ctx) {
+    return ctx.Fontz.rect(...this.atoms.slice(1).map(Number))
+  }
+
+fontzCircleParser
+ cue circle
+ description cx cy radius
+ atoms cueAtom fontzNumberAtom fontzNumberAtom fontzNumberAtom
+ javascript
+  toContours(ctx) {
+    return ctx.Fontz.circle(...this.atoms.slice(1).map(Number))
+  }
+
+fontzRingParser
+ cue ring
+ description cx cy outerRadius innerRadius
+ atoms cueAtom fontzNumberAtom fontzNumberAtom fontzNumberAtom fontzNumberAtom
+ javascript
+  toContours(ctx) {
+    return ctx.Fontz.ring(...this.atoms.slice(1).map(Number))
+  }
+
+fontzGridRowParser
+ baseParser blobParser
+
+fontzGridParser
+ cue grid
+ description Each # is a filled square. The bottom row sits on the baseline. An optional number sets how many rows go below it.
+ atoms cueAtom
+ catchAllAtomType fontzNumberAtom
+ catchAllParser fontzGridRowParser
+ javascript
+  get rows() {
+    return this.map(row => row.getLine().trim())
+  }
+  toContours(ctx) {
+    return ctx.Fontz.grid(this.rows, ctx.pixel, Number(this.getAtom(1) || 0))
+  }
+  gridAdvance(ctx) {
+    return (Math.max(0, ...this.rows.map(row => Array.from(row).length)) + 1) * ctx.pixel
+  }
+
+fontzGlyphParser
+ description A glyph: a character, space, U+00E9, or several characters for a ligature. An optional number sets the width.
+ atoms fontzGlyphNameAtom
+ catchAllAtomType fontzNumberAtom
+ inScope fontzWidthParser fontzGridParser fontzPathParser fontzSvgParser fontzRectParser fontzCircleParser fontzRingParser slashCommentParser
+ javascript
+  get isFontzGlyph() {
+    return true
+  }
+  toGlyph(ctx) {
+    const contours = []
+    for (const child of this.filter(child => child.toContours)) contours.push(...child.toContours(ctx))
+    const width = this.get("width") ?? this.getAtom(1)
+    const grids = this.filter(child => child.gridAdvance)
+    const advance = width !== undefined ? Number(width) : grids.length ? Math.max(...grids.map(grid => grid.gridAdvance(ctx))) : undefined
+    return { name: this.getAtom(0), advance, contours }
+  }
+
+abstractBuildFontParser
+ extends abstractBuildCommandParser
+ javascript
+  async buildTwo(options) {
+    if (!this.isNodeJs()) return
+    const { root } = this
+    const { fileSystem, folderPath, filename, path } = root
+    const fontz = root.topDownArray.find(particle => particle.isFontz)
+    if (!fontz) return root.log(`No fontz block in ${filename}`)
+    const bytes = Buffer.from(fontz.toFont(this.extension.toLowerCase()))
+    for (const name of this.outputFileNames) {
+      await fileSystem.writeProduct(path.join(folderPath, name), bytes)
+      root.log(`💾 Built ${name} from ${filename}`)
+    }
+  }
+buildTtfParser
+ description Compile the fontz block to a TrueType font.
+ extends abstractBuildFontParser
+
+fontzParser
+ description Make a font in plain text.
+ extends abstractScrollParser
+ cueFromId
+ atoms cueAtom
+ catchAllAtomType fontzTextAtom
+ inScope fontzFamilyParser fontzStyleParser fontzVersionParser fontzDesignerParser fontzLicenseParser fontzSampleParser fontzUnitsPerEmParser fontzAscenderParser fontzDescenderParser fontzLineGapParser fontzPixelParser fontzKernParser slashCommentParser
+ catchAllParser fontzGlyphParser
+ example
+  fontz Pixie
+   a
+    grid
+     .###.
+     ....#
+     .####
+     #...#
+     .####
+   b
+    path M0 0 L0 700 L100 700 L100 400 Q500 500 500 200 Q500 0 0 0 Z
+   space 300
+   kern a b -50
+ javascript
+  get isFontz() {
+    return true
+  }
+  get fontSpec() {
+    const unitsPerEm = Number(this.get("unitsPerEm") || 1000)
+    const number = (cue, fallback) => (this.has(cue) ? Number(this.get(cue)) : fallback)
+    const ctx = {
+      Fontz: this.constructor.Fontz,
+      unitsPerEm,
+      ascender: number("ascender", Math.round(unitsPerEm * 0.8)),
+      descender: number("descender", -Math.round(unitsPerEm * 0.2)),
+      pixel: number("pixel", unitsPerEm / 10)
+    }
+    return {
+      family: this.get("family") || this.content || "Fontz",
+      style: this.get("style") || "Regular",
+      version: this.get("version") || "1.0",
+      designer: this.get("designer"),
+      license: this.get("license"),
+      unitsPerEm,
+      ascender: ctx.ascender,
+      descender: ctx.descender,
+      lineGap: number("lineGap", 0),
+      glyphs: this.filter(particle => particle.isFontzGlyph).map(glyph => glyph.toGlyph(ctx)),
+      kerns: this.findParticles("kern").map(kern => [kern.getAtom(1), kern.getAtom(2), Number(kern.getAtom(3))])
+    }
+  }
+  get font() {
+    return new this.constructor.Fontz(this.fontSpec)
+  }
+  toFont(format) {
+    const { font } = this
+    return font.toTtf()
+  }
+  buildHtml() {
+    const { font } = this
+    const bytes = font.toTtf()
+    let binary = ""
+    for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192))
+    const base64 = typeof Buffer !== "undefined" ? Buffer.from(bytes).toString("base64") : btoa(binary)
+    const escape = text => String(text).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c])
+    const family = "fontz-" + font.spec.family.replace(/[^a-zA-Z0-9]/g, "") + "-" + (this.lineIndex || 0)
+    const cells = font.glyphs
+      .slice(1)
+      .map(glyph => {
+        const text = glyph.unicode !== undefined ? String.fromCodePoint(glyph.unicode) : String.fromCodePoint(...glyph.components)
+        return `<div class="fontzCell"><div class="fontzGlyph">${escape(text)}</div><div class="fontzName">${escape(glyph.name)}</div></div>`
+      })
+      .join("")
+    const sample = this.get("sample")
+    const css = `@font-face{font-family:"${family}";src:url(data:font/ttf;base64,${base64}) format("truetype")}`
+      + `.fontzSample,.fontzGlyph{font-family:"${family}";line-height:1.2}`
+      + `.fontzSample{font-size:64px;margin:0 0 16px;overflow-wrap:anywhere}`
+      + `.fontzGlyphs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}`
+      + `.fontzCell{border:1px solid rgba(0,0,0,0.15);border-radius:6px;padding:6px;text-align:center}`
+      + `.fontzGlyph{font-size:48px;white-space:pre}`
+      + `.fontzName{font-size:11px;opacity:0.6}`
+    return `<style>${css}</style><div class="fontz">${sample ? `<div class="fontzSample">${escape(sample)}</div>` : ""}<div class="fontzGlyphs">${cells}</div></div>`
+  }
+  static Fontz = class Fontz {
+    static check(ok, message) {
+      if (!ok) throw new Error("fontz: " + message)
+    }
+    // Glyph names: a character, space, U+00E9, or several characters for a ligature.
+    static parseName(name) {
+      if (name === "space") return { unicode: 32 }
+      const hex = name.match(/^(?:U\+|u\+|uni)([0-9a-fA-F]{4,6})$/)
+      if (hex) return { unicode: parseInt(hex[1], 16) }
+      const chars = Array.from(name)
+      if (chars.length === 1) return { unicode: chars[0].codePointAt(0) }
+      return { components: chars.map(c => c.codePointAt(0)) }
+    }
+    static postName(glyph) {
+      const one = code => (code < 128 && /[A-Za-z]/.test(String.fromCodePoint(code)) ? String.fromCodePoint(code) : code === 32 ? "space" : code > 0xffff ? "u" + code.toString(16).toUpperCase() : "uni" + code.toString(16).toUpperCase().padStart(4, "0"))
+      return glyph.unicode !== undefined ? one(glyph.unicode) : glyph.components.map(one).join("_")
+    }
+    // ---------- Shapes. Contours are arrays of {x, y, on}, y up, in font units. ----------
+    static rect(x, y, w, h) {
+      return [[{ x, y, on: true }, { x, y: y + h, on: true }, { x: x + w, y: y + h, on: true }, { x: x + w, y, on: true }]]
+    }
+    static circle(cx, cy, r, clockwise = true) {
+      const points = []
+      const step = Math.PI / 4
+      const far = r / Math.cos(step / 2)
+      for (let k = 0; k < 8; k++) {
+        const a = (clockwise ? -1 : 1) * k * step
+        const b = a + (clockwise ? -1 : 1) * (step / 2)
+        points.push({ x: cx + r * Math.cos(a), y: cy + r * Math.sin(a), on: true })
+        points.push({ x: cx + far * Math.cos(b), y: cy + far * Math.sin(b), on: false })
+      }
+      return [points]
+    }
+    static ring(cx, cy, outer, inner) {
+      return this.circle(cx, cy, outer, true).concat(this.circle(cx, cy, inner, false))
+    }
+    // Each "#" is a filled square. Traces the outline of the filled area so squares merge cleanly.
+    static grid(rows, pixel, below = 0) {
+      const filled = new Set()
+      const height = rows.length
+      rows.forEach((row, i) => Array.from(row).forEach((c, j) => { if (c === "#") filled.add(j + "," + (height - 1 - i - below)) }))
+      const edges = new Map()
+      const key = (x, y) => x + "," + y
+      const add = (x0, y0, x1, y1) => {
+        const reverse = key(x1, y1) + ">" + key(x0, y0)
+        if (edges.has(reverse)) edges.delete(reverse)
+        else edges.set(key(x0, y0) + ">" + key(x1, y1), { x0, y0, x1, y1 })
+      }
+      for (const cell of filled) {
+        const [x, y] = cell.split(",").map(Number)
+        add(x, y, x, y + 1)
+        add(x, y + 1, x + 1, y + 1)
+        add(x + 1, y + 1, x + 1, y)
+        add(x + 1, y, x, y)
+      }
+      const from = new Map()
+      for (const edge of edges.values()) {
+        const k = key(edge.x0, edge.y0)
+        if (!from.has(k)) from.set(k, [])
+        from.get(k).push(edge)
+      }
+      const used = new Set()
+      const contours = []
+      for (const first of edges.values()) {
+        if (used.has(first)) continue
+        const loop = []
+        let edge = first
+        while (edge && !used.has(edge)) {
+          used.add(edge)
+          loop.push(edge)
+          const dx = edge.x1 - edge.x0, dy = edge.y1 - edge.y0
+          const options = (from.get(key(edge.x1, edge.y1)) || []).filter(e => !used.has(e))
+          // Prefer right turn, then straight, then left, so diagonal neighbors stay separate.
+          const rank = e => {
+            const ex = e.x1 - e.x0, ey = e.y1 - e.y0
+            if (ex === dy && ey === -dx) return 0
+            if (ex === dx && ey === dy) return 1
+            return 2
+          }
+          edge = options.sort((a, b) => rank(a) - rank(b))[0]
+        }
+        const points = []
+        loop.forEach((e, i) => {
+          const prev = loop[(i - 1 + loop.length) % loop.length]
+          const turned = prev.x1 - prev.x0 !== e.x1 - e.x0 || prev.y1 - prev.y0 !== e.y1 - e.y0
+          if (turned) points.push({ x: e.x0 * pixel, y: e.y0 * pixel, on: true })
+        })
+        contours.push(points)
+      }
+      return contours
+    }
+    static cubicToQuads(p0, c1, c2, p3, tolerance = 1) {
+      const d = (Math.sqrt(3) / 36) * Math.hypot(p3.x - 3 * c2.x + 3 * c1.x - p0.x, p3.y - 3 * c2.y + 3 * c1.y - p0.y)
+      const n = Math.min(16, Math.max(1, Math.ceil(Math.cbrt(d / tolerance))))
+      const at = t => {
+        const u = 1 - t
+        return { x: u * u * u * p0.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * p3.x, y: u * u * u * p0.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * p3.y }
+      }
+      const slope = t => {
+        const u = 1 - t
+        return { x: 3 * (u * u * (c1.x - p0.x) + 2 * u * t * (c2.x - c1.x) + t * t * (p3.x - c2.x)), y: 3 * (u * u * (c1.y - p0.y) + 2 * u * t * (c2.y - c1.y) + t * t * (p3.y - c2.y)) }
+      }
+      const quads = []
+      for (let i = 0; i < n; i++) {
+        const t0 = i / n, t1 = (i + 1) / n, h = (t1 - t0) / 3
+        const a = at(t0), b = at(t1), da = slope(t0), db = slope(t1)
+        const q1 = { x: a.x + h * da.x, y: a.y + h * da.y }
+        const q2 = { x: b.x - h * db.x, y: b.y - h * db.y }
+        quads.push([{ x: (3 * (q1.x + q2.x) - (a.x + b.x)) / 4, y: (3 * (q1.y + q2.y) - (a.y + b.y)) / 4 }, i === n - 1 ? p3 : b])
+      }
+      return quads
+    }
+    // SVG path data: M L H V Q T C S Z, absolute and relative. map(x, y) converts to font units.
+    static path(d, map = (x, y) => ({ x, y })) {
+      const tokens = d.match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?/g) || []
+      const contours = []
+      let contour = null, cmd = null, i = 0
+      let cur = { x: 0, y: 0 }, start = { x: 0, y: 0 }, lastCubic = null, lastQuad = null
+      const num = () => {
+        this.check(i < tokens.length && !/[a-zA-Z]/.test(tokens[i]), "path is missing a number near " + JSON.stringify(d))
+        return parseFloat(tokens[i++])
+      }
+      const close = () => {
+        if (contour) {
+          const pts = contour.filter((p, k) => k === 0 || !(p.on && contour[k - 1].on && p.x === contour[k - 1].x && p.y === contour[k - 1].y))
+          const last = pts[pts.length - 1]
+          if (pts.length > 1 && last.on && last.x === pts[0].x && last.y === pts[0].y) pts.pop()
+          if (pts.length > 2) contours.push(pts.map(p => Object.assign(map(p.x, p.y), { on: p.on })))
+        }
+        contour = null
+      }
+      const begin = () => { if (!contour) contour = [{ x: cur.x, y: cur.y, on: true }] }
+      while (i < tokens.length) {
+        if (/[a-zA-Z]/.test(tokens[i])) cmd = tokens[i++]
+        this.check(cmd, "path must start with a command")
+        const rel = cmd === cmd.toLowerCase()
+        const C = cmd.toUpperCase()
+        const ox = rel ? cur.x : 0, oy = rel ? cur.y : 0
+        if (C === "Z") {
+          close()
+          cur = { ...start }
+          lastCubic = lastQuad = null
+          continue
+        }
+        this.check("MLHVQTCS".includes(C), "unsupported path command " + cmd)
+        if (C === "M") {
+          close()
+          cur = { x: ox + num(), y: oy + num() }
+          start = { ...cur }
+          begin()
+          cmd = rel ? "l" : "L"
+          lastCubic = lastQuad = null
+          continue
+        }
+        begin()
+        if (C === "L") cur = { x: ox + num(), y: oy + num() }
+        else if (C === "H") cur = { x: ox + num(), y: cur.y }
+        else if (C === "V") cur = { x: cur.x, y: oy + num() }
+        if ("LHV".includes(C)) {
+          contour.push({ ...cur, on: true })
+          lastCubic = lastQuad = null
+          continue
+        }
+        if (C === "Q" || C === "T") {
+          const c = C === "Q" ? { x: ox + num(), y: oy + num() } : lastQuad ? { x: 2 * cur.x - lastQuad.x, y: 2 * cur.y - lastQuad.y } : { ...cur }
+          const p = { x: ox + num(), y: oy + num() }
+          contour.push({ ...c, on: false }, { ...p, on: true })
+          lastQuad = c
+          lastCubic = null
+          cur = p
+          continue
+        }
+        const c1 = C === "C" ? { x: ox + num(), y: oy + num() } : lastCubic ? { x: 2 * cur.x - lastCubic.x, y: 2 * cur.y - lastCubic.y } : { ...cur }
+        const c2 = { x: ox + num(), y: oy + num() }
+        const p = { x: ox + num(), y: oy + num() }
+        for (const [q, end] of this.cubicToQuads(cur, c1, c2, p)) contour.push({ ...q, on: false }, { ...end, on: true })
+        lastCubic = c2
+        lastQuad = null
+        cur = p
+      }
+      close()
+      return contours
+    }
+    // ---------- Binary ----------
+    static writer() {
+      const b = []
+      const w = {
+        b,
+        u8: v => b.push(v & 255),
+        u16: v => { v = Math.round(v) & 0xffff; b.push(v >> 8, v & 255) },
+        i16: v => w.u16(Math.round(v) < 0 ? Math.round(v) + 65536 : Math.round(v)),
+        u32: v => { v = Math.round(v) >>> 0; b.push(v >>> 24, (v >>> 16) & 255, (v >>> 8) & 255, v & 255) },
+        fixed: v => w.u32(Math.round(v * 65536)),
+        tag: s => { for (const c of s.padEnd(4, " ").slice(0, 4)) b.push(c.charCodeAt(0)) },
+        bytes: a => { for (const x of a) b.push(x) },
+        pad: () => { while (b.length % 4) b.push(0) },
+        done: () => Uint8Array.from(b)
+      }
+      return w
+    }
+    static checksum(bytes) {
+      let sum = 0
+      for (let i = 0; i < bytes.length; i += 4) sum = (sum + (((bytes[i] << 24) | ((bytes[i + 1] || 0) << 16) | ((bytes[i + 2] || 0) << 8) | (bytes[i + 3] || 0)) >>> 0)) >>> 0
+      return sum
+    }
+    // spec: {family, style, unitsPerEm, ascender, descender, version, designer, license, glyphs: [{name, advance, contours}], kerns: [[left, right, value]]}
+    constructor(spec) {
+      this.spec = spec
+    }
+    get glyphs() {
+      if (this._glyphs) return this._glyphs
+      const { spec } = this
+      const upem = spec.unitsPerEm
+      const notdef = { name: ".notdef", advance: Math.round(upem / 2), contours: Fontz.rect(50, 0, upem / 2 - 100, spec.ascender * 0.9).concat(Fontz.rect(100, 50, upem / 2 - 200, spec.ascender * 0.9 - 100).map(c => c.reverse())) }
+      const byName = new Map()
+      for (const glyph of spec.glyphs) {
+        const parsed = Fontz.parseName(glyph.name)
+        const id = parsed.unicode !== undefined ? "u" + parsed.unicode : "l" + parsed.components.join(",")
+        byName.set(id, Object.assign({}, glyph, parsed))
+      }
+      if (!byName.has("u32")) byName.set("u32", { name: "space", unicode: 32, contours: [] })
+      const glyphs = [notdef, ...byName.values()]
+      glyphs.forEach((glyph, index) => {
+        glyph.index = index
+        glyph.contours = (glyph.contours || []).map(c => c.map(p => ({ x: Math.round(p.x), y: Math.round(p.y), on: p.on }))).filter(c => c.length > 2)
+        const pts = glyph.contours.flat()
+        glyph.empty = !pts.length
+        glyph.xMin = glyph.empty ? 0 : Math.min(...pts.map(p => p.x))
+        glyph.xMax = glyph.empty ? 0 : Math.max(...pts.map(p => p.x))
+        glyph.yMin = glyph.empty ? 0 : Math.min(...pts.map(p => p.y))
+        glyph.yMax = glyph.empty ? 0 : Math.max(...pts.map(p => p.y))
+        if (glyph.advance === undefined) glyph.advance = glyph.empty ? Math.round(upem / 4) : glyph.xMax + Math.max(glyph.xMin, 0)
+        glyph.advance = Math.max(0, Math.round(glyph.advance))
+        glyph.postName = index ? Fontz.postName(glyph) : ".notdef"
+      })
+      this.cmap = new Map(glyphs.filter(g => g.unicode !== undefined).map(g => [g.unicode, g.index]))
+      for (const g of glyphs) if (g.components) for (const c of g.components) Fontz.check(this.cmap.has(c), `ligature ${g.name} needs a glyph for ${String.fromCodePoint(c)}`)
+      return (this._glyphs = glyphs)
+    }
+    gidOf(name) {
+      const parsed = Fontz.parseName(name)
+      const glyph = this.glyphs.find(g => (parsed.unicode !== undefined ? g.unicode === parsed.unicode : g.components && g.components.join() === parsed.components.join()))
+      Fontz.check(glyph, "kern refers to missing glyph " + name)
+      return glyph.index
+    }
+    get names() {
+      const { family, style } = this.spec
+      const ribbi = ["Regular", "Bold", "Italic", "Bold Italic"].includes(style)
+      const ps = (family + "-" + style).replace(/[^\x21-\x7e]|[\[\](){}<>\/%]/g, "").slice(0, 63) || "Fontz-Regular"
+      const names = {
+        1: ribbi ? family : family + " " + style,
+        2: ribbi ? style : "Regular",
+        3: this.spec.version + ";" + ps,
+        4: family + " " + style,
+        5: "Version " + Number(this.spec.version).toFixed(3),
+        6: ps
+      }
+      if (this.spec.designer) names[9] = this.spec.designer
+      if (this.spec.license) names[13] = this.spec.license
+      if (!ribbi) Object.assign(names, { 16: family, 17: style })
+      return names
+    }
+    get tables() {
+      const { spec, glyphs } = this
+      const upem = spec.unitsPerEm
+      const inked = glyphs.filter(g => !g.empty)
+      const bbox = {
+        xMin: Math.min(0, ...inked.map(g => g.xMin)), yMin: Math.min(0, ...inked.map(g => g.yMin)),
+        xMax: Math.max(0, ...inked.map(g => g.xMax)), yMax: Math.max(0, ...inked.map(g => g.yMax))
+      }
+      const bold = /bold/i.test(spec.style), italic = /italic|oblique/i.test(spec.style)
+      const tables = {}
+      // glyf + loca
+      const glyf = Fontz.writer()
+      const offsets = []
+      for (const g of glyphs) {
+        offsets.push(glyf.b.length)
+        if (g.empty) continue
+        glyf.i16(g.contours.length)
+        glyf.i16(g.xMin), glyf.i16(g.yMin), glyf.i16(g.xMax), glyf.i16(g.yMax)
+        let end = -1
+        for (const c of g.contours) glyf.u16((end += c.length))
+        glyf.u16(0)
+        const flags = [], xs = Fontz.writer(), ys = Fontz.writer()
+        let px = 0, py = 0
+        for (const p of g.contours.flat()) {
+          const dx = p.x - px, dy = p.y - py
+          let flag = p.on ? 1 : 0
+          if (dx === 0) flag |= 0x10
+          else if (Math.abs(dx) < 256) { flag |= 0x02 | (dx > 0 ? 0x10 : 0); xs.u8(Math.abs(dx)) }
+          else xs.i16(dx)
+          if (dy === 0) flag |= 0x20
+          else if (Math.abs(dy) < 256) { flag |= 0x04 | (dy > 0 ? 0x20 : 0); ys.u8(Math.abs(dy)) }
+          else ys.i16(dy)
+          flags.push(flag)
+          px = p.x, py = p.y
+        }
+        glyf.bytes(flags), glyf.bytes(xs.b), glyf.bytes(ys.b)
+        glyf.pad()
+      }
+      offsets.push(glyf.b.length)
+      tables.glyf = glyf.done()
+      const loca = Fontz.writer()
+      offsets.forEach(o => loca.u32(o))
+      tables.loca = loca.done()
+      // head
+      const date = (Date.UTC(2026, 0, 1) - Date.UTC(1904, 0, 1)) / 1000
+      const head = Fontz.writer()
+      head.u16(1), head.u16(0), head.fixed(Number(spec.version) || 1), head.u32(0), head.u32(0x5f0f3cf5)
+      head.u16(0x000b), head.u16(upem), head.u32(0), head.u32(date), head.u32(0), head.u32(date)
+      head.i16(bbox.xMin), head.i16(bbox.yMin), head.i16(bbox.xMax), head.i16(bbox.yMax)
+      head.u16((bold ? 1 : 0) | (italic ? 2 : 0)), head.u16(8), head.i16(2), head.i16(1), head.i16(0)
+      tables.head = head.done()
+      // hhea + hmtx
+      const hhea = Fontz.writer()
+      hhea.u16(1), hhea.u16(0), hhea.i16(spec.ascender), hhea.i16(spec.descender), hhea.i16(spec.lineGap || 0)
+      hhea.u16(Math.max(...glyphs.map(g => g.advance)))
+      hhea.i16(Math.min(0, ...inked.map(g => g.xMin))), hhea.i16(Math.min(0, ...inked.map(g => g.advance - g.xMax))), hhea.i16(Math.max(0, ...inked.map(g => g.xMax)))
+      hhea.i16(italic ? 1000 : 1), hhea.i16(italic ? 212 : 0), hhea.i16(0)
+      for (let k = 0; k < 4; k++) hhea.i16(0)
+      hhea.i16(0), hhea.u16(glyphs.length)
+      tables.hhea = hhea.done()
+      const hmtx = Fontz.writer()
+      glyphs.forEach(g => (hmtx.u16(g.advance), hmtx.i16(g.xMin)))
+      tables.hmtx = hmtx.done()
+      // maxp
+      const maxp = Fontz.writer()
+      maxp.u32(0x00010000), maxp.u16(glyphs.length)
+      maxp.u16(Math.max(0, ...glyphs.map(g => g.contours.flat().length))), maxp.u16(Math.max(0, ...glyphs.map(g => g.contours.length)))
+      maxp.u16(0), maxp.u16(0), maxp.u16(2)
+      for (let k = 0; k < 8; k++) maxp.u16(0)
+      tables.maxp = maxp.done()
+      // cmap
+      const codes = [...this.cmap.keys()].sort((a, b) => a - b)
+      const bmp = codes.filter(c => c < 0xffff)
+      const segments = []
+      for (const c of bmp) {
+        const last = segments[segments.length - 1]
+        const gid = this.cmap.get(c)
+        if (last && c === last.end + 1 && gid - c === last.delta) last.end = c
+        else segments.push({ start: c, end: c, delta: gid - c })
+      }
+      segments.push({ start: 0xffff, end: 0xffff, delta: 1 })
+      const f4 = Fontz.writer()
+      const n = segments.length, power = 2 ** Math.floor(Math.log2(n))
+      f4.u16(4), f4.u16(16 + 8 * n), f4.u16(0), f4.u16(2 * n), f4.u16(2 * power), f4.u16(Math.log2(power)), f4.u16(2 * n - 2 * power)
+      segments.forEach(s => f4.u16(s.end)), f4.u16(0)
+      segments.forEach(s => f4.u16(s.start)), segments.forEach(s => f4.u16(s.delta)), segments.forEach(() => f4.u16(0))
+      const subtables = [[0, 3, f4.b], [3, 1, f4.b]]
+      if (codes.some(c => c > 0xffff)) {
+        const groups = []
+        for (const c of codes) {
+          const last = groups[groups.length - 1], gid = this.cmap.get(c)
+          if (last && c === last.end + 1 && gid === last.gid + (c - last.start)) last.end = c
+          else groups.push({ start: c, end: c, gid })
+        }
+        const f12 = Fontz.writer()
+        f12.u16(12), f12.u16(0), f12.u32(16 + 12 * groups.length), f12.u32(0), f12.u32(groups.length)
+        groups.forEach(g => (f12.u32(g.start), f12.u32(g.end), f12.u32(g.gid)))
+        subtables.splice(1, 0, [0, 4, f12.b])
+        subtables.push([3, 10, f12.b])
+      }
+      const cmap = Fontz.writer()
+      cmap.u16(0), cmap.u16(subtables.length)
+      let offset = 4 + 8 * subtables.length
+      const placed = new Map()
+      const data = []
+      for (const [platform, encoding, bytes] of subtables) {
+        if (!placed.has(bytes)) { placed.set(bytes, offset); data.push(bytes); offset += bytes.length }
+        cmap.u16(platform), cmap.u16(encoding), cmap.u32(placed.get(bytes))
+      }
+      data.forEach(d => cmap.bytes(d))
+      tables.cmap = cmap.done()
+      // name
+      const records = Object.entries(this.names).map(([id, text]) => [Number(id), String(text)])
+      const name = Fontz.writer()
+      name.u16(0), name.u16(records.length), name.u16(6 + 12 * records.length)
+      const strings = Fontz.writer()
+      for (const [id, text] of records) {
+        const start = strings.b.length
+        for (let k = 0; k < text.length; k++) strings.u16(text.charCodeAt(k))
+        name.u16(3), name.u16(1), name.u16(0x409), name.u16(id), name.u16(strings.b.length - start), name.u16(start)
+      }
+      name.bytes(strings.b)
+      tables.name = name.done()
+      // OS/2
+      const yOf = code => { const g = glyphs[this.cmap.get(code)]; return g && !g.empty ? g.yMax : 0 }
+      const xHeight = yOf(120) || Math.round(spec.ascender / 2), capHeight = yOf(72) || Math.round(spec.ascender * 0.7)
+      const advances = glyphs.filter(g => g.advance).map(g => g.advance)
+      const ligatures = glyphs.filter(g => g.components)
+      const os2 = Fontz.writer()
+      os2.u16(4), os2.i16(advances.reduce((a, b) => a + b, 0) / (advances.length || 1)), os2.u16(bold ? 700 : 400), os2.u16(5), os2.u16(0)
+      for (const v of [0.65, 0.6, 0, 0.075, 0.65, 0.6, 0, 0.35]) os2.i16(v * upem)
+      os2.i16(upem / 20), os2.i16(xHeight / 2 + upem / 40), os2.i16(0)
+      for (let k = 0; k < 10; k++) os2.u8(0)
+      const has = (lo, hi) => codes.some(c => c >= lo && c <= hi)
+      os2.u32((has(0, 0x7f) ? 1 : 0) | (has(0x80, 0xff) ? 2 : 0) | (has(0x100, 0x17f) ? 4 : 0) | (has(0x180, 0x24f) ? 8 : 0))
+      os2.u32(codes.some(c => c > 0xffff) ? 1 << 25 : 0), os2.u32(0), os2.u32(0)
+      os2.tag("NONE")
+      os2.u16((italic ? 1 : 0) | (bold ? 0x20 : 0) | (!bold && !italic ? 0x40 : 0) | 0x80)
+      os2.u16(Math.min(0xffff, codes[0] || 0)), os2.u16(Math.min(0xffff, codes[codes.length - 1] || 0))
+      os2.i16(spec.ascender), os2.i16(spec.descender), os2.i16(spec.lineGap || 0)
+      os2.u16(Math.max(bbox.yMax, spec.ascender)), os2.u16(Math.max(-bbox.yMin, -spec.descender))
+      os2.u32(1), os2.u32(0)
+      os2.i16(xHeight), os2.i16(capHeight), os2.u16(0), os2.u16(32), os2.u16(Math.max(1, spec.kerns.length ? 2 : 0, ...ligatures.map(g => g.components.length)))
+      tables["OS/2"] = os2.done()
+      // post
+      const post = Fontz.writer()
+      const fixedPitch = new Set(advances).size === 1
+      post.u32(0x00020000), post.fixed(italic ? -12 : 0), post.i16(-upem / 10), post.i16(upem / 20), post.u32(fixedPitch ? 1 : 0)
+      for (let k = 0; k < 4; k++) post.u32(0)
+      post.u16(glyphs.length)
+      glyphs.forEach((g, k) => post.u16(k ? 257 + k : 0))
+      glyphs.slice(1).forEach(g => { const s = g.postName.slice(0, 63); post.u8(s.length); for (const c of s) post.u8(c.charCodeAt(0)) })
+      tables.post = post.done()
+      // kern
+      if (spec.kerns.length) {
+        const pairs = new Map()
+        for (const [left, right, value] of spec.kerns) pairs.set(this.gidOf(left) * 65536 + this.gidOf(right), Math.round(value))
+        const sorted = [...pairs.entries()].sort((a, b) => a[0] - b[0])
+        const kern = Fontz.writer()
+        const p = 2 ** Math.floor(Math.log2(sorted.length))
+        kern.u16(0), kern.u16(1), kern.u16(0), kern.u16(14 + 6 * sorted.length), kern.u16(1)
+        kern.u16(sorted.length), kern.u16(p * 6), kern.u16(Math.log2(p)), kern.u16((sorted.length - p) * 6)
+        sorted.forEach(([k, v]) => (kern.u16(Math.floor(k / 65536)), kern.u16(k % 65536), kern.i16(v)))
+        tables.kern = kern.done()
+      }
+      // GSUB liga
+      if (ligatures.length) {
+        const sets = new Map()
+        for (const g of ligatures) {
+          const gids = g.components.map(c => this.cmap.get(c))
+          if (!sets.has(gids[0])) sets.set(gids[0], [])
+          sets.get(gids[0]).push({ glyph: g.index, rest: gids.slice(1) })
+        }
+        const firsts = [...sets.keys()].sort((a, b) => a - b)
+        const sub = Fontz.writer()
+        const setBytes = firsts.map(first => {
+          const ligs = sets.get(first).sort((a, b) => b.rest.length - a.rest.length)
+          const s = Fontz.writer()
+          s.u16(ligs.length)
+          let o = 2 + 2 * ligs.length
+          ligs.forEach(l => (s.u16(o), (o += 4 + 2 * l.rest.length)))
+          ligs.forEach(l => (s.u16(l.glyph), s.u16(l.rest.length + 1), l.rest.forEach(r => s.u16(r))))
+          return s.b
+        })
+        let o = 6 + 2 * firsts.length
+        const setOffsets = setBytes.map(b => ((o += b.length), o - b.length))
+        sub.u16(1), sub.u16(o), sub.u16(firsts.length)
+        setOffsets.forEach(x => sub.u16(x))
+        setBytes.forEach(b => sub.bytes(b))
+        sub.u16(1), sub.u16(firsts.length), firsts.forEach(f => sub.u16(f))
+        const gsub = Fontz.writer()
+        gsub.u16(1), gsub.u16(0), gsub.u16(10), gsub.u16(48), gsub.u16(62)
+        gsub.u16(2), gsub.tag("DFLT"), gsub.u16(14), gsub.tag("latn"), gsub.u16(26)
+        for (let k = 0; k < 2; k++) gsub.u16(4), gsub.u16(0), gsub.u16(0), gsub.u16(0xffff), gsub.u16(1), gsub.u16(0)
+        gsub.u16(1), gsub.tag("liga"), gsub.u16(8), gsub.u16(0), gsub.u16(1), gsub.u16(0)
+        gsub.u16(1), gsub.u16(4), gsub.u16(4), gsub.u16(0), gsub.u16(1), gsub.u16(8)
+        gsub.bytes(sub.b)
+        tables.GSUB = gsub.done()
+      }
+      return Object.keys(tables).sort().map(tag => ({ tag, data: tables[tag], checksum: Fontz.checksum(tables[tag]) }))
+    }
+    toTtf() {
+      const tables = this.tables
+      const n = tables.length, power = 2 ** Math.floor(Math.log2(n))
+      const font = Fontz.writer()
+      font.u32(0x00010000), font.u16(n), font.u16(power * 16), font.u16(Math.log2(power)), font.u16(n * 16 - power * 16)
+      let offset = 12 + 16 * n
+      for (const t of tables) {
+        font.tag(t.tag), font.u32(t.checksum), font.u32(offset), font.u32(t.data.length)
+        t.offset = offset
+        offset += Math.ceil(t.data.length / 4) * 4
+      }
+      for (const t of tables) (font.bytes(t.data), font.pad())
+      const bytes = font.done()
+      const adjustment = (0xb1b0afba - Fontz.checksum(bytes)) >>> 0
+      const head = tables.find(t => t.tag === "head")
+      new DataView(bytes.buffer).setUint32(head.offset + 8, adjustment)
+      new DataView(head.data.buffer).setUint32(8, adjustment)
+      return bytes
+    }
+  }

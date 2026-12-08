@@ -1,0 +1,11 @@
+buildHtml
+
+fontzExample.ttf
+assertHtmlIncludes @font-face{font-family:"fontzExample";src:url("fontzExample.ttf") format("truetype")}
+
+fonts/bar.otf My Bar
+assertHtmlIncludes @font-face{font-family:"My Bar";src:url("fonts/bar.otf") format("opentype")}
+
+* hello fontz
+ style font-family:fontzExample
+assertHtmlIncludes font-family:fontzExample;

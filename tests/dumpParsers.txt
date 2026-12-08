@@ -529,6 +529,7 @@
 
 
 
+
 assertionKindAtom
  enum includes excludes equals
  paint constant
@@ -4385,6 +4386,27 @@ quickCssParser
   buildHtml() {
    return `<link rel="stylesheet" type="text/css" href="${this.filename}">`
   }
+quickFontParser
+ popularity 0.000024
+ description Load a font file. Family defaults to the filename.
+ extends abstractQuickIncludeParser
+ example
+  pixie.ttf
+  * Hello
+   style font-family:pixie
+ atoms urlAtom
+ catchAllAtomType stringAtom
+ pattern ^[^\s]+\.(ttf|otf|woff2?)(?:\?[^\s]*)?(?:\s+.+)?$
+ boolean noSnippet true
+ javascript
+  get family() {
+   return this.getAtomsFrom(1).join(" ") || this.filename.split("/").pop().split("?")[0].replace(/\.[^.]+$/, "")
+  }
+  buildHtml() {
+   const ext = this.filename.split("?")[0].split(".").pop()
+   const format = { ttf: "truetype", otf: "opentype", woff: "woff", woff2: "woff2" }[ext]
+   return `<style>@font-face{font-family:"${this.family}";src:url("${this.filename}") format("${format}")}</style>`
+  }
 quickIncludeHtmlParser
  popularity 0.007524
  description Include an HTML file.
@@ -8091,7 +8113,7 @@ scrollParser
   }
   get scrollVersion() {
     // Keep in sync with package.json; checked by the scrollVersion test.
-    return "180.3.0"
+    return "180.4.0"
   }
   // Use the first paragraph for the description
   // todo: add a particle method version of get that gets you the first particle. (actulaly make get return array?)

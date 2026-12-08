@@ -34,6 +34,7 @@ https://scroll.surf/example.html
 https://scroll.surf/favicon.html
 https://scroll.surf/feed.html
 https://scroll.surf/fetchTest.html
+https://scroll.surf/fonts.html
 https://scroll.surf/footer.html
 https://scroll.surf/gazette.html
 https://scroll.surf/haml.html
