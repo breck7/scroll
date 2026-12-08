@@ -10,7 +10,7 @@ contacts.parsers
 
 mediumColumns 1
 printTitle
-datatable contactsExample.csv
+concepts
  printTable
 tableSearch
 
