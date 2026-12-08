@@ -122,6 +122,7 @@ useParserPoolParser,1
 buildMeasuresParser,1
 buildConceptsParser,1
 mediumColumnsParser,1
+openGraphImageParser,1
 debugParsersParser,1
 buildParsersParser,1
 printUsageStatsParser,1
