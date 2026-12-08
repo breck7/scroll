@@ -420,6 +420,11 @@ toStamp,,Print a directory to stamp with configurable filters.,0,,
 tr,,HTML tag.,0,"tr
 td Cell 1",
 twitter,,Twitter/X handle for the twitter:creator meta tag.,1,twitter @breckyunits,
+twitterPlayerMetaTags,,"Twitter/X player card meta tags for embeddable pages (480x480 by default). Reuses title, description, baseUrl, permalink and the twitter setting. Placed in <head> by the page wrapper.",1,"title Wheel of Fortune
+description A spinning wheel, letter board, sounds and a 3-player scoreboard.
+baseUrl https://example.com/
+twitter @breckyunits
+twitterPlayerMetaTags",
 ul,,HTML tag.,0,"ul
 li A list",
 useParserPool,,Load a cached parser pool.,0,,

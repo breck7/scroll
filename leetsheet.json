@@ -1365,6 +1365,12 @@
     "example": "twitter @breckyunits"
   },
   {
+    "id": "twitterPlayerMetaTags",
+    "description": "Twitter/X player card meta tags for embeddable pages (480x480 by default). Reuses title, description, baseUrl, permalink and the twitter setting. Placed in <head> by the page wrapper.",
+    "popularity": 1,
+    "example": "title Wheel of Fortune\ndescription A spinning wheel, letter board, sounds and a 3-player scoreboard.\nbaseUrl https://example.com/\ntwitter @breckyunits\ntwitterPlayerMetaTags"
+  },
+  {
     "id": "ul",
     "description": "HTML tag.",
     "popularity": 0,

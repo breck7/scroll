@@ -2,6 +2,11 @@
 
 permalink wheelOfFortuneTest.html
 buildHtml
+title Wheel of Fortune
+description A spinning wheel, letter board, sounds and a 3-player scoreboard.
+baseUrl https://example.com/
+twitter @breckyunits
+twitterPlayerMetaTags
 
 wheelOfFortune.parsers
 

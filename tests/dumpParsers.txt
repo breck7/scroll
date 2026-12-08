@@ -530,6 +530,7 @@
 
 
 
+
 assertionKindAtom
  enum includes excludes equals
  paint constant
@@ -2838,6 +2839,36 @@ twitterParser
  extends abstractTopLevelSingleMetaParser
  example
   twitter @breckyunits
+twitterPlayerMetaTagsParser
+ popularity 0.000001
+ cue twitterPlayerMetaTags
+ description Twitter/X player card meta tags for embeddable pages (480x480 by default). Reuses title, description, baseUrl, permalink and the twitter setting. Placed in <head> by the page wrapper.
+ extends abstractTopLevelSingleMetaParser
+ example
+  title Wheel of Fortune
+  description A spinning wheel, letter board, sounds and a 3-player scoreboard.
+  baseUrl https://example.com/
+  twitter @breckyunits
+  twitterPlayerMetaTags
+ javascript
+  getTwitterPlayerMetaTagsHtml() {
+   const {root} = this
+   const escape = str => String(str ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+   let site = (root.get("twitter") || "").trim()
+   if (site && !site.startsWith("@")) site = "@" + site
+   const image = root.permalink.replace(/\.html?$/, "") + ".png"
+   const tags = [
+    ["twitter:card", "player"],
+    ["twitter:site", site],
+    ["twitter:title", root.title],
+    ["twitter:description", root.description],
+    ["twitter:image", root.ensureAbsoluteLink(image)],
+    ["twitter:player", root.absoluteLink],
+    ["twitter:player:width", "480"],
+    ["twitter:player:height", "480"]
+   ]
+   return tags.map(([name, content]) => `<meta name="${name}" content="${escape(content)}">`).join("\n")
+  }
 htmlLangParser
  atoms metaCommandAtom stringAtom
  // for the <html lang=""> tag. If not specified will be "en". See https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/lang
@@ -8197,8 +8228,15 @@ scrollParser
       // Don't add html tags to CSV feeds. A little hacky as calling a getter named _html_ to get _xml_ is not ideal. But
       // <1% of use case so might be good enough.
       const wrapWithHtmlTags = buildsHtml
-      const bodyTag = this.has("metaTags") ? "" : "<body>\n"
-      this._compiledHtml = wrapWithHtmlTags ? `<!DOCTYPE html>\n<html lang="${this.lang}">\n${bodyTag}${content}\n</body>\n</html>` : content
+      let body = content
+      const twitterPlayer = this.getParticle("twitterPlayerMetaTags")
+      const twitterPlayerTags = twitterPlayer?.getTwitterPlayerMetaTagsHtml ? twitterPlayer.getTwitterPlayerMetaTagsHtml() : ""
+      let bodyTag = this.has("metaTags") ? "" : "<body>\n"
+      if (wrapWithHtmlTags && twitterPlayerTags) {
+        if (body.includes("</head>")) body = body.replace("</head>", twitterPlayerTags + "\n</head>")
+        else bodyTag = `<head>\n${twitterPlayerTags}\n</head>\n<body>\n`
+      }
+      this._compiledHtml = wrapWithHtmlTags ? `<!DOCTYPE html>\n<html lang="${this.lang}">\n${bodyTag}${body}\n</body>\n</html>` : content
     }
     return this._compiledHtml
   }

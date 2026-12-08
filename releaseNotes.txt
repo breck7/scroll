@@ -29,6 +29,7 @@ Download as CSV | TSV | JSON
 =================
 🎉 New `.ttf` import: a line like `pixie.ttf` emits `@font-face`, with an optional family name (`pixie.ttf Pixie`). Also `.otf`, `.woff`, `.woff2`.
 🎉 New Fontz microlang for making TTF fonts from plain text.
+🎉 New `twitterPlayerMetaTags`: adds the 8 Twitter/X player card meta tags (480x480) to `<head>`, reusing title, description, baseUrl, permalink and the twitter setting. Used by the 4 game microlang examples.
 
 180.3.0 12/1/2026
 =================
@@ -1316,13 +1317,13 @@ date,year,title,permalink,authors,tags,wordCount,minutes
 12/08/2026,2026,Download scroll.surf,download.html,,,49,0.2
 12/08/2026,2026,Scroll FAQ,faq.html,,main,3299,16.5
 12/08/2026,2026,Header,header.html,,,0,0
-12/08/2026,2026,Scroll LeetSheet,leetsheet.html,,,1233,6.2
+12/08/2026,2026,Scroll LeetSheet,leetsheet.html,,,1262,6.3
 12/08/2026,2026,Parsers LeetSheet,parserLeetsheet.html,,,182,0.9
 12/08/2026,2026,Parser Usage,parserUsage.html,,,278,1.4
-12/08/2026,2026,Parsers,parsers.html,,,30318,151.6
+12/08/2026,2026,Parsers,parsers.html,,,30504,152.5
 12/08/2026,2026,Particles LeetSheet,particlesLeetsheet.html,,,124,0.6
 12/08/2026,2026,Scroll is a language for scientists of all ages,index.html,,,166,0.8
-12/08/2026,2026,Scroll Release Notes,releaseNotes.html,,main,17559,87.8
+12/08/2026,2026,Scroll Release Notes,releaseNotes.html,,main,17589,87.9
 12/08/2026,2026,Scroll Roadmap,roadmap.html,,main,137,0.7
 12/08/2026,2026,Scroll Infographic Spec,scrollInfographicSpec.html,,,1136,5.7
 12/08/2026,2026,Settings,settings.html,,,0,0
