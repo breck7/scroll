@@ -51,13 +51,13 @@ millionaireParser
       const safe = count >= 15 ? [4, 9] : count >= 6 ? [Math.floor(count / 3) - 1, Math.floor(2 * count / 3) - 1] : []
       const gameId = 'millionaire-' + (this.lineIndex || 1)
       const gameJson = JSON.stringify({ questions, prizes, safe }).replace(/</g, '\\u003c')
-      const css = '@import url("https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Lato:wght@400;700;900&display=swap");'
-        + 'body {background:radial-gradient(ellipse at 40% 30%, #2c1a7a 0%, #10093d 45%, #03011a 100%);margin:0;min-height:100vh;color:white;font-family:Lato, "Copperplate", Helvetica, sans-serif;overflow-x:hidden;}'
+      const css = ''
+        + 'body {background:radial-gradient(ellipse at 40% 30%, #2c1a7a 0%, #10093d 45%, #03011a 100%);margin:0;min-height:100vh;color:white;font-family:system-ui, Helvetica, Arial, "Copperplate", sans-serif;overflow-x:hidden;}'
         + '.scrollSection {display:none;}'
         + '.wwtbam {display:flex;gap:20px;max-width:1300px;margin:0 auto;padding:16px;box-sizing:border-box;min-height:100vh;}'
         + '.wwtbam-main {flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;}'
         + '.wwtbam-lifelines {display:flex;gap:18px;align-self:flex-start;}'
-        + '.wwtbam-lifeline {width:86px;height:56px;border-radius:50%;border:3px solid #9fb6ff;background:radial-gradient(circle at 50% 35%, #3a5ad8, #101f6e);color:white;font-family:Lato, sans-serif;font-weight:900;font-size:20px;cursor:pointer;box-shadow:0 0 14px rgba(120,150,255,0.5);position:relative;}'
+        + '.wwtbam-lifeline {width:86px;height:56px;border-radius:50%;border:3px solid #9fb6ff;background:radial-gradient(circle at 50% 35%, #3a5ad8, #101f6e);color:white;font-family:system-ui, Helvetica, Arial, sans-serif;font-weight:900;font-size:20px;cursor:pointer;box-shadow:0 0 14px rgba(120,150,255,0.5);position:relative;}'
         + '.wwtbam-lifeline:hover:not(:disabled) {border-color:#ffb800;}'
         + '.wwtbam-lifeline:disabled {cursor:default;opacity:0.5;}'
         + '.wwtbam-lifeline:disabled::after {content:"";position:absolute;left:8px;right:8px;top:50%;height:4px;background:#e01010;transform:rotate(-24deg);border-radius:2px;}'
@@ -79,7 +79,7 @@ millionaireParser
         + '@keyframes wwtbamBlink {50% {background:linear-gradient(#1a2a8a, #050b3a 55%, #1a2a8a);color:white;}}'
         + '.wwtbam-a.wrong {background:linear-gradient(#ff5050, #a00000 55%, #ff5050);}'
         + '.wwtbam-bar {display:flex;justify-content:center;gap:14px;margin:16px 0 4px;min-height:52px;}'
-        + '.wwtbam-btn {font-family:Lato, sans-serif;font-weight:900;font-size:18px;letter-spacing:0.08em;padding:10px 26px;border-radius:30px;border:2px solid #ffb800;background:#10093d;color:#ffb800;cursor:pointer;text-transform:uppercase;}'
+        + '.wwtbam-btn {font-family:system-ui, Helvetica, Arial, sans-serif;font-weight:900;font-size:18px;letter-spacing:0.08em;padding:10px 26px;border-radius:30px;border:2px solid #ffb800;background:#10093d;color:#ffb800;cursor:pointer;text-transform:uppercase;}'
         + '.wwtbam-btn:hover {background:#ffb800;color:#10093d;}'
         + '.wwtbam-btn.hidden {display:none;}'
         + '.wwtbam-ladder {width:260px;flex:none;background:linear-gradient(#0b0640, #1b0f6b);border:2px solid #4a5bd8;border-radius:10px;padding:10px 0;align-self:center;list-style:none;margin:0;font-weight:700;}'
