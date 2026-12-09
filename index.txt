@@ -43,4 +43,4 @@ GitHub · Tests · Sets · Microlangs · Parser Designer
  https://scroll.surf/microlangs/index.html Microlangs
  https://sdk.scroll.surf/designer#url%20https%3A%2F%2Fscroll.surf%2Fscroll.parsers Parser Designer
 
-Built with Scroll v180.5.0
+Built with Scroll v180.6.0

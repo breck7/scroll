@@ -22,6 +22,9 @@ ciBadges.scroll
 br
 thinColumns
 
+📦 180.6.0 12/9/2026
+🎉 New `tryScrollEditButton`: like `editButton`, but links to `https://try.scroll.surf/#` plus the URL encoded source of the file, so the page can be opened and edited in Try Scroll.
+
 📦 180.5.0 12/8/2026
 🎉 New `twitterPlayerMetaTags`: adds the 8 Twitter/X player card meta tags (480x480) to `<head>`, reusing title, description, baseUrl, permalink and the twitter setting. Used by the 4 game microlang examples.
 

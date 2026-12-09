@@ -531,6 +531,8 @@
 
 
 
+
+
 assertionKindAtom
  enum includes excludes equals
  paint constant
@@ -1890,7 +1892,32 @@ editButtonParser
     return this.content || this.root.editUrl || ""
   }
   get style() {
-    return this.parent.findParticles("editButton")[0] === this ? "right:2rem;": "position:relative;"
+    const isEditButton = particle => particle.doesExtend("editButtonParser")
+    return this.parent.find(isEditButton) === this ? "right:2rem;": "position:relative;"
+  }
+tryScrollEditButtonParser
+ description Print the edit badge top right, linking to this file's source in Try Scroll (https://try.scroll.surf/# + the URL encoded source).
+ extends editButtonParser
+ example
+  buildHtml
+  tryScrollEditButton
+ javascript
+  get link() {
+    return "https://try.scroll.surf/#" + encodeURIComponent(this.sourceCode)
+  }
+  get sourceCode() {
+    const file = this.root.file
+    if (!file) return this.root.toString()
+    if (typeof file.codeAtStart === "string") return file.codeAtStart
+    const storage = file.fileSystem && file.fileSystem._storage
+    const inMemory = storage && storage.inMemoryFiles && storage.inMemoryFiles[file.filePath]
+    if (typeof inMemory === "string") return inMemory
+    if (this.isNodeJs() && file.filePath) {
+      try {
+        return require("fs").readFileSync(file.filePath, "utf8")
+      } catch (err) {}
+    }
+    return this.root.toString()
   }
 emailButtonParser
  popularity 0.006294
@@ -8144,7 +8171,7 @@ scrollParser
   }
   get scrollVersion() {
     // Keep in sync with package.json; checked by the scrollVersion test.
-    return "180.5.0"
+    return "180.6.0"
   }
   // Use the first paragraph for the description
   // todo: add a particle method version of get that gets you the first particle. (actulaly make get return array?)
