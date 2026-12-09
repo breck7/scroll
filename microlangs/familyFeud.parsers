@@ -51,8 +51,7 @@ familyFeudParser
       })
       const gameId = 'familyFeud-' + (this.lineIndex || 1)
       const gameJson = JSON.stringify({ rounds, teams }).replace(/</g, '\\u003c')
-      const css = '@import url("https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Anton&display=swap");'
-        + 'body {background:radial-gradient(ellipse at 50% 0%, #2a6df4 0%, #0a2a8a 45%, #020b33 100%);margin:0;min-height:100vh;color:white;font-family:Anton, Impact, Helvetica, sans-serif;}'
+      const css = 'body {background:radial-gradient(ellipse at 50% 0%, #2a6df4 0%, #0a2a8a 45%, #020b33 100%);margin:0;min-height:100vh;color:white;font-family:Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif;}'
         + '.scrollSection {display:none;}'
         + '.feud {max-width:1200px;margin:0 auto;padding:16px 16px 130px;box-sizing:border-box;}'
         + '.feud-round {text-align:center;font-size:18px;letter-spacing:0.25em;color:#ffcf3f;text-transform:uppercase;}'
@@ -75,14 +74,14 @@ familyFeudParser
         + '.feud-strike {width:52px;height:52px;border:4px solid #ff2b2b;border-radius:8px;color:#ff2b2b;font-size:44px;line-height:52px;text-align:center;opacity:0.18;}'
         + '.feud-strike.on {opacity:1;box-shadow:0 0 18px #ff2b2b;}'
         + '.feud-controls {display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;}'
-        + '.feud-btn {font-family:Anton, Impact, sans-serif;font-size:20px;letter-spacing:0.06em;padding:8px 20px;border-radius:10px;border:3px solid #ffd23f;background:#0b2f9a;color:white;cursor:pointer;text-transform:uppercase;}'
+        + '.feud-btn {font-family:Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif;font-size:20px;letter-spacing:0.06em;padding:8px 20px;border-radius:10px;border:3px solid #ffd23f;background:#0b2f9a;color:white;cursor:pointer;text-transform:uppercase;}'
         + '.feud-btn:hover:not(:disabled) {background:#ffd23f;color:#0b2f9a;}'
         + '.feud-btn:disabled {opacity:0.35;cursor:default;}'
         + '.feud-btn.strike {background:#b30000;border-color:#ff6b6b;}'
         + '.feud-teams {position:fixed;bottom:0;left:0;right:72px;display:flex;justify-content:center;gap:40px;padding:10px;background:rgba(0,0,0,0.55);z-index:5;}'
         + '.feud-team {min-width:220px;text-align:center;padding:6px 18px;border-radius:12px;border:4px solid #ffd23f;background:#0b2f9a;}'
         + '.feud-team.control {box-shadow:0 0 24px #ffd23f;}'
-        + '.feud-team-name {font-family:"Permanent Marker", Caveat, cursive;font-size:22px;outline:none;cursor:text;}'
+        + '.feud-team-name {font-family:"Marker Felt", "Comic Sans MS", cursive;font-size:22px;outline:none;cursor:text;}'
         + '.feud-team-score {font-size:40px;line-height:1.1;color:#ffd23f;text-shadow:0 2px 0 #000;}'
         + '.feud-bigx {position:fixed;inset:0;display:none;align-items:center;justify-content:center;gap:30px;z-index:900;pointer-events:none;}'
         + '.feud-bigx.active {display:flex;}'
