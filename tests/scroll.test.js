@@ -65,6 +65,18 @@ twitterPlayerMetaTags
   areEqual(withMetaTags.split("<body>").length, 2, "no double <body> when metaTags is also present")
 }
 
+testParticles.tryScrollEditButton = async areEqual => {
+  const source = `buildHtml
+tryScrollEditButton
+p Hello "world" & <tag> 100% #hash
+`
+  const html = await cli.scrollToHtml(source)
+  const match = html.match(/href="https:\/\/try\.scroll\.surf\/#([^"]*)" class="doNotPrint abstractIconButtonParser" style="([^"]*)"/)
+  areEqual(!!match, true, "tryScrollEditButton renders the edit badge linking to try.scroll.surf")
+  areEqual(decodeURIComponent(match[1]), source, "decoding the href gives back the exact source")
+  areEqual(match[2], "right:2rem;", "tryScrollEditButton sits top right like editButton")
+}
+
 testParticles.nativeCheckoutElements = async areEqual => {
   for (const tag of ["small", "summary", "output", "b", "i", "dt", "dd", "noscript"]) {
     const html = await cli.scrollToHtml(`${tag} Example
