@@ -79,7 +79,7 @@ millionaireParser
         + '@keyframes wwtbamBlink {50% {background:linear-gradient(#1a2a8a, #050b3a 55%, #1a2a8a);color:white;}}'
         + '.wwtbam-a.wrong {background:linear-gradient(#ff5050, #a00000 55%, #ff5050);}'
         + '.wwtbam-bar {display:flex;justify-content:center;gap:14px;margin:16px 0 4px;min-height:52px;}'
-        + '.wwtbam-btn {font-family:Lato, sans-serif;font-weight:900;font-size:18px;letter-spacing:0.08em;padding:10px 26px;border-radius:30px;border:2px solid #ffb800;background:#10093d;color:#ffb800;cursor:pointer;text-transform:uppercase;}'
+        + '.wwtbam-btn {font-family:system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;font-weight:900;font-size:18px;letter-spacing:0.08em;padding:10px 26px;border-radius:30px;border:2px solid #ffb800;background:#10093d;color:#ffb800;cursor:pointer;text-transform:uppercase;}'
         + '.wwtbam-btn:hover {background:#ffb800;color:#10093d;}'
         + '.wwtbam-btn.hidden {display:none;}'
         + '.wwtbam-ladder {width:260px;flex:none;background:linear-gradient(#0b0640, #1b0f6b);border:2px solid #4a5bd8;border-radius:10px;padding:10px 0;align-self:center;list-style:none;margin:0;font-weight:700;}'
