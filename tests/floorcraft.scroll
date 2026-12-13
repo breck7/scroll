@@ -1,0 +1,64 @@
+buildHtml
+title Floorcraft test
+../microlangs/floorcraft.parsers
+
+room Test Shop
+ width 10ft
+ depth 2m
+ height 8ft
+ door south 2ft
+ outlet north 1ft 240
+
+floorcraft 2d
+assertHtmlIncludes <svg class="fc-sketch"
+assertHtmlIncludes data-id="shelf"
+assertHtmlIncludes holds Circular Saw
+assertHtmlIncludes <b>$1,284.50</b> total
+assertHtmlIncludes <b>3,700 W</b>
+assertHtmlIncludes 240V
+assertHtmlExcludes three.min.js
+assertHtmlExcludes <ul class="fc-warnings"
+
+floorcraft 3d
+assertHtmlIncludes three.min.js
+assertHtmlIncludes "cx":24
+
+block bench
+name Bench
+width 4ft
+depth 24in
+height 36in
+x 0
+y 0
+price 100
+
+block saw
+name Table Saw
+width 30in
+depth 30in
+height 34in
+x 5ft
+y 0
+volts 240
+amps 10
+price 999.5
+
+block shelf
+name Shelf
+width 36in
+depth 18in
+height 6ft
+x 0
+y 4ft
+shelves 3
+holds skillSaw
+price 60
+
+block skillSaw
+name Circular Saw
+width 12in
+depth 10in
+height 9in
+level 2
+watts 1300
+price 125
