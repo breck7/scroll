@@ -51,6 +51,18 @@ zip_code,latitude,longitude,city,state,county
 602,18.393103,-67.180953,Aguada,PR,Aguada
 603,18.455913,-67.14578,Aguadilla,PR,Aguadilla
 
+Inline CSV Data
+===============
+
+You can also paste CSV right into your Scroll file using `datatable` with a `data` block:
+
+name,appeared,githubStars
+Python,1991,61378
+Go,2009,121611
+TypeScript,2012,99410
+Rust,2010,95455
+Zig,2015,32864
+
 Basic Data Operations
 =====================
 

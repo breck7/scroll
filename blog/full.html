@@ -884,13 +884,91 @@ i+++){tt{tttXttfff}tttjtXXXXXXUYap0XXUXXUXttttt/ttttttft}{{{ti!I
 <td>Aguadilla</td>
 </tr></tbody>
  </table>
-<div class="scrollSection"><h2 id="particle67" class="scrollParagraph">Basic Data Operations</h2>
+<div class="scrollSection"><h2 id="particle67" class="scrollParagraph">Inline CSV Data</h2>
 </div>
-<p id="particle69" class="scrollParagraph">Let's explore some basic operations on the iris dataset:</p>
+<p id="particle69" class="scrollParagraph">You can also paste CSV right into your Scroll file using <code class="scrollInlineCode">datatable</code> with a <code class="scrollInlineCode">data</code> block:</p>
+<code class="scrollCodeBlock">datatable
+ printTable
+ barchart
+  x name
+  y githubStars
+  fill steelblue
+  title GitHub Stars by Language
+ data
+  name,appeared,githubStars
+  Python,1991,61378
+  Go,2009,121611
+  TypeScript,2012,99410
+  Rust,2010,95455
+  Zig,2015,32864</code>
+<table id="table40" class="scrollTable">
+ <thead><tr><th>name</th>
+
+<th>appeared</th>
+
+<th>githubStars</th>
+</tr></thead>
+ <tbody><tr><td>Python</td>
+<td>1991</td>
+<td>61378</td>
+</tr>
+<tr><td>Go</td>
+<td>2009</td>
+<td>121611</td>
+</tr>
+<tr><td>TypeScript</td>
+<td>2012</td>
+<td>99410</td>
+</tr>
+<tr><td>Rust</td>
+<td>2010</td>
+<td>95455</td>
+</tr>
+<tr><td>Zig</td>
+<td>2015</td>
+<td>32864</td>
+</tr></tbody>
+ </table>
+<script src=".d3.js"></script>
+<script src=".plot.js"></script>
+
+<div id="plot41"></div><script>
+ {
+  let loadChart = async () => {
+  const data = d3.csvParse(`name,appeared,githubStars
+Python,1991,61378
+Go,2009,121611
+TypeScript,2012,99410
+Rust,2010,95455
+Zig,2015,32864`, d3.autoType)
+  const get = (col, index ) => col !== "undefined" ? col : (index === undefined ? undefined : Object.keys(data[0])[index])
+  document.querySelector("#plot41").append(Plot.plot({
+    title: "GitHub Stars by Language",
+    subtitle: "",
+    caption: "",
+    symbol: {legend: false},
+    color: {legend: true},
+    grid: true,
+    marks: [Plot.barY(data, {
+      x: get("name", 0),
+      y: get("githubStars", 1),
+      fill: get("steelblue"),
+      tip: true
+    }), Plot.ruleY([0])],
+    width: 640,
+    height: 400,
+  }))
+  }
+  loadChart()
+  }
+  </script>
+<div class="scrollSection"><h2 id="particle74" class="scrollParagraph">Basic Data Operations</h2>
+</div>
+<p id="particle76" class="scrollParagraph">Let's explore some basic operations on the iris dataset:</p>
 <code class="scrollCodeBlock">iris
  summarize
   printTable</code>
-<table id="table40" class="scrollTable">
+<table id="table42" class="scrollTable">
  <thead><tr><th>name</th>
 
 <th>type</th>
@@ -974,14 +1052,14 @@ i+++){tt{tttXttfff}tttjtXXXXXXUYap0XXUXXUXttttt/ttttttft}{{{ti!I
 <td>virginica</td>
 </tr></tbody>
  </table>
-<p id="particle74" class="scrollParagraph">This gives us summary statistics for each column.</p>
-<p id="particle76" class="scrollParagraph">Let's look at filtering:</p>
+<p id="particle81" class="scrollParagraph">This gives us summary statistics for each column.</p>
+<p id="particle83" class="scrollParagraph">Let's look at filtering:</p>
 <code class="scrollCodeBlock">iris
  where species = setosa
   printTable
  where species oneOf setosa virginica
   printTable</code>
-<table id="table41" class="scrollTable">
+<table id="table43" class="scrollTable">
  <thead><tr><th>sepal_length</th>
 
 <th>sepal_width</th>
@@ -1011,7 +1089,7 @@ i+++){tt{tttXttfff}tttjtXXXXXXUYap0XXUXXUXttttt/ttttttft}{{{ti!I
 <td>setosa</td>
 </tr></tbody>
  </table>
-<table id="table42" class="scrollTable">
+<table id="table44" class="scrollTable">
  <thead><tr><th>sepal_length</th>
 
 <th>sepal_width</th>
@@ -1078,21 +1156,18 @@ i+++){tt{tttXttfff}tttjtXXXXXXUYap0XXUXXUXttttt/ttttttft}{{{ti!I
 </tr></tbody>
  </table>
 <hr>
-<div class="scrollSection"><h1 id="particle83" class="scrollParagraph">Part 2: Data Visualization</h1>
+<div class="scrollSection"><h1 id="particle90" class="scrollParagraph">Part 2: Data Visualization</h1>
 </div>
-<div class="scrollSection"><h2 id="particle85" class="scrollParagraph">Basic Plots</h2>
+<div class="scrollSection"><h2 id="particle92" class="scrollParagraph">Basic Plots</h2>
 </div>
-<p id="particle87" class="scrollParagraph">Let's start with a simple scatterplot of the iris data:</p>
+<p id="particle94" class="scrollParagraph">Let's start with a simple scatterplot of the iris data:</p>
 <code class="scrollCodeBlock">iris
  scatterplot
   x sepal_width
   y sepal_length
   title Sepal Length vs Width
   fill species</code>
-<script src=".d3.js"></script>
-<script src=".plot.js"></script>
-
-<div id="plot43"></div><script>
+<div id="plot45"></div><script>
  {
   let loadChart = async () => {
   const data = d3.csvParse(`sepal_length,sepal_width,petal_length,petal_width,species
@@ -1107,7 +1182,7 @@ i+++){tt{tttXttfff}tttjtXXXXXXUYap0XXUXXUXttttt/ttttttft}{{{ti!I
 5.1,3.5,1.4,0.2,setosa
 5,3.4,1.5,0.2,setosa`, d3.autoType)
   const get = (col, index ) => col !== "undefined" ? col : (index === undefined ? undefined : Object.keys(data[0])[index])
-  document.querySelector("#plot43").append(Plot.plot({
+  document.querySelector("#plot45").append(Plot.plot({
     title: "Sepal Length vs Width",
     subtitle: "",
     caption: "",
@@ -1128,9 +1203,9 @@ i+++){tt{tttXttfff}tttjtXXXXXXUYap0XXUXXUXttttt/ttttttft}{{{ti!I
   loadChart()
   }
   </script>
-<div class="scrollSection"><h2 id="particle92" class="scrollParagraph">Line Charts</h2>
+<div class="scrollSection"><h2 id="particle99" class="scrollParagraph">Line Charts</h2>
 </div>
-<p id="particle94" class="scrollParagraph">Let's look at some time series data:</p>
+<p id="particle101" class="scrollParagraph">Let's look at some time series data:</p>
 <code class="scrollCodeBlock">sampleData seattle-weather.csv
  parseDate date
   linechart
@@ -1138,7 +1213,7 @@ i+++){tt{tttXttfff}tttjtXXXXXXUYap0XXUXXUXttttt/ttttttft}{{{ti!I
    y temp_max
    title Maximum Temperature in Seattle
    stroke steelblue</code>
-<div id="plot44"></div><script>
+<div id="plot46"></div><script>
  {
   let loadChart = async () => {
   const data = d3.csvParse(`date,precipitation,temp_max,temp_min,wind,weather
@@ -2604,7 +2679,7 @@ i+++){tt{tttXttfff}tttjtXXXXXXUYap0XXUXXUXttttt/ttttttft}{{{ti!I
 2015-12-30,0,5.6,-1,3.4,sun
 2015-12-31,0,5.6,-2.1,3.5,sun`, d3.autoType)
   const get = (col, index ) => col !== "undefined" ? col : (index === undefined ? undefined : Object.keys(data[0])[index])
-  document.querySelector("#plot44").append(Plot.plot({
+  document.querySelector("#plot46").append(Plot.plot({
     title: "Maximum Temperature in Seattle",
     subtitle: "",
     caption: "",
@@ -2626,9 +2701,9 @@ i+++){tt{tttXttfff}tttjtXXXXXXUYap0XXUXXUXttttt/ttttttft}{{{ti!I
   loadChart()
   }
   </script>
-<div class="scrollSection"><h2 id="particle99" class="scrollParagraph">Bar Charts</h2>
+<div class="scrollSection"><h2 id="particle106" class="scrollParagraph">Bar Charts</h2>
 </div>
-<p id="particle101" class="scrollParagraph">Let's create a bar chart showing precipitation:</p>
+<p id="particle108" class="scrollParagraph">Let's create a bar chart showing precipitation:</p>
 <code class="scrollCodeBlock">sampleData seattle-weather.csv
  groupBy weather
   reduce precipitation mean precip_avg
@@ -2637,7 +2712,7 @@ i+++){tt{tttXttfff}tttjtXXXXXXUYap0XXUXXUXttttt/ttttttft}{{{ti!I
    y precip_avg
    fill teal
    title Average Precipitation by Weather Type</code>
-<div id="plot45"></div><script>
+<div id="plot47"></div><script>
  {
   let loadChart = async () => {
   const data = d3.csvParse(`weather,count,precip_avg
@@ -2647,7 +2722,7 @@ sun,714,0.335294117647059
 snow,23,9.04782608695652
 fog,411,6.461557177615568`, d3.autoType)
   const get = (col, index ) => col !== "undefined" ? col : (index === undefined ? undefined : Object.keys(data[0])[index])
-  document.querySelector("#plot45").append(Plot.plot({
+  document.querySelector("#plot47").append(Plot.plot({
     title: "Average Precipitation by Weather Type",
     subtitle: "",
     caption: "",
@@ -2668,18 +2743,18 @@ fog,411,6.461557177615568`, d3.autoType)
   }
   </script>
 <hr>
-<div class="scrollSection"><h1 id="particle108" class="scrollParagraph">Part 3: Advanced Data Transformations</h1>
+<div class="scrollSection"><h1 id="particle115" class="scrollParagraph">Part 3: Advanced Data Transformations</h1>
 </div>
-<div class="scrollSection"><h2 id="particle110" class="scrollParagraph">Grouping and Aggregation</h2>
+<div class="scrollSection"><h2 id="particle117" class="scrollParagraph">Grouping and Aggregation</h2>
 </div>
-<p id="particle112" class="scrollParagraph">Let's look at some more complex transformations:</p>
+<p id="particle119" class="scrollParagraph">Let's look at some more complex transformations:</p>
 <code class="scrollCodeBlock">sampleData weather.csv
  groupBy weather
   reduce temp_max mean avg_max_temp
   reduce temp_min mean avg_min_temp
   orderBy -avg_max_temp
   printTable</code>
-<table id="table46" class="scrollTable">
+<table id="table48" class="scrollTable">
  <thead><tr><th>count</th>
 
 <th>weather</th>
@@ -2714,14 +2789,14 @@ fog,411,6.461557177615568`, d3.autoType)
 <td>8.527319587628869</td>
 </tr></tbody>
  </table>
-<div class="scrollSection"><h2 id="particle117" class="scrollParagraph">Creating New Columns</h2>
+<div class="scrollSection"><h2 id="particle124" class="scrollParagraph">Creating New Columns</h2>
 </div>
-<p id="particle119" class="scrollParagraph">Let's add some computed columns:</p>
+<p id="particle126" class="scrollParagraph">Let's add some computed columns:</p>
 <code class="scrollCodeBlock">iris
  compute ratio {sepal_length}/{sepal_width}
   where ratio > 2
    printTable</code>
-<table id="table47" class="scrollTable">
+<table id="table49" class="scrollTable">
  <thead><tr><th>sepal_length</th>
 
 <th>sepal_width</th>
@@ -2764,11 +2839,11 @@ fog,411,6.461557177615568`, d3.autoType)
 </tr></tbody>
  </table>
 <hr>
-<div class="scrollSection"><h1 id="particle126" class="scrollParagraph">Part 4: Advanced Visualizations</h1>
+<div class="scrollSection"><h1 id="particle133" class="scrollParagraph">Part 4: Advanced Visualizations</h1>
 </div>
-<div class="scrollSection"><h2 id="particle128" class="scrollParagraph">Heatmaps</h2>
+<div class="scrollSection"><h2 id="particle135" class="scrollParagraph">Heatmaps</h2>
 </div>
-<p id="particle130" class="scrollParagraph">Let's create a heatmap of annual precipitation values:</p>
+<p id="particle137" class="scrollParagraph">Let's create a heatmap of annual precipitation values:</p>
 <code class="scrollCodeBlock">sampleData seattle-weather.csv
  splitYear
   groupBy year
@@ -2778,9 +2853,9 @@ fog,411,6.461557177615568`, d3.autoType)
      heatrix
   </code>
 <div class="heatrixContainer" id="heatrix0"><style>    .heatrixContainer {      margin: auto;    }.heatrixRow {white-space: nowrap;}#heatrix0 .heatrixAtom {  font-family: arial;  border-radius: 2px;  border: 1px solid transparent;  display: inline-block;  margin: 1px;  text-align: center;  vertical-align: middle;  overflow: hidden;  text-overflow: ellipsis;}.heatrixAtom a {  color: black;}#heatrix0 .heatrixAtom{ width: 40px; height: 40px; font-size: 10px; line-height: 40px;}</style><div class="heatrixRow heatrixRow1"><div class="heatrixAtom heatrixColumn1" style=""><a title="year" >year</a></div><div class="heatrixAtom heatrixColumn2" style=""><a title="2012" >2012</a></div><div class="heatrixAtom heatrixColumn3" style=""><a title="2013" >2013</a></div><div class="heatrixAtom heatrixColumn4" style=""><a title="2014" >2014</a></div><div class="heatrixAtom heatrixColumn5" style=""><a title="2015" >2015</a></div></div><div class="heatrixRow heatrixRow2"><div class="heatrixAtom heatrixColumn1" style=""><a title="precipitation_mean" >precipitation_mean</a></div><div class="heatrixAtom heatrixColumn2 valueAtom" style="background-color:#005a32;"><a title="3.349726775956281" >3.349726775956281</a></div><div class="heatrixAtom heatrixColumn3 valueAtom" style="background-color:#a1d99b;"><a title="2.26849315068493" >2.26849315068493</a></div><div class="heatrixAtom heatrixColumn4 valueAtom" style="background-color:#005a32;"><a title="3.37753424657534" >3.37753424657534</a></div><div class="heatrixAtom heatrixColumn5 valueAtom" style="background-color:#005a32;"><a title="3.121095890410958" >3.121095890410958</a></div></div></div>
-<div class="scrollSection"><h2 id="particle135" class="scrollParagraph">Multiple Views</h2>
+<div class="scrollSection"><h2 id="particle142" class="scrollParagraph">Multiple Views</h2>
 </div>
-<p id="particle137" class="scrollParagraph">You can create multiple visualizations:</p>
+<p id="particle144" class="scrollParagraph">You can create multiple visualizations:</p>
 <code class="scrollCodeBlock">iris
  scatterplot
   x sepal_length
@@ -2791,7 +2866,7 @@ fog,411,6.461557177615568`, d3.autoType)
   y sepal_length
   fill teal
   title Sepal Length by Species</code>
-<div id="plot48"></div><script>
+<div id="plot50"></div><script>
  {
   let loadChart = async () => {
   const data = d3.csvParse(`sepal_length,sepal_width,petal_length,petal_width,species
@@ -2806,7 +2881,7 @@ fog,411,6.461557177615568`, d3.autoType)
 5.1,3.5,1.4,0.2,setosa
 5,3.4,1.5,0.2,setosa`, d3.autoType)
   const get = (col, index ) => col !== "undefined" ? col : (index === undefined ? undefined : Object.keys(data[0])[index])
-  document.querySelector("#plot48").append(Plot.plot({
+  document.querySelector("#plot50").append(Plot.plot({
     title: "",
     subtitle: "",
     caption: "",
@@ -2827,7 +2902,7 @@ fog,411,6.461557177615568`, d3.autoType)
   loadChart()
   }
   </script>
-<div id="plot49"></div><script>
+<div id="plot51"></div><script>
  {
   let loadChart = async () => {
   const data = d3.csvParse(`sepal_length,sepal_width,petal_length,petal_width,species
@@ -2842,7 +2917,7 @@ fog,411,6.461557177615568`, d3.autoType)
 5.1,3.5,1.4,0.2,setosa
 5,3.4,1.5,0.2,setosa`, d3.autoType)
   const get = (col, index ) => col !== "undefined" ? col : (index === undefined ? undefined : Object.keys(data[0])[index])
-  document.querySelector("#plot49").append(Plot.plot({
+  document.querySelector("#plot51").append(Plot.plot({
     title: "Sepal Length by Species",
     subtitle: "",
     caption: "",
@@ -2863,15 +2938,15 @@ fog,411,6.461557177615568`, d3.autoType)
   }
   </script>
 <hr>
-<div class="scrollSection"><h1 id="particle144" class="scrollParagraph">Conclusion</h1>
+<div class="scrollSection"><h1 id="particle151" class="scrollParagraph">Conclusion</h1>
 </div>
-<p id="particle146" class="scrollParagraph">This tutorial covered the basics of data science with Scroll. Some key takeaways:</p>
-<ul ><li id="particle147" >Scroll makes it easy to load and manipulate data</li>
-<li id="particle148" >Visualizations are simple to create and customize</li>
-<li id="particle149" >Complex transformations can be done with simple commands</li>
-<li id="particle150" >Everything is readable and version-controllable</li></ul>
+<p id="particle153" class="scrollParagraph">This tutorial covered the basics of data science with Scroll. Some key takeaways:</p>
+<ul ><li id="particle154" >Scroll makes it easy to load and manipulate data</li>
+<li id="particle155" >Visualizations are simple to create and customize</li>
+<li id="particle156" >Complex transformations can be done with simple commands</li>
+<li id="particle157" >Everything is readable and version-controllable</li></ul>
 <div class="abstractDinkusParser"><span>⁂</span></div>
-<center><p id="particle156" class="scrollParagraph"></p>
+<center><p id="particle163" class="scrollParagraph"></p>
 </center><a href="https://github.com/breck7/scroll/blob/main/blog/dataScience.scroll" class="abstractTextLinkParser">Edit</a></div>
 
 <div class="scrollSnippetContainer"><style>html {font-family: "SF Pro", "Helvetica Neue", "Segoe UI", "Arial"; font-size: var(--scrollBaseFontSize, 16px);}</style>
@@ -3522,7 +3597,7 @@ endColumns</code></div>
 <div class="scrollSection"><h1 id="particle58" class="scrollParagraph">Step 1: Generate a scatterplot with 2 words</h1>
 <code class="scrollCodeBlock">planets.csv
  scatterplot</code>
-<div id="plot50"></div><script>
+<div id="plot52"></div><script>
  {
   let loadChart = async () => {
   const data = d3.csvParse(`id,moons,diameter,surfaceGravity,yearsToOrbitSun,aka,age,hasLife,wikipedia
@@ -3535,7 +3610,7 @@ Uranus,27,51118,8,84.01,null,null,false,null
 Venus,0,12104,9,0.615,null,null,false,null
 Neptune,14,49572,11,164.79,null,null,false,null`, d3.autoType)
   const get = (col, index ) => col !== "undefined" ? col : (index === undefined ? undefined : Object.keys(data[0])[index])
-  document.querySelector("#plot50").append(Plot.plot({
+  document.querySelector("#plot52").append(Plot.plot({
     title: "",
     subtitle: "",
     caption: "",
@@ -3562,7 +3637,7 @@ Neptune,14,49572,11,164.79,null,null,false,null`, d3.autoType)
 <code class="scrollCodeBlock">planets.csv
  scatterplot
   title The Planets</code>
-<div id="plot51"></div><script>
+<div id="plot53"></div><script>
  {
   let loadChart = async () => {
   const data = d3.csvParse(`id,moons,diameter,surfaceGravity,yearsToOrbitSun,aka,age,hasLife,wikipedia
@@ -3575,7 +3650,7 @@ Uranus,27,51118,8,84.01,null,null,false,null
 Venus,0,12104,9,0.615,null,null,false,null
 Neptune,14,49572,11,164.79,null,null,false,null`, d3.autoType)
   const get = (col, index ) => col !== "undefined" ? col : (index === undefined ? undefined : Object.keys(data[0])[index])
-  document.querySelector("#plot51").append(Plot.plot({
+  document.querySelector("#plot53").append(Plot.plot({
     title: "The Planets",
     subtitle: "",
     caption: "",
@@ -3610,7 +3685,7 @@ Neptune,14,49572,11,164.79,null,null,false,null`, d3.autoType)
   Homer 39 183
   Bart 10 137
   Lisa 8 120</code>
-<div id="plot52"></div><script>
+<div id="plot54"></div><script>
  {
   let loadChart = async () => {
   const data = d3.csvParse(`name,age,height
@@ -3618,7 +3693,7 @@ Homer,39,183
 Bart,10,137
 Lisa,8,120`, d3.autoType)
   const get = (col, index ) => col !== "undefined" ? col : (index === undefined ? undefined : Object.keys(data[0])[index])
-  document.querySelector("#plot52").append(Plot.plot({
+  document.querySelector("#plot54").append(Plot.plot({
     title: "The Simpson Family",
     subtitle: "",
     caption: "",
@@ -3653,7 +3728,7 @@ Lisa,8,120`, d3.autoType)
   radius diameter
   label id
   symbol hasLife</code>
-<div id="plot53"></div><script>
+<div id="plot55"></div><script>
  {
   let loadChart = async () => {
   const data = d3.csvParse(`id,moons,diameter,surfaceGravity,yearsToOrbitSun,aka,age,hasLife,wikipedia
@@ -3666,7 +3741,7 @@ Uranus,27,51118,8,84.01,null,null,false,null
 Venus,0,12104,9,0.615,null,null,false,null
 Neptune,14,49572,11,164.79,null,null,false,null`, d3.autoType)
   const get = (col, index ) => col !== "undefined" ? col : (index === undefined ? undefined : Object.keys(data[0])[index])
-  document.querySelector("#plot53").append(Plot.plot({
+  document.querySelector("#plot55").append(Plot.plot({
     title: "The Planets in our Solar System",
     subtitle: "Note: This chart is not designed to be pretty but to show all the current features in the Scroll/Plot integration.",
     caption: "Data from Wikipedia.",
@@ -3886,7 +3961,7 @@ concept
 <div class="scrollSection"><h1 id="particle113" class="scrollParagraph">Extended Example: a Planets ScrollSet</h1>
 </div>
 <p id="particle115" class="scrollParagraph">Below is the ScrollSet embedded in this Scroll file.</p>
-<table id="table54" class="scrollTable">
+<table id="table56" class="scrollTable">
  <thead><tr></tr></thead>
  <tbody></tbody>
  </table>
@@ -3899,7 +3974,7 @@ concept
 
 
 <div class="scrollSection"><h1 id="particle120" class="scrollParagraph">Measurements of the measures</h1>
-<table id="table55" class="scrollTable">
+<table id="table57" class="scrollTable">
  <thead><tr></tr></thead>
  <tbody></tbody>
  </table>

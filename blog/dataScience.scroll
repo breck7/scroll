@@ -38,6 +38,26 @@ sampleData zipcodes.csv
  limit 0 5
   printTable
 
+## Inline CSV Data
+
+You can also paste CSV right into your Scroll file using `datatable` with a `data` block:
+
+belowAsCode
+datatable
+ printTable
+ barchart
+  x name
+  y githubStars
+  fill steelblue
+  title GitHub Stars by Language
+ data
+  name,appeared,githubStars
+  Python,1991,61378
+  Go,2009,121611
+  TypeScript,2012,99410
+  Rust,2010,95455
+  Zig,2015,32864
+
 ## Basic Data Operations
 
 Let's explore some basic operations on the iris dataset:
