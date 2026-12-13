@@ -1,0 +1,168 @@
+// Demonstrates Floorcraft, a Microlang for 3D floor plans inspired by Minecraft.
+// It is plain Scroll: a room, then a ScrollSet of blocks with sizes, places, power and prices.
+// Prices and specs are approximate.
+
+permalink floorcraftExample.html
+title Floorcraft
+description A workshop floor plan as plain text, with a 3D walkthrough, a 2D sketch and totals.
+buildHtml
+buildConcepts floorcraftExample.csv floorcraftExample.json floorcraftExample.tsv
+theme gazette
+
+floorcraft.parsers
+
+printTitle
+floorcraft
+
+room Garage Workshop
+ width 24ft
+ depth 20ft
+ height 9ft
+ floor #a9a49b
+ walls #e7e0d4
+ door south 8ft 9ft 7ft
+ door west 15ft 3ft
+ window north 3ft 4ft
+ window east 4ft 3ft
+ outlet north 2ft
+ outlet north 13ft
+ outlet east 12ft 240
+ outlet south 2ft
+
+block workbench
+name Workbench
+kind bench
+width 8ft
+depth 30in
+height 36in
+x 9ft
+y 0
+price 180
+
+block miterSaw
+name Miter Saw
+brand DeWalt
+model DWS779 12"
+width 25in
+depth 30in
+height 26in
+on workbench
+x 6
+watts 1800
+volts 120
+amps 15
+price 499
+paint #f2c200
+
+block benchVise
+name Vise
+width 8in
+depth 10in
+height 7in
+on workbench
+x 80
+y 18
+price 90
+paint #4a6fa5
+
+block xtoolLaserCutter
+name xTool Laser Cutter
+brand xTool
+model P2 55W CO2
+width 38in
+depth 23in
+height 13in
+on laserCart
+watts 1100
+volts 120
+price 4999
+paint #3b3f46
+notes Vent the exhaust out the north window.
+
+block laserCart
+name Laser Cart
+kind storage
+width 40in
+depth 26in
+height 30in
+x 1ft
+y 1ft
+price 120
+
+block tableSaw
+name Table Saw
+brand SawStop
+model PCS 3HP
+width 69in
+depth 40in
+height 34in
+x 9ft
+y 9ft
+watts 3100
+volts 240
+amps 13
+price 3399
+paint #d9534f
+notes Keep 8 feet of clear outfeed behind it.
+
+block shelf
+name Steel Shelf
+kind shelf
+width 48in
+depth 24in
+height 72in
+x 20ft
+y 1ft
+shelves 4
+holds skillSaw drill
+price 160
+
+block skillSaw
+name Circular Saw
+brand SKIL
+model 5280-01
+width 14in
+depth 10in
+height 10in
+level 2
+watts 1800
+volts 120
+amps 15
+price 60
+paint #5c7cfa
+
+block drill
+name Drill Kit
+brand Milwaukee
+model M18
+width 18in
+depth 14in
+height 5in
+level 3
+price 199
+paint #c0392b
+
+block dustCollector
+name Dust Collector
+brand Jet
+model DC-1100VX
+width 36in
+depth 22in
+height 75in
+x 21ft
+y 10ft
+watts 1500
+volts 120
+amps 12
+price 899
+paint #2f6f4e
+
+block lumberRack
+name Lumber Rack
+kind rack
+width 10ft
+depth 14in
+height 60in
+x 1ft
+y 18ft
+price 140

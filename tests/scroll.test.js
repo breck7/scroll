@@ -516,6 +516,35 @@ testParticles.circularImports = async equal => {
   equal(result3.scrollProgram.toString().includes("circularImportError"), false, "No circularImports detected")
 }
 
+testParticles.floorcraft = async areEqual => {
+  const parsers = fs.readFileSync(path.join(__dirname, "..", "microlangs", "floorcraft.parsers"), "utf8")
+  const source = `room Shop
+ width 10ft
+ depth 2m
+floorcraft 2d
+block bench
+width 4ft
+depth 61cm
+x 0
+y 0
+price 100
+watts 50
+block lamp
+on bench
+width 6
+depth 6
+volts 120
+amps 0.5
+price 25.5`
+  const html = await cli.scrollToHtml(parsers + "\n" + source)
+  areEqual(html.includes('<svg class="fc-sketch"'), true, "floorcraft renders a 2D sketch")
+  areEqual(html.includes('viewBox="-34 -34 188 146.74"'), true, "room lengths convert ft and m to inches")
+  areEqual(html.includes("<b>$125.50</b> total"), true, "prices add up")
+  areEqual(html.includes("<b>110 W</b>"), true, "power comes from watts or volts × amps")
+  areEqual(html.includes("on bench"), true, "a block can sit on another block")
+  areEqual(html.includes("three.min.js"), false, "floorcraft 2d skips the 3D view")
+}
+
 testParticles.quickImports = async equal => {
   // Arrange/Act/Assert
   const cli = new ScrollCli().silence()

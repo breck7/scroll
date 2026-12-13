@@ -1,0 +1,12 @@
+id,name,kind,brand,model,width,depth,height,x,y,z,rotate,on,in,level,shelves,holds,watts,volts,amps,price,paint,url,notes
+workbench,Workbench,bench,,,96,30,36,108,0,,,,,,,,,,,180,,,
+miterSaw,Miter Saw,,DeWalt,"DWS779 12""",25,30,26,6,,,,workbench,,,,,1800,120,15,499,#f2c200,,
+benchVise,Vise,,,,8,10,7,80,18,,,workbench,,,,,,,,90,#4a6fa5,,
+xtoolLaserCutter,xTool Laser Cutter,,xTool,P2 55W CO2,38,23,13,,,,,laserCart,,,,,1100,120,,4999,#3b3f46,,Vent the exhaust out the north window.
+laserCart,Laser Cart,storage,,,40,26,30,12,12,,,,,,,,,,,120,,,
+tableSaw,Table Saw,,SawStop,PCS 3HP,69,40,34,108,108,,,,,,,,3100,240,13,3399,#d9534f,,Keep 8 feet of clear outfeed behind it.
+shelf,Steel Shelf,shelf,,,48,24,72,240,12,,,,,,4,skillSaw drill,,,,160,,,
+skillSaw,Circular Saw,,SKIL,5280-01,14,10,10,,,,,,,2,,,1800,120,15,60,#5c7cfa,,
+drill,Drill Kit,,Milwaukee,M18,18,14,5,,,,,,,3,,,,,,199,#c0392b,,
+dustCollector,Dust Collector,,Jet,DC-1100VX,36,22,75,252,120,,,,,,,,1500,120,12,899,#2f6f4e,,
+lumberRack,Lumber Rack,rack,,,120,14,60,12,216,,,,,,,,,,,140,,,
