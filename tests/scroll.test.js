@@ -154,6 +154,23 @@ testParticles.linkOnly = async areEqual => {
   areEqual(program, `<p id="particle0" class="scrollParagraph"><a href="https://particles.scroll.surf" target="_blank">https://particles.scroll.surf</a></p>`)
 }
 
+testParticles.memeImage = async areEqual => {
+  const html = await cli.scrollToHtml(`buildHtml
+evolutionOfScroll.png
+ meme Get in loser
+  We're amending the Constitution
+evolutionOfScroll.png
+ meme Top <line> & "quotes"
+  Bottom <line> & "quotes"`)
+  areEqual(html.includes('<div class="scrollMeme"><a href="evolutionOfScroll.png"'), true, "wraps image in meme container")
+  areEqual(html.includes('<div class="scrollMemeText scrollMemeTop">Get in loser</div>'), true, "renders top line")
+  areEqual(html.includes(`<div class="scrollMemeText scrollMemeBottom">We're amending the Constitution</div>`), true, "renders bottom line")
+  areEqual(html.includes(`<div class="scrollMemeText scrollMemeTop">Top &lt;line&gt; &amp; "quotes"</div>`), true, "escapes top line")
+  areEqual(html.includes(`<div class="scrollMemeText scrollMemeBottom">Bottom &lt;line&gt; &amp; "quotes"</div>`), true, "escapes bottom line")
+  areEqual(html.split("<style>").length, 2, "includes meme styles once per page")
+  areEqual(html.includes("text-transform: uppercase"), true, "uppercases meme text")
+}
+
 testParticles.endSnippet = async areEqual => {
   // Arrange/Act
   const program = await cli.scrollToHtml(`Hi\nendSnippet`)

@@ -1,6 +1,6 @@
 {
     "name": "@types/node",
-    "version": "26.6.11",
+    "version": "26.6.12",
     "description": "TypeScript definitions for node",
     "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node",
     "license": "MIT",
@@ -135,6 +135,6 @@
         "undici-types": "~8.9.0"
     },
     "peerDependencies": {},
-    "typesPublisherContentHash": "ae5bd19278a6588dac6eadc769d888f78e71e8f057d6568fca42469ffce0d070",
+    "typesPublisherContentHash": "9deb2b70ef27d6fb0d001881ae4f8b7b9de046019848aabc194fc5d824ea3c95",
     "typeScriptVersion": "5.6"
 }

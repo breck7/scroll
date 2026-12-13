@@ -533,6 +533,8 @@
 
 
 
+
+
 assertionKindAtom
  enum includes excludes equals
  paint constant
@@ -4839,6 +4841,57 @@ iframesParser
   buildHtml() {
    return this.atoms.slice(1).map(url => `<iframe src="${url}" frameborder="0"></iframe>`).join("\n")
   }
+memeParser
+ popularity 0.000024
+ description Overlay top and bottom text on an image.
+ cue meme
+ extends abstractScrollParser
+ catchAllAtomType stringAtom
+ catchAllParser memeTextParser
+ inScope slashCommentParser
+ example
+  me.png
+   meme Get in loser
+    We're amending the Constitution
+ javascript
+  get topText() {
+   return this.content || ""
+  }
+  get bottomText() {
+   return this.topDownArray
+    .filter(particle => !particle.definition.isOrExtendsAParserInScope(["abstractCommentParser"]))
+    .map(particle => particle.getLine())
+    .join(" ")
+    .trim()
+  }
+  get requireOnce() {
+   return [
+    "<style>",
+    ".scrollMeme { position: relative; display: block; width: 100%; max-width: 100%; container-type: inline-size; line-height: 0; }",
+    ".scrollMeme > a { display: block; }",
+    ".scrollMeme img { display: block; max-width: 100%; height: auto; }",
+    '.scrollMemeText { position: absolute; left: 50%; transform: translateX(-50%); width: 92%; margin: 0; font-family: Impact, "Arial Black", "Helvetica Neue", sans-serif; font-size: 9cqw; font-weight: 900; line-height: 0.95; letter-spacing: 0.01em; text-align: center; text-transform: uppercase; color: #fff; text-shadow: 0.04em 0.04em 0 #000, -0.04em 0.04em 0 #000, 0.04em -0.04em 0 #000, -0.04em -0.04em 0 #000, 0 0.04em 0 #000, 0 -0.04em 0 #000, 0.04em 0 0 #000, -0.04em 0 0 #000; pointer-events: none; overflow-wrap: anywhere; }',
+    ".scrollMemeTop { top: 2%; }",
+    ".scrollMemeBottom { bottom: 2%; }",
+    "@supports not (font-size: 1cqw) { .scrollMemeText { font-size: clamp(1rem, 8vw, 4rem); } }",
+    "</style>"
+   ].join("\n")
+  }
+  escapeText(text) {
+   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+  }
+  buildHtml() {
+   const top = this.topText ? `<div class="scrollMemeText scrollMemeTop">${this.escapeText(this.topText)}</div>` : ""
+   const bottom = this.bottomText ? `<div class="scrollMemeText scrollMemeBottom">${this.escapeText(this.bottomText)}</div>` : ""
+   return top + bottom
+  }
+  buildFigureContent(imageHtml) {
+   return `<div class="scrollMeme">${imageHtml}${this.buildHtml()}</div>`
+  }
+  buildTxt() {
+   const bottom = this.bottomText
+   return "meme " + this.topText + (bottom ? "\n" + bottom : "")
+  }
 abstractCaptionedParser
  extends abstractScrollParser
  atoms cueAtom urlAtom
@@ -4848,10 +4901,14 @@ abstractCaptionedParser
   buildHtml(buildSettings) {
    const caption = this.getParticle("caption")
    const captionFig = caption ? `<figcaption>${caption.buildHtml()}</figcaption>` : ""
+   const meme = this.getParticle("meme")
+   const requirements = meme ? meme.getHtmlRequirements(buildSettings) : ""
+   const figureContent = this.getFigureContent(buildSettings)
+   const content = meme ? meme.buildFigureContent(figureContent) : figureContent
    const {figureWidth} = this
    const widthStyle = figureWidth ? `width:${figureWidth}px; margin: auto;` : ""
    const float = this.has("float") ? `margin: 20px; float: ${this.get("float")};` : ""
-   return `<figure class="scrollCaptionedFigure" style="${widthStyle + float}">${this.getFigureContent(buildSettings)}${captionFig}</figure>`
+   return `${requirements}<figure class="scrollCaptionedFigure" style="${widthStyle + float}">${content}${captionFig}</figure>`
   }
   get figureWidth() {
     return this.get("width")
@@ -4866,7 +4923,7 @@ scrollImageParser
  example
   image screenshot.png
    caption A caption.
- inScope addClassMarkupParser aftertextIdParser scrollLinkParser linkTargetParser openGraphParser
+ inScope addClassMarkupParser aftertextIdParser scrollLinkParser linkTargetParser openGraphParser memeParser
  javascript
   get dimensions() {
     const width = this.get("width")
@@ -7403,6 +7460,12 @@ htmlLineParser
  popularity 0.005209
  catchAllAtomType htmlAnyAtom
  catchAllParser htmlLineParser
+memeTextParser
+ description Text line of a meme.
+ catchAllAtomType stringAtom
+ catchAllParser memeTextParser
+ inScope slashCommentParser
+ boolean suggestInAutocomplete false
 openGraphParser
  // todo: fix Parsers scope issue so we can move this parser def under scrollImageParser
  description Add this line to make this the open graph image.
@@ -8171,7 +8234,7 @@ scrollParser
   }
   get scrollVersion() {
     // Keep in sync with package.json; checked by the scrollVersion test.
-    return "180.6.0"
+    return "180.7.0"
   }
   // Use the first paragraph for the description
   // todo: add a particle method version of get that gets you the first particle. (actulaly make get return array?)

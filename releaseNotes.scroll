@@ -22,6 +22,9 @@ ciBadges.scroll
 br
 thinColumns
 
+📦 180.7.0 12/12/2026
+🎉 New `meme` parser for images: overlays top and bottom all-caps meme text. The line after `meme` is the top text; the nested line is the bottom text.
+
 📦 180.6.0 12/9/2026
 🎉 New `tryScrollEditButton`: like `editButton`, but links to `https://try.scroll.surf/#` plus the URL encoded source of the file, so the page can be opened and edited in Try Scroll.
 

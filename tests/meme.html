@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<style>
+.scrollMeme { position: relative; display: block; width: 100%; max-width: 100%; container-type: inline-size; line-height: 0; }
+.scrollMeme > a { display: block; }
+.scrollMeme img { display: block; max-width: 100%; height: auto; }
+.scrollMemeText { position: absolute; left: 50%; transform: translateX(-50%); width: 92%; margin: 0; font-family: Impact, "Arial Black", "Helvetica Neue", sans-serif; font-size: 9cqw; font-weight: 900; line-height: 0.95; letter-spacing: 0.01em; text-align: center; text-transform: uppercase; color: #fff; text-shadow: 0.04em 0.04em 0 #000, -0.04em 0.04em 0 #000, 0.04em -0.04em 0 #000, -0.04em -0.04em 0 #000, 0 0.04em 0 #000, 0 -0.04em 0 #000, 0.04em 0 0 #000, -0.04em 0 0 #000; pointer-events: none; overflow-wrap: anywhere; }
+.scrollMemeTop { top: 2%; }
+.scrollMemeBottom { bottom: 2%; }
+@supports not (font-size: 1cqw) { .scrollMemeText { font-size: clamp(1rem, 8vw, 4rem); } }
+</style>
+
+<figure class="scrollCaptionedFigure" style="width:720px; margin: auto;"><div class="scrollMeme"><a href="../blog/screenshot.png" target="_blank"  ><img src="../blog/screenshot.png" width="720" height="450" loading="lazy"></a><div class="scrollMemeText scrollMemeTop">Oh no</div><div class="scrollMemeText scrollMemeBottom">We're doing memes now?</div></div></figure>
+<figure class="scrollCaptionedFigure" style="width:720px; margin: auto;"><div class="scrollMeme"><a href="../blog/screenshot.png" target="_blank"  ><img src="../blog/screenshot.png" width="720" height="450" loading="lazy"></a><div class="scrollMemeText scrollMemeTop">Top meme</div></div></figure>
+<figure class="scrollCaptionedFigure" style="width:720px; margin: auto;"><div class="scrollMeme"><a href="../blog/screenshot.png" target="_blank"  ><img src="../blog/screenshot.png" width="720" height="450" loading="lazy"></a><div class="scrollMemeText scrollMemeBottom">Just bottom</div></div></figure>
+</body>
+</html>

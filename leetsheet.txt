@@ -158,6 +158,7 @@ main - HTML tag.
 map - Map widget.
 mediumColumn - A medium column section.
 mediumColumns - Medium width columns.
+meme - Overlay top and bottom text on an image.
 meta - HTML tag.
 metaTags - Print meta tags including title.
 modal - A modal dialog overlay.
@@ -261,4 +262,4 @@ Links - Try Scroll · r/WorldWideScroll · Parsers LeetSheet · Particles LeetSh
 Parser usage rankings
 A rough _estimate_ of the parser usage in Scroll. Not all parsers have stats available yet.
 
-Built with Scroll v180.6.0
+Built with Scroll v180.7.0
