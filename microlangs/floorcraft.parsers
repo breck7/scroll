@@ -1,11 +1,25 @@
-// Floorcraft: A Microlang for 3D floor plans, inspired by Minecraft.
-// A room, then a plain ScrollSet of blocks. Each block is a thing in the room: a miter saw, a table saw, a shelf.
+// Floorcraft: a datatable chart for 3D floor plans, inspired by Minecraft.
+// Each row of the datatable is a thing that can go in a room: a miter saw, a table saw, a shelf.
+// Columns describe the thing: name, kind, brand, model, width, depth, height, color (or paint), shelves, holds, watts, volts, amps, price, optional, notes, url.
+// Each layout is a column. Its value is where the thing goes in that layout: "x y", "x y rotate 90", "x y z 2in", "on workbench x y", or "in shelf level 2".
+// A layout cell can also override a property for that layout only, with width, depth, height, price, color, optional, watts or name followed by the value: "6in 6in width 36in price 120".
+// An empty layout cell means the thing is not in that layout. A layout cell of "yes" puts it in the layout without an x and y, packed left to right inside its container.
+// The row's id comes from an "id" column, or, when the data is particles (a .scroll file or "delimiter particles"), from the first word of each row.
 // Lengths take an optional unit: 30, 30in, 2.5ft, 76cm, 762mm or 0.76m. No unit means inches. One grid block is 1 foot.
-// x and y place a block's back left corner, measured from the room's back left (north west) corner. z lifts it off the floor.
-// "on workbench" sets a block on top of another block. "in shelf" with "level 2" stores it on a shelf. A container can also say "holds skillSaw drill".
-// x and y of a block that is on or in another block are measured from that block's back left corner. Leave them out to pack things left to right.
-// floorcraft renders a 3D view you can orbit or walk around (WASD), a 2D sketch with dimensions, and totals for price and power.
+// x and y place a thing's back left corner, measured from the room's back left (north west) corner. z lifts it off the floor.
+// "on workbench" sets a thing on top of another thing. "in shelf" with "level 2" stores it on a shelf. A container can also have a "holds" column listing ids.
+// x and y of a thing that is on or in another thing are measured from that thing's back left corner. Leave them out to pack things left to right.
+// The room for each layout is set on the chart: "room 30ft 24ft", or a nested "room Name" with width, depth, height, floor, walls, door, window and outlet lines.
+// floorcraft renders a 3D view you can orbit or walk around (WASD), a 2D sketch with dimensions, and totals for price and power. The 3D view starts when it scrolls into view.
 // "floorcraft 3d" or "floorcraft 2d" renders just one view.
+//
+// datatable layouts.scroll
+//  where woodshopLayout notEmpty
+//  floorcraft
+//   layout woodshopLayout
+//   room Full Woodshop
+//    width 30ft
+//    depth 24ft
 
 floorcraftLengthAtom
  description A length. 30, 30in, 2.5ft, 76cm, 762mm or 0.76m. No unit means inches.
@@ -85,170 +99,39 @@ floorcraftRoomParser
    return ""
   }
 
-// Blocks: a ScrollSet. Each "block" line starts a new concept.
-floorcraftBlockParser
- description A thing in the room. Its id, like miterSaw or tableSaw.
- cue block
- extends abstractIdParser
- string measureName id
- atoms measureNameAtom floorcraftBlockIdAtom
- example
-  block miterSaw
-  name DeWalt 12" Sliding Miter Saw
-  width 30in
-  depth 25in
-  height 26in
-  on workbench
-  watts 1800
-  price 499
-abstractFloorcraftLengthMeasureParser
- description A length. No unit means inches.
- extends abstractMeasureParser
- atoms measureNameAtom floorcraftLengthAtom
- javascript
-  get measureValue() {
-   const { content } = this
-   if (content === undefined) return ""
-   const match = String(content).trim().match(/^(-?[0-9]*\.?[0-9]+)(in|ft|cm|mm|m)?$/)
-   if (!match) return ""
-   const factors = { in: 1, ft: 12, cm: 1 / 2.54, mm: 1 / 25.4, m: 100 / 2.54 }
-   return Math.round(parseFloat(match[1]) * factors[match[2] || "in"] * 1000) / 1000
-  }
-floorcraftNameParser
- description What is it called?
- extends abstractStringMeasureParser
- cue name
- float sortIndex 1.1
-floorcraftKindParser
- description What kind of thing is it? tool, bench, shelf, storage, machine...
- extends abstractStringMeasureParser
- cue kind
- float sortIndex 1.2
-floorcraftBrandParser
- description Who makes it?
- extends abstractStringMeasureParser
- cue brand
- float sortIndex 1.3
-floorcraftModelParser
- description What model is it?
- extends abstractStringMeasureParser
- cue model
- float sortIndex 1.4
-floorcraftWidthParser
- description How wide is it, side to side?
- extends abstractFloorcraftLengthMeasureParser
- cue width
- float sortIndex 2.1
-floorcraftDepthParser
- description How deep is it, front to back?
- extends abstractFloorcraftLengthMeasureParser
- cue depth
- float sortIndex 2.2
-floorcraftHeightParser
- description How tall is it?
- extends abstractFloorcraftLengthMeasureParser
- cue height
- float sortIndex 2.3
-floorcraftXParser
- description How far from the west (left) edge of the room, or of the block it is on or in?
- extends abstractFloorcraftLengthMeasureParser
- cue x
- float sortIndex 3.1
-floorcraftYParser
- description How far from the north (back) edge of the room, or of the block it is on or in?
- extends abstractFloorcraftLengthMeasureParser
- cue y
- float sortIndex 3.2
-floorcraftZParser
- description How far off the floor (or off its shelf or surface)?
- extends abstractFloorcraftLengthMeasureParser
- cue z
- float sortIndex 3.3
-floorcraftRotateParser
- description Degrees to turn it clockwise, seen from above. 0, 90, 180 or 270.
- extends abstractFloatMeasureParser
- cue rotate
- float sortIndex 3.4
-floorcraftOnParser
- description What block does it sit on top of?
- extends abstractAtomMeasureParser
- atoms measureNameAtom floorcraftBlockIdAtom
- cue on
- float sortIndex 3.5
-floorcraftInParser
- description What block (a shelf, a cabinet) is it stored in?
- extends abstractAtomMeasureParser
- atoms measureNameAtom floorcraftBlockIdAtom
- cue in
- float sortIndex 3.6
-floorcraftLevelParser
- description Which shelf is it on? 1 is the bottom.
- extends abstractIntegerMeasureParser
- cue level
- float sortIndex 3.7
-floorcraftShelvesParser
- description How many shelves does it have? Makes it render as an open shelving unit.
- extends abstractIntegerMeasureParser
- cue shelves
- float sortIndex 3.8
-floorcraftHoldsParser
- description What blocks does it hold? A list of ids.
- extends abstractStringMeasureParser
- cue holds
- float sortIndex 3.9
-floorcraftWattsParser
- description How many watts does it draw?
- extends abstractFloatMeasureParser
- cue watts
- float sortIndex 4.1
-floorcraftVoltsParser
- description What voltage does it need? 120 or 240.
- extends abstractFloatMeasureParser
- cue volts
- float sortIndex 4.2
-floorcraftAmpsParser
- description How many amps does it draw?
- extends abstractFloatMeasureParser
- cue amps
- float sortIndex 4.3
-floorcraftPriceParser
- description What does it cost, in dollars?
- extends abstractFloatMeasureParser
- cue price
- float sortIndex 5.1
-floorcraftPaintParser
- description What color should it be drawn? Any CSS hex color.
- extends abstractStringMeasureParser
- cue paint
- float sortIndex 5.2
-floorcraftUrlParser
- description Where can I learn more or buy it?
- extends abstractUrlMeasureParser
- cue url
- float sortIndex 5.3
-floorcraftNotesParser
- description Anything else?
- extends abstractStringMeasureParser
- cue notes
- float sortIndex 5.4
+
+floorcraftLayoutParser
+ description Which column holds this layout's positions.
+ cue layout
+ extends abstractScrollParser
+ atoms cueAtom columnNameAtom
+ boolean isFloorcraftSetting true
 
 // The renderer
 floorcraftParser
- description Render the room and its blocks as a 3D view, a 2D sketch, and totals for price and power.
- extends abstractScrollParser
+ description Render one layout of the datatable's rows as a 3D view, a 2D sketch, and totals for price and power.
+ extends abstractTableVisualizationParser
  cue floorcraft
  atoms cueAtom
  catchAllAtomType floorcraftViewAtom
+ inScope floorcraftLayoutParser floorcraftRoomParser abstractFloorcraftRoomSettingParser slashCommentParser
  example
-  floorcraft
-  room Shop
-   width 12ft
-   depth 10ft
-  block workbench
-  width 6ft
-  depth 30in
-  height 36in
-  price 180
+  datatable
+   delimiter particles
+   where shopLayout notEmpty
+   floorcraft
+    layout shopLayout
+    room Shop
+     width 12ft
+     depth 10ft
+   data
+    workbench
+     name Workbench
+     width 6ft
+     depth 30in
+     height 36in
+     price 180
+     shopLayout 3ft 0
  javascript
   esc(text) {
    return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
@@ -277,10 +160,19 @@ floorcraftParser
   }
   get room() {
    const room = { name: "Room", width: 240, depth: 240, height: 96, floor: "#a9a49b", walls: "#e7e0d4", doors: [], windows: [], outlets: [] }
-   const particle = this.root.getParticle("room")
-   if (!particle) return room
-   room.name = particle.content || "Room"
-   particle.forEach(child => {
+   const settings = []
+   this.forEach(child => {
+    if (child.getAtom(0) === "room") {
+     const words = String(child.content || "").trim().split(/\s+/).filter(word => word)
+     if (words.length && words.every(word => !isNaN(this.toInches(word)))) {
+      if (words[0]) room.width = this.toInches(words[0])
+      if (words[1]) room.depth = this.toInches(words[1])
+      if (words[2]) room.height = this.toInches(words[2])
+     } else if (words.length) room.name = words.join(" ")
+     child.forEach(setting => settings.push(setting))
+    } else if (child.isFloorcraftSetting && child.getAtom(0) !== "layout") settings.push(child)
+   })
+   settings.forEach(child => {
     const cue = child.getAtom(0)
     const atoms = child.getAtomsFrom(1)
     const length = (index, fallback) => {
@@ -295,47 +187,120 @@ floorcraftParser
    })
    return room
   }
+  get layoutColumn() {
+   const particle = this.getParticle("layout")
+   return particle ? String(particle.content || "").trim() : ""
+  }
+  get tableRows() {
+   // The parent's rows, filtered by any where above this chart. Row ids come from an id column,
+   // or from the first word of each row when the data is particles.
+   const rows = (this.parent && this.parent.coreTable) || []
+   let provider = this.parent
+   while (provider && provider.parent && provider.parent !== provider && !(provider.cue === "datatable" || provider.cue === "table")) provider = provider.parent
+   let ids
+   if (provider && provider.delimiter === "particles") {
+    const dataParticle = provider.getParticle("data")
+    let source = dataParticle
+    if (!source && provider.filename) {
+     try {
+      source = new Particle(provider.fileContent)
+     } catch (err) {
+      source = undefined
+     }
+    }
+    if (source && provider.coreTable && source.length === provider.coreTable.length) ids = { rows: provider.coreTable, ids: source.map(child => String(child.getAtom(0))) }
+   }
+   return rows.map((row, index) => {
+    let id = row.id
+    if ((id === undefined || id === "") && ids) {
+     const at = ids.rows.indexOf(row)
+     if (at >= 0) id = ids.ids[at]
+    }
+    if (id === undefined || id === "") id = row.name !== undefined && row.name !== "" ? row.name : "row" + (index + 1)
+    return { row, id: String(id) }
+   })
+  }
+  parsePosition(value) {
+   // "x y [z] [rotate]", or keywords: z <length>, rotate <degrees>, on <id>, in <id>, level <n>.
+   const position = { x: null, y: null, z: 0, rotate: 0, on: "", in: "", level: 0, overrides: {} }
+   const tokens = String(value).trim().split(/\s+/).filter(token => token)
+   const numbers = []
+   for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i]
+    if (token === "on" || token === "in") position[token] = tokens[++i] || ""
+    else if (token === "level") position.level = parseFloat(tokens[++i]) || 0
+    else if (token === "rotate") position.rotate = parseFloat(tokens[++i]) || 0
+    else if (token === "z") position.z = this.toInches(tokens[++i]) || 0
+    else if (["width", "depth", "height", "price", "color", "optional", "watts", "name"].includes(token)) position.overrides[token] = tokens[++i] || ""
+    else numbers.push(token)
+   }
+   if (numbers.length > 0) position.x = this.toInches(numbers[0])
+   if (numbers.length > 1) position.y = this.toInches(numbers[1])
+   if (numbers.length === 3) {
+    if ([90, 180, 270].includes(parseFloat(numbers[2]))) position.rotate = parseFloat(numbers[2])
+    else position.z = this.toInches(numbers[2]) || 0
+   }
+   if (numbers.length >= 4) {
+    position.z = this.toInches(numbers[2]) || 0
+    position.rotate = parseFloat(numbers[3]) || 0
+   }
+   for (const key of ["x", "y"]) if (position[key] !== null && isNaN(position[key])) position[key] = null
+   return position
+  }
   get plan() {
    if (this._plan) return this._plan
    const room = this.room
    const warnings = []
    const num = (value, fallback) => (value === "" || value === undefined || value === null || isNaN(value) ? fallback : Number(value))
+   const len = (value, fallback) => { if (value === "" || value === undefined || value === null) return fallback; const v = this.toInches(value); return isNaN(v) ? fallback : v }
    const palette = ["#d9534f", "#3a7bd5", "#f0ad4e", "#5cb85c", "#9b59b6", "#e67e22", "#1abc9c", "#7f8c8d", "#c0392b", "#2c82c9"]
    const kindColors = { bench: "#a8743f", workbench: "#a8743f", shelf: "#6f7f94", shelving: "#6f7f94", storage: "#8d6e63", cabinet: "#8d6e63", rack: "#8b5a2b", lumber: "#c49a6c" }
-   const blocks = this.root.concepts.map((row, index) => {
+   const layout = this.layoutColumn
+   const problems = []
+   if (!this.parent || !this.parent.coreTable) problems.push("floorcraft draws the rows of a datatable. Put it inside a datatable, or inside a where in a datatable.")
+   let entries = this.tableRows
+   if (layout) {
+    if (entries.length && !(layout in entries[0].row) && !entries.some(entry => layout in entry.row)) problems.push("There is no column " + layout + ".")
+    entries = entries.filter(entry => entry.row[layout] !== undefined && entry.row[layout] !== null && String(entry.row[layout]).trim() !== "")
+   }
+   const blocks = entries.map(({ row, id: rowId }, index) => {
     const volts = num(row.volts, 0)
     const amps = num(row.amps, 0)
-    const watts = num(row.watts, volts * amps)
-    const id = String(row.id)
+    const id = rowId
+    const position = layout ? this.parsePosition(row[layout]) : { x: num(row.x, null), y: num(row.y, null), z: num(row.z, 0), rotate: num(row.rotate, 0), on: String(row.on || ""), in: String(row.in || ""), level: num(row.level, 0) }
+    const over = position.overrides || {}
+    const pick = (key, value) => (over[key] !== undefined && over[key] !== "" ? over[key] : value)
+    const watts = num(pick("watts", row.watts), volts * amps)
     const kind = String(row.kind || "")
     let hash = 0
     for (const char of id) hash = (hash * 31 + char.charCodeAt(0)) % 9973
     return {
      id,
      index,
-     name: row.name ? String(row.name) : id,
+     name: over.name ? String(over.name) : row.name ? String(row.name) : id,
      kind,
      brand: String(row.brand || ""),
      model: String(row.model || ""),
      notes: String(row.notes || ""),
      url: String(row.url || ""),
-     color: String(row.paint || kindColors[kind.toLowerCase()] || palette[hash % palette.length]),
-     width: num(row.width, 12),
-     depth: num(row.depth, 12),
-     height: num(row.height, 12),
-     x: num(row.x, null),
-     y: num(row.y, null),
-     z: num(row.z, 0),
-     rotate: num(row.rotate, 0),
-     on: String(row.on || ""),
-     in: String(row.in || ""),
-     level: num(row.level, 0),
+     color: String(over.color || row.color || row.paint || kindColors[kind.toLowerCase()] || palette[hash % palette.length]),
+     width: len(pick("width", row.width), 12),
+     depth: len(pick("depth", row.depth), 12),
+     height: len(pick("height", row.height), 12),
+     x: position.x,
+     y: position.y,
+     z: position.z,
+     rotate: position.rotate,
+     on: position.on,
+     in: position.in,
+     level: position.level,
      shelves: num(row.shelves, 0),
      holds: String(row.holds || ""),
      watts,
      volts: volts || (watts ? 120 : 0),
      amps: amps || (watts ? watts / (volts || 120) : 0),
-     price: num(row.price, 0),
+     price: num(pick("price", row.price), 0),
+     optional: [true, "true", "yes", 1].includes(pick("optional", row.optional)),
      contents: []
     }
    })
@@ -347,7 +312,7 @@ floorcraftParser
      .filter(id => id)
      .forEach(childId => {
       const child = byId[childId]
-      if (!child) return warnings.push(block.id + " holds " + childId + ", but there is no block " + childId + ".")
+      if (!child) return
       if (!child.on && !child.in) child.in = block.id
      })
    })
@@ -425,9 +390,17 @@ floorcraftParser
      if (overlapX && overlapY && overlapZ) warnings.push(a.name + " overlaps " + b.name + ".")
     })
    })
-   const totals = { count: blocks.length, price: 0, watts: 0, powered: 0, byVolts: {} }
+   const totals = { count: blocks.length, price: 0, watts: 0, powered: 0, byVolts: {}, optionalCount: 0, requiredPrice: 0, requiredWatts: 0, optionalPrice: 0, optionalWatts: 0 }
    blocks.forEach(block => {
     totals.price += block.price
+    if (block.optional) {
+     totals.optionalCount++
+     totals.optionalPrice += block.price
+     totals.optionalWatts += block.watts
+    } else {
+     totals.requiredPrice += block.price
+     totals.requiredWatts += block.watts
+    }
     if (!block.watts) return
     totals.watts += block.watts
     totals.powered++
@@ -438,7 +411,7 @@ floorcraftParser
     totals.byVolts[volts].biggest = Math.max(totals.byVolts[volts].biggest, block.amps)
    })
    blocks.forEach(block => (block.card = this.cardHtml(block, byId)))
-   this._plan = { room, blocks, byId, totals, warnings }
+   this._plan = { room, blocks, byId, totals, warnings: problems.concat(warnings) }
    return this._plan
   }
   sizeText(block) {
@@ -455,7 +428,7 @@ floorcraftParser
   }
   cardHtml(block, byId) {
    const { esc } = this
-   const lines = ["<b>" + esc(block.name) + "</b>"]
+   const lines = ["<b>" + esc(block.name) + "</b>" + (block.optional ? " (optional)" : "")]
    const makeModel = [block.brand, block.model].filter(part => part).join(" ")
    if (makeModel) lines.push(esc(makeModel))
    lines.push("📐 " + esc(this.sizeText(block)))
@@ -468,7 +441,7 @@ floorcraftParser
    return lines.join("<br>")
   }
   get uid() {
-   return "floorcraft" + this.index
+   return "floorcraft" + this._getUid()
   }
   get sketchHtml() {
    const { room, blocks, byId } = this.plan
@@ -521,13 +494,13 @@ floorcraftParser
    const drawn = blocks.filter(block => !block.in).sort((a, b) => a.elevation - b.elevation || a.index - b.index)
    const labels = []
    drawn.forEach(block => {
-    const title = esc(block.name + " — " + this.sizeText(block) + (block.price ? " — " + this.formatMoney(block.price) : ""))
+    const title = esc(block.name + (block.optional ? " (optional)" : "") + " — " + this.sizeText(block) + (block.price ? " — " + this.formatMoney(block.price) : ""))
     const x = round(block.cx - block.width / 2)
     const y = round(block.cy - block.depth / 2)
     const transform = block.rotation ? ' transform="rotate(' + round(block.rotation) + " " + round(block.cx) + " " + round(block.cy) + ')"' : ""
-    let shape = '<rect x="' + x + '" y="' + y + '" width="' + round(block.width) + '" height="' + round(block.depth) + '" rx="1" fill="' + esc(block.color) + '" fill-opacity="' + (block.parent ? 0.95 : 0.78) + '" stroke="#2b2620" stroke-width="' + (block.parent ? 0.6 : 0.9) + '"' + transform + "/>"
+    let shape = '<rect x="' + x + '" y="' + y + '" width="' + round(block.width) + '" height="' + round(block.depth) + '" rx="1" fill="' + esc(block.color) + '" fill-opacity="' + (block.parent ? 0.95 : 0.78) + '" stroke="#2b2620" stroke-width="' + (block.parent ? 0.6 : 0.9) + '"' + (block.optional ? ' stroke-dasharray="3 2" fill-opacity="0.3"' : "") + transform + "/>"
     if (block.shelves) shape += '<path d="M ' + x + " " + y + " L " + round(x + block.width) + " " + round(y + block.depth) + " M " + round(x + block.width) + " " + y + " L " + x + " " + round(y + block.depth) + '" stroke="#2b2620" stroke-width="0.4" stroke-dasharray="2 2"' + transform + "/>"
-    parts.push('<g class="fc-block" data-id="' + esc(block.id) + '"><title>' + title + "</title>" + shape + "</g>")
+    parts.push('<g class="fc-block' + (block.optional ? " fc-optional" : "") + '" data-id="' + esc(block.id) + '"><title>' + title + "</title>" + shape + "</g>")
     const hasTop = blocks.some(other => other.on === block.id)
     const size = Math.max(3.4, Math.min(7, (block.box.width * 1.6) / Math.max(block.name.length, 6)))
     const lines = [{ text: block.name, size, weight: 700 }]
@@ -560,16 +533,20 @@ floorcraftParser
      const group = totals.byVolts[volts]
      stats.push('<div class="fc-stat"><b>' + volts + " V</b> " + group.count + (group.count === 1 ? " tool · " : " tools · ") + this.formatNumber(group.amps) + " A total · " + this.formatNumber(group.biggest) + " A biggest</div>")
     })
+   if (totals.optionalCount) {
+    stats.push('<div class="fc-stat fc-optionalStat"><b>' + this.formatMoney(totals.requiredPrice) + "</b> without " + totals.optionalCount + " optional · <b>" + this.formatMoney(totals.price) + "</b> with optional</div>")
+    stats.push('<div class="fc-stat fc-optionalStat"><b>' + this.formatNumber(totals.requiredWatts) + " W</b> without optional · <b>" + this.formatNumber(totals.watts) + " W</b> with optional</div>")
+   }
    return '<div class="fc-totals">' + stats.join("") + "</div>"
   }
   get bomHtml() {
    const { blocks, byId } = this.plan
    const { esc } = this
-   const rows = blocks.map(block => "<tr><td><span class=\"fc-swatch\" style=\"background:" + esc(block.color) + '"></span>' + esc(block.name) + "</td><td>" + esc(this.sizeText(block)) + "</td><td>" + esc(this.whereText(block, byId)) + "</td><td>" + esc(this.powerText(block)) + '</td><td class="fc-num">' + (block.price ? esc(this.formatMoney(block.price)) : "") + "</td></tr>")
+   const rows = blocks.map(block => "<tr" + (block.optional ? ' class="fc-optionalRow"' : "") + "><td><span class=\"fc-swatch\" style=\"background:" + esc(block.color) + '"></span>' + esc(block.name) + (block.optional ? ' <span class="fc-optionalTag">optional</span>' : "") + "</td><td>" + esc(this.sizeText(block)) + "</td><td>" + esc(this.whereText(block, byId)) + "</td><td>" + esc(this.powerText(block)) + '</td><td class="fc-num">' + (block.price ? esc(this.formatMoney(block.price)) : "") + "</td></tr>")
    return '<table class="fc-bom"><thead><tr><th>Block</th><th>W × D × H</th><th>Where</th><th>Power</th><th class="fc-num">Price</th></tr></thead><tbody>' + rows.join("") + "</tbody></table>"
   }
   get css() {
-   return ".floorcraft{font-family:system-ui,-apple-system,sans-serif;color:#1d1a16;max-width:1200px;margin:1rem auto;}.floorcraft *{box-sizing:border-box;}.fc-3d{position:relative;height:62vh;min-height:360px;border:3px solid #2b2620;border-radius:8px;overflow:hidden;background:#9ccbf0;box-shadow:0 4px 0 #2b2620;}.fc-3d canvas{width:100%;height:100%;display:block;outline:none;touch-action:none;cursor:grab;}.fc-hud{position:absolute;top:8px;left:8px;display:flex;gap:6px;flex-wrap:wrap;}.fc-hud button{font:700 12px/1 ui-monospace,Menlo,monospace;padding:7px 10px;background:#c6c6c6;color:#222;border:2px solid #000;box-shadow:inset -2px -3px 0 #555,inset 2px 2px 0 #fff;cursor:pointer;}.fc-hud button.on{background:#7fb24a;color:#fff;box-shadow:inset -2px -3px 0 #3f6b1f,inset 2px 2px 0 #b8e08f;}.fc-help{position:absolute;left:10px;right:10px;bottom:8px;font:12px ui-monospace,Menlo,monospace;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;}.fc-info{position:absolute;top:8px;right:8px;max-width:280px;background:rgba(20,18,14,.86);color:#fff;padding:10px 12px;font:12px/1.5 ui-monospace,Menlo,monospace;border:2px solid #000;}.fc-info[hidden]{display:none;}.fc-info a{color:#9fd3ff;}.fc-sketch{display:block;width:100%;height:auto;background:#fffdf8;border:1px solid #d9d2c3;border-radius:8px;margin:14px 0;}.fc-block:hover rect{stroke-width:1.6;}.fc-totals{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}.fc-stat{background:#2b2620;color:#fff;padding:8px 12px;border-radius:6px;font:600 13px ui-monospace,Menlo,monospace;}.fc-stat b{color:#ffd23f;font-size:16px;}.fc-bom{width:100%;border-collapse:collapse;font:13px ui-monospace,Menlo,monospace;margin:8px 0;}.fc-bom th,.fc-bom td{padding:5px 8px;border-bottom:1px solid #e4dccd;text-align:left;vertical-align:top;}.fc-bom .fc-num{text-align:right;}.fc-swatch{display:inline-block;width:10px;height:10px;margin-right:6px;border:1px solid #2b2620;}.fc-warnings{color:#9a3412;font:13px ui-monospace,Menlo,monospace;margin:8px 0;padding-left:1.2rem;}"
+   return ".fc-optionalTag{font-size:11px;padding:1px 6px;border:1px dashed #6b6256;border-radius:8px;color:#6b6256;margin-left:4px}.fc-optionalRow td{color:#6b6256;font-style:italic}.floorcraft{font-family:system-ui,-apple-system,sans-serif;color:#1d1a16;max-width:1200px;margin:1rem auto;}.floorcraft *{box-sizing:border-box;}.fc-3d{position:relative;height:62vh;min-height:360px;border:3px solid #2b2620;border-radius:8px;overflow:hidden;background:#9ccbf0;box-shadow:0 4px 0 #2b2620;}.fc-3d canvas{width:100%;height:100%;display:block;outline:none;touch-action:none;cursor:grab;}.fc-hud{position:absolute;top:8px;left:8px;display:flex;gap:6px;flex-wrap:wrap;}.fc-hud button{font:700 12px/1 ui-monospace,Menlo,monospace;padding:7px 10px;background:#c6c6c6;color:#222;border:2px solid #000;box-shadow:inset -2px -3px 0 #555,inset 2px 2px 0 #fff;cursor:pointer;}.fc-hud button.on{background:#7fb24a;color:#fff;box-shadow:inset -2px -3px 0 #3f6b1f,inset 2px 2px 0 #b8e08f;}.fc-help{position:absolute;left:10px;right:10px;bottom:8px;font:12px ui-monospace,Menlo,monospace;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;}.fc-info{position:absolute;top:8px;right:8px;max-width:280px;background:rgba(20,18,14,.86);color:#fff;padding:10px 12px;font:12px/1.5 ui-monospace,Menlo,monospace;border:2px solid #000;}.fc-info[hidden]{display:none;}.fc-info a{color:#9fd3ff;}.fc-sketch{display:block;width:100%;height:auto;background:#fffdf8;border:1px solid #d9d2c3;border-radius:8px;margin:14px 0;}.fc-block:hover rect{stroke-width:1.6;}.fc-totals{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}.fc-stat{background:#2b2620;color:#fff;padding:8px 12px;border-radius:6px;font:600 13px ui-monospace,Menlo,monospace;}.fc-stat b{color:#ffd23f;font-size:16px;}.fc-bom{width:100%;border-collapse:collapse;font:13px ui-monospace,Menlo,monospace;margin:8px 0;}.fc-bom th,.fc-bom td{padding:5px 8px;border-bottom:1px solid #e4dccd;text-align:left;vertical-align:top;}.fc-bom .fc-num{text-align:right;}.fc-swatch{display:inline-block;width:10px;height:10px;margin-right:6px;border:1px solid #2b2620;}.fc-warnings{color:#9a3412;font:13px ui-monospace,Menlo,monospace;margin:8px 0;padding-left:1.2rem;}"
   }
   buildHtml() {
    const { plan, uid } = this
@@ -580,12 +557,11 @@ floorcraftParser
    if (show3d) {
     const data = {
      room: plan.room,
-     blocks: plan.blocks.map(block => ({ id: block.id, name: block.name, color: block.color, width: block.width, depth: block.depth, height: block.height, cx: block.cx, cy: block.cy, elevation: block.elevation, rotation: block.rotation, shelves: block.shelves, parent: block.parent || "", inside: !!block.in, card: block.card }))
+     blocks: plan.blocks.map(block => ({ id: block.id, name: block.name, color: block.color, width: block.width, depth: block.depth, height: block.height, cx: block.cx, cy: block.cy, elevation: block.elevation, rotation: block.rotation, shelves: block.shelves, optional: block.optional, parent: block.parent || "", inside: !!block.in, card: block.card }))
     }
     const json = JSON.stringify(data).replace(/</g, "\\u003c")
-    html += '<div class="fc-3d"><canvas tabindex="0" aria-label="3D view of ' + this.esc(plan.room.name) + '"></canvas><div class="fc-hud"><button data-fc="orbit" class="on">Orbit</button><button data-fc="walk">Walk</button><button data-fc="top">Top</button><button data-fc="labels" class="on">Labels</button><button data-fc="reset">Reset</button></div><div class="fc-info" hidden></div><div class="fc-help"></div></div>'
-    html += '<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"><\/script>'
-    html += "<script>(" + this.clientApp.toString() + ")(document.querySelector('#" + uid + " .fc-3d'), " + json + ")<\/script>"
+    html += '<div class="fc-3d" data-fc-3d=""><canvas tabindex="0" aria-label="3D view of ' + this.esc(plan.room.name) + '"></canvas><div class="fc-hud"><button data-fc="orbit" class="on">Orbit</button><button data-fc="walk">Walk</button><button data-fc="top">Top</button><button data-fc="labels" class="on">Labels</button><button data-fc="reset">Reset</button></div><div class="fc-info" hidden></div><div class="fc-help"></div></div>'
+    html += "<script>(window.floorcraftLoadThree=window.floorcraftLoadThree||function(){return window.floorcraftThreePromise||(window.floorcraftThreePromise=window.THREE?Promise.resolve():new Promise(function(ok,fail){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js';s.onload=ok;s.onerror=fail;document.head.appendChild(s)}))})();(function(start,root,plan){var go=function(){window.floorcraftLoadThree().catch(function(){}).then(function(){start(root,plan)})};if(!window.IntersectionObserver)return go();var io=new IntersectionObserver(function(entries){if(entries.some(function(e){return e.isIntersecting})){io.disconnect();go()}},{rootMargin:'300px'});io.observe(root)})(" + this.clientApp.toString() + ",document.querySelector('#" + uid + " .fc-3d')," + json + ")<\/script>"
    }
    html += this.totalsHtml
    if (show2d) html += this.sketchHtml
@@ -595,7 +571,7 @@ floorcraftParser
   }
   buildTxt() {
    const { plan } = this
-   return plan.room.name + ": " + plan.totals.count + " blocks, " + this.formatMoney(plan.totals.price) + ", " + this.formatNumber(plan.totals.watts) + " W"
+   return plan.room.name + ": " + plan.totals.count + " blocks, " + this.formatMoney(plan.totals.price) + ", " + this.formatNumber(plan.totals.watts) + " W" + (plan.totals.optionalCount ? " (without optional: " + this.formatMoney(plan.totals.requiredPrice) + ", " + this.formatNumber(plan.totals.requiredWatts) + " W)" : "")
   }
   get clientApp() {
    return function (root, plan) {
@@ -747,21 +723,25 @@ floorcraftParser
       group.add(mesh)
       pickables.push(mesh)
      }
+     var fade = function (mat) {
+      if (b.optional) { mat.transparent = true; mat.opacity = 0.35 }
+      return mat
+     }
      if (b.shelves > 0) {
       var post = 1.5 * S
       var plank = 0.75 * S
-      var postMaterial = material(darker(b.color, 0.7), false)
-      var plankMaterial = material(b.color, false)
+      var postMaterial = fade(material(darker(b.color, 0.7), false))
+      var plankMaterial = fade(material(b.color, false))
       var corners = [[-1, -1], [1, -1], [-1, 1], [1, 1]]
       corners.forEach(function (c) { part(post, h, post, c[0] * (w / 2 - post / 2), h / 2, c[1] * (d / 2 - post / 2), postMaterial) })
       for (var i = 0; i < b.shelves; i++) part(w, plank, d, 0, (i * h) / b.shelves + plank / 2, 0, plankMaterial)
       part(w, plank, d, 0, h - plank / 2, 0, plankMaterial)
-     } else part(w, h, d, 0, h / 2, 0, material(b.color, false))
+     } else part(w, h, d, 0, h / 2, 0, fade(material(b.color, false)))
      group.position.set(b.cx * S, b.elevation * S, b.cy * S)
      group.rotation.y = (-b.rotation * Math.PI) / 180
      scene.add(group)
      if (!b.inside) {
-      var label = makeLabel(b.name)
+      var label = makeLabel(b.optional ? b.name + " (optional)" : b.name)
       label.position.set(b.cx * S, (b.elevation + b.height) * S + 0.55 + (b.parent ? 0.5 : 0), b.cy * S)
       scene.add(label)
       labels.push(label)
@@ -916,9 +896,11 @@ floorcraftParser
       camera.updateProjectionMatrix()
      }
      updateCamera()
-     renderer.render(scene, camera)
+     if (visible) renderer.render(scene, camera)
      requestAnimationFrame(tick)
     }
+    var visible = true
+    if (window.IntersectionObserver) new IntersectionObserver(function (entries) { visible = entries[entries.length - 1].isIntersecting }).observe(root)
     setMode("orbit")
     canvas.blur()
     root.floorcraft = { setMode: setMode, orbit: orbit, walk: walk, target: target }

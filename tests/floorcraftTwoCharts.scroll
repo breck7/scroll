@@ -1,0 +1,99 @@
+buildHtml
+title Floorcraft two charts test
+microlangs/floorcraft.parsers
+
+Two floorcraft charts on one page, fed by the same rows. Each draws only the rows in its layout.
+
+datatable
+ delimiter particles
+ where smallLayout notEmpty
+ floorcraft
+  layout smallLayout
+  room Small Shop
+   width 10ft
+   depth 8ft
+ data
+  bench
+   name Bench
+   width 4ft
+   depth 2ft
+   height 3ft
+   price 100
+   smallLayout 0 0
+   bigLayout 1ft 1ft
+  laser
+   name Laser
+   width 2ft
+   depth 2ft
+   height 1ft
+   watts 500
+   price 1000
+   bigLayout on bench
+  saw
+   name Saw
+   width 3ft
+   depth 3ft
+   height 3ft
+   price 300
+   smallLayout 5ft 0
+  cart
+   name Cart
+   price 50
+   optional true
+   smallLayout 0 4ft
+   bigLayout 6ft 6ft
+assertHtmlIncludes data-id="bench"
+assertHtmlIncludes data-id="saw"
+assertHtmlExcludes data-id="laser"
+assertHtmlIncludes <b>$450</b> total
+assertHtmlIncludes <b>$400</b> without 1 optional
+assertHtmlIncludes Small Shop
+assertHtmlExcludes Big Shop
+assertHtmlExcludes <ul class="fc-warnings"
+
+datatable
+ delimiter particles
+ where bigLayout notEmpty
+ floorcraft
+  layout bigLayout
+  room Big Shop
+   width 20ft
+   depth 12ft
+ data
+  bench
+   name Bench
+   width 4ft
+   depth 2ft
+   height 3ft
+   price 100
+   smallLayout 0 0
+   bigLayout 1ft 1ft
+  laser
+   name Laser
+   width 2ft
+   depth 2ft
+   height 1ft
+   watts 500
+   price 1000
+   bigLayout on bench
+  saw
+   name Saw
+   width 3ft
+   depth 3ft
+   height 3ft
+   price 300
+   smallLayout 5ft 0
+  cart
+   name Cart
+   price 50
+   optional true
+   smallLayout 0 4ft
+   bigLayout 6ft 6ft
+assertHtmlIncludes data-id="bench"
+assertHtmlIncludes data-id="laser"
+assertHtmlExcludes data-id="saw"
+assertHtmlIncludes <b>$1,150</b> total
+assertHtmlIncludes <b>500 W</b>
+assertHtmlIncludes Big Shop
+assertHtmlExcludes Small Shop
+assertHtmlExcludes <ul class="fc-warnings"
