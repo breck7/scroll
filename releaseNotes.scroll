@@ -22,6 +22,9 @@ ciBadges.scroll
 br
 thinColumns
 
+📦 181.0.0 12/14/2026
+🎉 Importing `microlangs/<file>` (for example `microlangs/contacts.parsers`) now falls back to the `microlangs` folder of the Scroll that is running when there is no such file next to the importing file, so any .scroll file can use a bundled microlang without knowing where Scroll is installed. A `microlangs/` folder beside the script still wins.
+
 📦 180.8.0 12/14/2026
 🎉 New `timeseries` parser for multi series time series charts: one colored line per numeric column against a date column, with a clickable legend, a shared hover tooltip, a date aware x axis, and responsive sizing. Options include `x`, `y` (one or more columns), `title`, `subtitle`, `caption`, `yLabel`, `colors`, `curve`, `area`, `window` (moving average), `stack` and `facet` (small multiples). See tests/timeseries.scroll.
 🎉 `y` can now list several columns, for `timeseries`.

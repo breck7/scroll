@@ -591,6 +591,41 @@ testParticles.timeseries = async areEqual => {
   areEqual(resolve(rows, { y: ["nope"] }).series.join(" "), "a b", "unknown y columns fall back to all numeric columns")
 }
 
+testParticles.microlangsImports = async areEqual => {
+  // "microlangs/x" resolves next to the importing file first, then falls back to the microlangs folder of the Scroll that is running.
+  const folder = fs.mkdtempSync(path.join(require("os").tmpdir(), "scrollMicrolangs"))
+  const fallbackFolder = fs.mkdtempSync(path.join(require("os").tmpdir(), "scrollMicrolangsFallback"))
+  const packageContacts = path.join(__dirname, "..", "microlangs", "contacts.parsers")
+  const cli = new ScrollCli().silence()
+  const load = async (filename, code) => {
+    fs.writeFileSync(filename, code)
+    const file = await cli.sfs.getFusedFile(filename)
+    await file.scrollProgram.load()
+    return file.scrollProgram
+  }
+
+  // Fallback: no local microlangs folder, so the package one is used. Separate temp folder, because the file system caches missing files.
+  const fallback = await load(path.join(fallbackFolder, "fallback.scroll"), "buildHtml\nmicrolangs/contacts.parsers\n")
+  areEqual(fallback.getAllErrors().length, 0, "microlangs/ import falls back to the running Scroll's microlangs folder")
+  areEqual(fallback.toString().includes("useParserPool " + packageContacts), true, "contacts microlang parser pool is loaded from the package microlangs folder")
+
+  // Local wins: a microlangs folder next to the importing file is used instead of the package one.
+  fs.mkdirSync(path.join(folder, "microlangs"))
+  const localContacts = path.join(folder, "microlangs", "contacts.parsers")
+  fs.writeFileSync(localContacts, fs.readFileSync(packageContacts, "utf8"))
+  const local = await load(path.join(folder, "local.scroll"), "buildHtml\nmicrolangs/contacts.parsers\n")
+  areEqual(local.getAllErrors().length, 0, "local microlangs/ import has no errors")
+  areEqual(local.toString().includes("useParserPool " + localContacts), true, "a local microlangs folder wins over the package one")
+
+  // Missing everywhere: the local folder has no such file and neither does the package. The error names the local path, as before.
+  const missing = await load(path.join(folder, "missing.scroll"), "microlangs/doesNotExist.parsers\n")
+  const missingErrors = missing.getAllErrors()
+  areEqual(missingErrors.length, 1, "missing microlangs file is an error")
+  areEqual(missing.toString().includes("imported " + path.join(folder, "microlangs", "doesNotExist.parsers")), true, "missing everywhere reports the local path")
+  fs.rmSync(folder, { recursive: true })
+  fs.rmSync(fallbackFolder, { recursive: true })
+}
+
 testParticles.quickImports = async equal => {
   // Arrange/Act/Assert
   const cli = new ScrollCli().silence()
