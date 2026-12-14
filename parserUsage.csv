@@ -1,8 +1,8 @@
 parserId,uses
-blankLineParser,1238
-versionParser,708
-newFeatureParser,698
-catchAllParagraphParser,313
+blankLineParser,1239
+versionParser,709
+newFeatureParser,701
+catchAllParagraphParser,314
 bugFixParser,277
 breakingChangeParser,248
 lineOfCodeParser,226

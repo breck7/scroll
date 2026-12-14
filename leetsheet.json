@@ -1354,6 +1354,12 @@
     "popularity": 369
   },
   {
+    "id": "timeseries",
+    "description": "Time series chart widget. One colored line per numeric column, with a legend, tooltips, and optional moving average, area fill, stacking or small multiples.",
+    "popularity": 0,
+    "example": "data\n date,mitchellh,breck7,torvalds\n 2026-12-04,51,5,15\n 2026-12-05,16,11,9\n 2026-12-06,5,9,8\n 2026-12-07,48,13,7\n timeseries\n  title Commits per day"
+  },
+  {
     "id": "toStamp",
     "description": "Print a directory to stamp with configurable filters.",
     "popularity": 0

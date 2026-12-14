@@ -81,6 +81,7 @@ scrollXParser
 scrollYParser
  cue y
  extends abstractColumnNameParser
+ catchAllAtomType columnNameAtom
 
 abstractTableVisualizationParser
  extends abstractScrollWithRequirementsParser

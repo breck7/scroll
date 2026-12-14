@@ -2,17 +2,17 @@ Scroll Release Notes
 ====================
 Scroll Tutorial
 ===============
-12/13/2026
+12/14/2026
 https://scroll.surf/tutorial.html
 
 Scroll Roadmap
 ==============
-12/13/2026
+12/14/2026
 https://scroll.surf/roadmap.html
 
 Scroll FAQ
 ==========
-12/13/2026
+12/14/2026
 https://scroll.surf/faq.html
 
 A list of what has changed in Scroll releases.
@@ -24,6 +24,13 @@ Download as CSV | TSV | JSON
  https://scroll.surf/releaseNotes.json JSON
 [Image Omitted]
  https://github.com/breck7/scroll/actions/workflows/didTheTestsPass.yml undefined
+
+180.8.0 12/14/2026
+==================
+🎉 New `timeseries` parser for multi series time series charts: one colored line per numeric column against a date column, with a clickable legend, a shared hover tooltip, a date aware x axis, and responsive sizing. Options include `x`, `y` (one or more columns), `title`, `subtitle`, `caption`, `yLabel`, `colors`, `curve`, `area`, `window` (moving average), `stack` and `facet` (small multiples). See tests/timeseries.scroll.
+🎉 `y` can now list several columns, for `timeseries`.
+🎉 New Floorcraft microlang (`microlangs/floorcraft.parsers`) for 3D floor plans as plain text, Minecraft style: a `room` with walls, doors, windows and outlets, and `block` lines for the things in it, with lengths in in, ft, cm, mm or m. `floorcraft` renders a navigable 3D view (orbit, or Walk with WASD), a 2D sketch, and price and power totals.
+📚 Data Science with Scroll blog post: new "Inline CSV Data" section showing `datatable` with a `data` block, and new "Time Series" section showing `timeseries`.
 
 180.7.0 12/12/2026
 ==================
@@ -1323,26 +1330,26 @@ Demos
 =====
 
 date,year,title,permalink,authors,tags,wordCount,minutes
-12/13/2026,2026,Ci Badges,ciBadges.html,,,12,0.1
-12/13/2026,2026,Scroll Cloc Stats,cloc.html,,,66,0.3
-12/13/2026,2026,Download scroll.surf,download.html,,,49,0.2
-12/13/2026,2026,Scroll FAQ,faq.html,,main,3299,16.5
-12/13/2026,2026,Header,header.html,,,0,0
-12/13/2026,2026,Scroll LeetSheet,leetsheet.html,,,1295,6.5
-12/13/2026,2026,Parsers LeetSheet,parserLeetsheet.html,,,182,0.9
-12/13/2026,2026,Parser Usage,parserUsage.html,,,278,1.4
-12/13/2026,2026,Parsers,parsers.html,,,30924,154.6
-12/13/2026,2026,Particles LeetSheet,particlesLeetsheet.html,,,124,0.6
-12/13/2026,2026,Scroll is a language for scientists of all ages,index.html,,,166,0.8
-12/13/2026,2026,Scroll Release Notes,releaseNotes.html,,main,17665,88.3
-12/13/2026,2026,Scroll Roadmap,roadmap.html,,main,137,0.7
-12/13/2026,2026,Scroll Infographic Spec,scrollInfographicSpec.html,,,1136,5.7
-12/13/2026,2026,Settings,settings.html,,,0,0
-12/13/2026,2026,Sitemap,sitemap.html,,,100,0.5
-12/13/2026,2026,Top Buttons,topButtons.html,,,0,0
-12/13/2026,2026,Scroll Tutorial,tutorial.html,,main,953,4.8
-12/13/2026,2026,Wws,wws.html,,,35,0.2
-12/13/2026,2026,Wws Redirect,wws.html,,,0,0
+12/14/2026,2026,Ci Badges,ciBadges.html,,,12,0.1
+12/14/2026,2026,Scroll Cloc Stats,cloc.html,,,66,0.3
+12/14/2026,2026,Download scroll.surf,download.html,,,49,0.2
+12/14/2026,2026,Scroll FAQ,faq.html,,main,3299,16.5
+12/14/2026,2026,Header,header.html,,,0,0
+12/14/2026,2026,Scroll LeetSheet,leetsheet.html,,,1320,6.6
+12/14/2026,2026,Parsers LeetSheet,parserLeetsheet.html,,,182,0.9
+12/14/2026,2026,Parser Usage,parserUsage.html,,,278,1.4
+12/14/2026,2026,Parsers,parsers.html,,,31292,156.5
+12/14/2026,2026,Particles LeetSheet,particlesLeetsheet.html,,,124,0.6
+12/14/2026,2026,Scroll is a language for scientists of all ages,index.html,,,166,0.8
+12/14/2026,2026,Scroll Release Notes,releaseNotes.html,,main,17824,89.1
+12/14/2026,2026,Scroll Roadmap,roadmap.html,,main,137,0.7
+12/14/2026,2026,Scroll Infographic Spec,scrollInfographicSpec.html,,,1136,5.7
+12/14/2026,2026,Settings,settings.html,,,0,0
+12/14/2026,2026,Sitemap,sitemap.html,,,100,0.5
+12/14/2026,2026,Top Buttons,topButtons.html,,,0,0
+12/14/2026,2026,Scroll Tutorial,tutorial.html,,main,953,4.8
+12/14/2026,2026,Wws,wws.html,,,35,0.2
+12/14/2026,2026,Wws Redirect,wws.html,,,0,0
 
 127.0.0 9/4/2024
 ================
@@ -3979,4 +3986,4 @@ Cool!
 ================
 🎉 "git" scrollSetting for article source links.
 
-Built with Scroll v180.7.0
+Built with Scroll v180.8.0

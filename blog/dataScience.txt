@@ -109,6 +109,13 @@ Line Charts
 
 Let's look at some time series data:
 
+Time Series
+===========
+
+To plot several columns against a date, use `timeseries`. It draws one colored line per numeric column, with a legend you can click to hide lines and a tooltip that shows every value for the day you hover.
+
+Add `area` to fill under the lines, `window 3` for a 3 point moving average, `stack` for a stacked area chart, or `facet` for small multiples. Use `y` to pick columns, `colors` to pick your own colors and `curve linear` for straight lines.
+
 Bar Charts
 ==========
 
@@ -170,4 +177,4 @@ This tutorial covered the basics of data science with Scroll. Some key takeaways
 
 ⁂
 
-Built with Scroll v180.7.0
+Built with Scroll v180.8.0

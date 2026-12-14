@@ -237,6 +237,7 @@ theme - A collection of simple themes.
 theScrollButton - WWS button.
 thinColumn - A thin column section.
 thinColumns - Thin columns.
+timeseries - Time series chart widget. One colored line per numeric column, with a legend, tooltips, and optional moving average, area fill, stacking or small multiples.
 title - Set title.
 toStamp - Print a directory to stamp with configurable filters.
 tr - HTML tag.
@@ -262,4 +263,4 @@ Links - Try Scroll · r/WorldWideScroll · Parsers LeetSheet · Particles LeetSh
 Parser usage rankings
 A rough _estimate_ of the parser usage in Scroll. Not all parsers have stats available yet.
 
-Built with Scroll v180.7.0
+Built with Scroll v180.8.0

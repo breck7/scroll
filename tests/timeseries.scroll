@@ -1,0 +1,67 @@
+buildHtml
+metaTags
+title Time Series in Scroll
+printTitle
+
+Commits per day for three GitHub users. Click a name in the legend to hide or show a line. Hover for exact values.
+
+datatable
+ data
+  date	mitchellh	breck7	torvalds
+  2026-12-04	51	5	15
+  2026-12-05	16	11	9
+  2026-12-06	5	9	8
+  2026-12-07	48	13	7
+  2026-12-08	14	46	3
+  2026-12-09	38	8	6
+ timeseries
+  title Commits per day
+  subtitle mitchellh, breck7 and torvalds, Dec 4 to Dec 9, 2026
+  yLabel commits
+
+## Area fill with a 3 day moving average
+
+datatable
+ data
+  date	mitchellh	breck7	torvalds
+  2026-12-04	51	5	15
+  2026-12-05	16	11	9
+  2026-12-06	5	9	8
+  2026-12-07	48	13	7
+  2026-12-08	14	46	3
+  2026-12-09	38	8	6
+ timeseries
+  title Smoothed with a 3 day average
+  area
+  window 3
+
+## Stacked area
+
+datatable
+ data
+  date	mitchellh	breck7	torvalds
+  2026-12-04	51	5	15
+  2026-12-05	16	11	9
+  2026-12-06	5	9	8
+  2026-12-07	48	13	7
+  2026-12-08	14	46	3
+  2026-12-09	38	8	6
+ timeseries
+  title Total commits per day
+  stack
+
+## Small multiples
+
+datatable
+ data
+  date	mitchellh	breck7	torvalds
+  2026-12-04	51	5	15
+  2026-12-05	16	11	9
+  2026-12-06	5	9	8
+  2026-12-07	48	13	7
+  2026-12-08	14	46	3
+  2026-12-09	38	8	6
+ timeseries
+  title One panel per user
+  facet
+  area

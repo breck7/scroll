@@ -419,6 +419,14 @@ tr
 theScrollButton,,WWS button.,630,,
 thinColumn,,A thin column section.,338,,
 thinColumns,,Thin columns.,369,,
+timeseries,,"Time series chart widget. One colored line per numeric column, with a legend, tooltips, and optional moving average, area fill, stacking or small multiples.",0,"data
+date,mitchellh,breck7,torvalds
+2026-12-04,51,5,15
+2026-12-05,16,11,9
+2026-12-06,5,9,8
+2026-12-07,48,13,7
+timeseries
+ title Commits per day",
 toStamp,,Print a directory to stamp with configurable filters.,0,,
 tr,,HTML tag.,0,"tr
 td Cell 1",

@@ -1,6 +1,6 @@
 Name	Values	Coverage	Question	Example	Type	Source	SortIndex	IsComputed	IsRequired	IsConceptDelimiter	Cue
-version	708	100%	What is the semantic version number?	180.7.0	string		1		true	true	📦
-releaseDate	708	100%	Base parser all measures extend.	12/12/2026	string		1.1	true	true		
-bugFixes	708	100%	How many bug fixes in this release?	0	number		1.2	true			
-newFeatures	708	100%	How many new features in this release?	1	number		1.2	true			
-breakingChanges	708	100%	How many breaking changes in this release?	0	number		1.2	true			
+version	709	100%	What is the semantic version number?	180.8.0	string		1		true	true	📦
+releaseDate	709	100%	Base parser all measures extend.	12/14/2026	string		1.1	true	true		
+bugFixes	709	100%	How many bug fixes in this release?	0	number		1.2	true			
+newFeatures	709	100%	How many new features in this release?	3	number		1.2	true			
+breakingChanges	709	100%	How many breaking changes in this release?	0	number		1.2	true			

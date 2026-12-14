@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <title>Time Series in Scroll</title>
+ <script>/* This HTML was generated from timeseries.scroll by 📜 Scroll v180.8.0. https://scroll.surf */</script>
+ <style>@media print {.doNotPrint {display: none !important;}}</style>
+ <link rel="canonical" href="/timeseries.html">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="Commits per day for three GitHub users. Click a name in the legend to hide or show a line. Hover for">
+ 
+ <meta name="generator" content="Scroll v180.8.0">
+ <meta property="og:title" content="Time Series in Scroll">
+ <meta property="og:description" content="Commits per day for three GitHub users. Click a name in the legend to hide or show a line. Hover for">
+ <meta property="og:image" content="">
+ 
+ <link rel="source" type="application/git" title="Source Code Repository" href="timeseries.scroll">
+ 
+ <meta name="twitter:card" content="summary_large_image">
+ 
+</head>
+<body>
+<div class="scrollSection"><h1 id="particle3" class="printTitleParser"><a href="timeseries.html">Time Series in Scroll</a></h1>
+</div>
+<p id="particle5" class="scrollParagraph">Commits per day for three GitHub users. Click a name in the legend to hide or show a line. Hover for exact values.</p>
+<script src=".d3.js"></script>
+<script src=".plot.js"></script>
+<script src=".timeseries.js"></script>
+
+<div id="timeseries119" class="scrollTimeSeries"></div><script>ScrollTimeSeries.render(document.getElementById("timeseries119"), d3.csvParse("date,mitchellh,breck7,torvalds\n1796342400000,51,5,15\n1796428800000,16,11,9\n1796515200000,5,9,8\n1796601600000,48,13,7\n1796688000000,14,46,3\n1796774400000,38,8,6", d3.autoType), {"title":"Commits per day","subtitle":"mitchellh, breck7 and torvalds, Dec 4 to Dec 9, 2026","yLabel":"commits","area":false,"stack":false,"facet":false})</script>
+<div class="scrollSection"><h2 id="particle9" class="scrollParagraph">Area fill with a 3 day moving average</h2>
+</div>
+<div id="timeseries120" class="scrollTimeSeries"></div><script>ScrollTimeSeries.render(document.getElementById("timeseries120"), d3.csvParse("date,mitchellh,breck7,torvalds\n1796342400000,51,5,15\n1796428800000,16,11,9\n1796515200000,5,9,8\n1796601600000,48,13,7\n1796688000000,14,46,3\n1796774400000,38,8,6", d3.autoType), {"title":"Smoothed with a 3 day average","window":"3","area":true,"stack":false,"facet":false})</script>
+<div class="scrollSection"><h2 id="particle13" class="scrollParagraph">Stacked area</h2>
+</div>
+<div id="timeseries121" class="scrollTimeSeries"></div><script>ScrollTimeSeries.render(document.getElementById("timeseries121"), d3.csvParse("date,mitchellh,breck7,torvalds\n1796342400000,51,5,15\n1796428800000,16,11,9\n1796515200000,5,9,8\n1796601600000,48,13,7\n1796688000000,14,46,3\n1796774400000,38,8,6", d3.autoType), {"title":"Total commits per day","area":false,"stack":true,"facet":false})</script>
+<div class="scrollSection"><h2 id="particle17" class="scrollParagraph">Small multiples</h2>
+</div>
+<div id="timeseries122" class="scrollTimeSeries"></div><script>ScrollTimeSeries.render(document.getElementById("timeseries122"), d3.csvParse("date,mitchellh,breck7,torvalds\n1796342400000,51,5,15\n1796428800000,16,11,9\n1796515200000,5,9,8\n1796601600000,48,13,7\n1796688000000,14,46,3\n1796774400000,38,8,6", d3.autoType), {"title":"One panel per user","area":true,"stack":false,"facet":true})</script>
+</body>
+</html>

@@ -87,6 +87,7 @@ https://scroll.surf/tabularData.html
 https://scroll.surf/textAlign.html
 https://scroll.surf/theScroll.html
 https://scroll.surf/themes.html
+https://scroll.surf/timeseries.html
 https://scroll.surf/top-sinks.html
 https://scroll.surf/tufte.html
 https://scroll.surf/txt.html

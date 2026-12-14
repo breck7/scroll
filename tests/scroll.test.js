@@ -545,6 +545,52 @@ price 25.5`
   areEqual(html.includes("three.min.js"), false, "floorcraft 2d skips the 3D view")
 }
 
+testParticles.timeseries = async areEqual => {
+  const source = `datatable
+ data
+  date,mitchellh,breck7,torvalds,note
+  2026-12-04,51,5,15,a
+  2026-12-05,16,11,9,b
+  2026-12-06,5,9,8,c
+ timeseries
+  x date
+  y mitchellh breck7 torvalds
+  title Commits per day
+  colors #ff0000 #00ff00 #0000ff
+  window 2
+  curve linear
+  area
+  facet`
+  const html = await cli.scrollToHtml(source)
+  areEqual(html.includes('<script src=".timeseries.js"><\/script>'), true, "timeseries loads its library")
+  areEqual(html.includes('<script src=".plot.js"><\/script>'), true, "timeseries loads Observable Plot")
+  areEqual(html.includes("ScrollTimeSeries.render("), true, "timeseries renders a chart")
+  const options = JSON.parse(html.match(/d3\.autoType\), (\{.*\}\))<\/script>/)[1].slice(0, -1))
+  areEqual(options.y.join(" "), "mitchellh breck7 torvalds", "y can list several columns")
+  areEqual(options.colors.join(" "), "#ff0000 #00ff00 #0000ff", "colors are passed through")
+  areEqual(options.title, "Commits per day", "title is passed through")
+  areEqual(options.window, "2", "window is passed through")
+  areEqual(options.curve, "linear", "curve is passed through")
+  areEqual(options.area && options.facet && !options.stack, true, "flags are detected")
+  areEqual(html.includes("mitchellh,breck7,torvalds,note") && html.includes(",51,5,15,a"), true, "the table is embedded as CSV")
+  // Pure logic in the browser library
+  const lib = fs.readFileSync(path.join(__dirname, "..", "external", ".timeseries.js"), "utf8")
+  const window = {}
+  new Function("window", lib)(window)
+  const { resolve } = window.ScrollTimeSeries
+  const rows = [
+    { date: 1796342400000, a: 1, b: 2, name: "x" },
+    { date: 1796256000000, a: 3, b: null, name: "y" }
+  ]
+  const resolved = resolve(rows, {})
+  areEqual(resolved.x, "date", "the first column is the x axis")
+  areEqual(resolved.series.join(" "), "a b", "all numeric columns become series; text columns are skipped")
+  areEqual(resolved.sorted[0].date instanceof Date, true, "epoch millisecond dates become Dates")
+  areEqual(resolved.sorted[0].date.toISOString(), "2026-12-03T00:00:00.000Z", "rows are sorted by date")
+  areEqual(resolve(rows, { y: ["b"] }).series.join(" "), "b", "y picks the series")
+  areEqual(resolve(rows, { y: ["nope"] }).series.join(" "), "a b", "unknown y columns fall back to all numeric columns")
+}
+
 testParticles.quickImports = async equal => {
   // Arrange/Act/Assert
   const cli = new ScrollCli().silence()

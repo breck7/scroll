@@ -107,6 +107,26 @@ sampleData seattle-weather.csv
    title Maximum Temperature in Seattle
    stroke steelblue
 
+## Time Series
+
+To plot several columns against a date, use `timeseries`. It draws one colored line per numeric column, with a legend you can click to hide lines and a tooltip that shows every value for the day you hover.
+
+belowAsCode
+datatable
+ data
+  date	mitchellh	breck7	torvalds
+  2026-12-04	51	5	15
+  2026-12-05	16	11	9
+  2026-12-06	5	9	8
+  2026-12-07	48	13	7
+  2026-12-08	14	46	3
+  2026-12-09	38	8	6
+ timeseries
+  title Commits per day
+  yLabel commits
+
+Add `area` to fill under the lines, `window 3` for a 3 point moving average, `stack` for a stacked area chart, or `facet` for small multiples. Use `y` to pick columns, `colors` to pick your own colors and `curve linear` for straight lines.
+
 ## Bar Charts
 
 Let's create a bar chart showing precipitation:

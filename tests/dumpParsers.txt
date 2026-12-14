@@ -535,6 +535,7 @@
 
 
 
+
 assertionKindAtom
  enum includes excludes equals
  paint constant
@@ -4091,6 +4092,50 @@ plotLineChartParser
       strokeWidth: ${strokeWidth},
       strokeLinecap: "${strokeLinecap}"${this.sortExpression}
     })`
+  }
+plotTimeSeriesParser
+ cue timeseries
+ extends abstractPlotParser
+ description Time series chart widget. One colored line per numeric column, with a legend, tooltips, and optional moving average, area fill, stacking or small multiples.
+ example
+  data
+   date,mitchellh,breck7,torvalds
+   2026-12-04,51,5,15
+   2026-12-05,16,11,9
+   2026-12-06,5,9,8
+   2026-12-07,48,13,7
+   timeseries
+    title Commits per day
+ string copyFromExternal .d3.js .plot.js .timeseries.js
+ string requireOnce
+  <script src=".d3.js"><\/script>
+  <script src=".plot.js"><\/script>
+  <script src=".timeseries.js"><\/script>
+ inScope timeseriesAreaParser timeseriesStackParser timeseriesFacetParser timeseriesWindowParser timeseriesCurveParser timeseriesColorsParser timeseriesYLabelParser timeseriesZeroParser
+ javascript
+  buildInstance() {
+   const id = "timeseries" + this._getUid()
+   const yParticle = this.getParticle("y")
+   const colors = this.getParticle("colors")
+   const options = {
+    x: this.get("x"),
+    y: yParticle ? yParticle.atoms.slice(1) : undefined,
+    title: this.get("title"),
+    subtitle: this.get("subtitle"),
+    caption: this.get("caption"),
+    height: this.get("height"),
+    yLabel: this.get("yLabel"),
+    curve: this.get("curve"),
+    window: this.get("window"),
+    colors: colors ? colors.atoms.slice(1) : undefined,
+    area: this.has("area"),
+    stack: this.has("stack"),
+    facet: this.has("facet"),
+    zero: this.get("zero") === "false" ? false : undefined
+   }
+   const csv = new Particle(this.parent.coreTable).asCsv
+   const json = value => JSON.stringify(value).replace(/</g, "\\u003c")
+   return '<div id="' + id + '" class="scrollTimeSeries"></div><script>ScrollTimeSeries.render(document.getElementById("' + id + '"), d3.csvParse(' + json(csv) + ', d3.autoType), ' + json(options) + ')<\/script>'
   }
 sparklineParser
  popularity 0.000024
@@ -7879,10 +7924,45 @@ scrollXParser
 scrollYParser
  cue y
  extends abstractColumnNameParser
+ catchAllAtomType columnNameAtom
 abstractPlotLabelParser
  cueFromId
  atoms cueAtom
  catchAllAtomType stringAtom
+timeseriesAreaParser
+ cue area
+ description Fill the area under each line.
+ atoms cueAtom
+timeseriesStackParser
+ cue stack
+ description Stack the series into one stacked area chart.
+ atoms cueAtom
+timeseriesFacetParser
+ cue facet
+ description Small multiples: one panel per series, sharing the same axes.
+ atoms cueAtom
+timeseriesWindowParser
+ cue window
+ description Draw a trailing moving average over this many points on top of the faded raw lines.
+ atoms cueAtom integerAtom
+timeseriesCurveParser
+ cue curve
+ description Line interpolation: monotone-x (default), linear, step, step-after, step-before, basis, natural, catmull-rom, bump-x.
+ atoms cueAtom stringAtom
+timeseriesColorsParser
+ cue colors
+ description Override the default palette. One CSS color per series, in order.
+ atoms cueAtom
+ catchAllAtomType stringAtom
+timeseriesYLabelParser
+ cue yLabel
+ description Label for the y axis.
+ atoms cueAtom
+ catchAllAtomType stringAtom
+timeseriesZeroParser
+ cue zero
+ description Set to false to let the y axis start near the data instead of at zero.
+ atoms cueAtom stringAtom
 quoteLineParser
  popularity 0.004172
  catchAllAtomType stringAtom
@@ -8234,7 +8314,7 @@ scrollParser
   }
   get scrollVersion() {
     // Keep in sync with package.json; checked by the scrollVersion test.
-    return "180.7.0"
+    return "180.8.0"
   }
   // Use the first paragraph for the description
   // todo: add a particle method version of get that gets you the first particle. (actulaly make get return array?)
