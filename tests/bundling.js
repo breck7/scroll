@@ -208,6 +208,32 @@ footer.scroll`
     return await this.buildFiles(fileSystem, files, folder)
   }
 
+  updateCommand(cwd, args = []) {
+    const command = "npm install -g breck7/scroll"
+    const dryRun = args.includes("--dry-run") || process.argv.includes("--dry-run")
+    this.log(`📜 Scroll update: installing the latest Scroll from GitHub with: ${command}`)
+    this.log(`Current version: ${packageJson.version}`)
+    if (dryRun) return this.log("Dry run: not installing.")
+    try {
+      require("child_process").execSync(command, { stdio: "inherit" })
+    } catch (err) {
+      this.log(`❌ Update failed: ${err.message}`)
+      process.exitCode = 1
+      return
+    }
+    const installed = this.installedScrollVersion()
+    this.log(installed ? `✅ Updated. Installed version: ${installed}` : "✅ Updated.")
+  }
+
+  installedScrollVersion() {
+    try {
+      const root = require("child_process").execSync("npm root -g", { encoding: "utf8" }).trim()
+      return JSON.parse(require("fs").readFileSync(path.join(root, "scroll", "package.json"), "utf8")).version
+    } catch (err) {
+      return undefined
+    }
+  }
+
   listCommand(cwd) {
     return this.findScrollsInDirRecursive(cwd)
   }
