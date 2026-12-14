@@ -5076,9 +5076,22 @@ importParser
   }
   get fullpath() {
     const {fileSystem, filePath} = this.root
+    if (this._resolvedFullpath) return this._resolvedFullpath
     return fileSystem.makeRelativePath(filePath, this.filename)
   }
+  async _resolveFullpath() {
+    // "microlangs/foo.parsers" is relative to the importing file first, then falls back to the microlangs folder of the Scroll that is running.
+    const filename = this.filename
+    if (!filename || !filename.startsWith("microlangs/")) return
+    const {fileSystem, filePath, microlangsPath} = this.root
+    if (!fileSystem.standardParserDirectory) return
+    const localPath = fileSystem.makeRelativePath(filePath, filename)
+    if (await fileSystem.exists(localPath)) return
+    const packagePath = fileSystem.join(microlangsPath, filename.slice("microlangs/".length))
+    if (await fileSystem.exists(packagePath)) this._resolvedFullpath = packagePath
+  }
   async wake() {
+    await this._resolveFullpath()
     const {fullpath} = this
     const {file} = this.root
     if (!file.importsFiles)
@@ -8256,6 +8269,9 @@ scrollParser
   get externalsPath() {
     return this.path.join(this.fileSystem.standardParserDirectory, "..", "external")
   }
+  get microlangsPath() {
+    return this.path.join(this.fileSystem.standardParserDirectory, "..", "microlangs")
+  }
   get endSnippetIndex() {
     // Get the line number that the snippet should stop at.
     // First if its hard coded, use that
@@ -8314,7 +8330,7 @@ scrollParser
   }
   get scrollVersion() {
     // Keep in sync with package.json; checked by the scrollVersion test.
-    return "180.8.0"
+    return "181.0.0"
   }
   // Use the first paragraph for the description
   // todo: add a particle method version of get that gets you the first particle. (actulaly make get return array?)

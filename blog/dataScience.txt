@@ -177,4 +177,4 @@ This tutorial covered the basics of data science with Scroll. Some key takeaways
 
 ⁂
 
-Built with Scroll v180.8.0
+Built with Scroll v181.0.0

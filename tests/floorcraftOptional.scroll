@@ -1,0 +1,33 @@
+buildHtml
+title Floorcraft optional test
+microlangs/floorcraft.parsers
+
+datatable
+ delimiter particles
+ floorcraft
+  layout shopLayout
+  room Shop
+   width 10ft
+   depth 8ft
+ data
+  bench
+   width 4ft
+   depth 24in
+   price 100
+   watts 50
+   shopLayout yes
+  cardStation
+   name Card Station
+   width 3ft
+   depth 24in
+   price 300
+   watts 200
+   optional true
+   shopLayout 6ft
+assertHtmlIncludes <b>$400</b> total
+assertHtmlIncludes <b>$100</b> without 1 optional
+assertHtmlIncludes <b>$400</b> with optional
+assertHtmlIncludes <b>50 W</b> without optional
+assertHtmlIncludes stroke-dasharray="3 2"
+assertHtmlIncludes class="fc-block fc-optional"
+assertHtmlIncludes <span class="fc-optionalTag">optional</span>

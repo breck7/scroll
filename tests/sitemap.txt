@@ -35,6 +35,8 @@ https://scroll.surf/favicon.html
 https://scroll.surf/feed.html
 https://scroll.surf/fetchTest.html
 https://scroll.surf/floorcraft.html
+https://scroll.surf/floorcraftOptional.html
+https://scroll.surf/floorcraftTwoCharts.html
 https://scroll.surf/fonts.html
 https://scroll.surf/footer.html
 https://scroll.surf/gazette.html

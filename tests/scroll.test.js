@@ -517,32 +517,39 @@ testParticles.circularImports = async equal => {
 }
 
 testParticles.floorcraft = async areEqual => {
+  const source = `datatable
+ delimiter particles
+ where shopLayout notEmpty
+ floorcraft 2d
+  layout shopLayout
+  room Shop
+   width 10ft
+   depth 2m
+ data
+  bench
+   width 4ft
+   depth 61cm
+   price 100
+   watts 50
+   shopLayout 0 0
+  lamp
+   width 6
+   depth 6
+   volts 120
+   amps 0.5
+   price 25.5
+   shopLayout on bench
+  spare
+   price 999
+   otherLayout 0 0`
   const parsers = fs.readFileSync(path.join(__dirname, "..", "microlangs", "floorcraft.parsers"), "utf8")
-  const source = `room Shop
- width 10ft
- depth 2m
-floorcraft 2d
-block bench
-width 4ft
-depth 61cm
-x 0
-y 0
-price 100
-watts 50
-block lamp
-on bench
-width 6
-depth 6
-volts 120
-amps 0.5
-price 25.5`
   const html = await cli.scrollToHtml(parsers + "\n" + source)
   areEqual(html.includes('<svg class="fc-sketch"'), true, "floorcraft renders a 2D sketch")
   areEqual(html.includes('viewBox="-34 -34 188 146.74"'), true, "room lengths convert ft and m to inches")
-  areEqual(html.includes("<b>$125.50</b> total"), true, "prices add up")
+  areEqual(html.includes("<b>$125.50</b> total"), true, "prices add up, and where leaves out rows not in the layout")
   areEqual(html.includes("<b>110 W</b>"), true, "power comes from watts or volts × amps")
   areEqual(html.includes("on bench"), true, "a block can sit on another block")
-  areEqual(html.includes("three.min.js"), false, "floorcraft 2d skips the 3D view")
+  areEqual(html.includes("data-fc-3d"), false, "floorcraft 2d skips the 3D view")
 }
 
 testParticles.timeseries = async areEqual => {
@@ -589,6 +596,41 @@ testParticles.timeseries = async areEqual => {
   areEqual(resolved.sorted[0].date.toISOString(), "2026-12-03T00:00:00.000Z", "rows are sorted by date")
   areEqual(resolve(rows, { y: ["b"] }).series.join(" "), "b", "y picks the series")
   areEqual(resolve(rows, { y: ["nope"] }).series.join(" "), "a b", "unknown y columns fall back to all numeric columns")
+}
+
+testParticles.microlangsImports = async areEqual => {
+  // "microlangs/x" resolves next to the importing file first, then falls back to the microlangs folder of the Scroll that is running.
+  const folder = fs.mkdtempSync(path.join(require("os").tmpdir(), "scrollMicrolangs"))
+  const fallbackFolder = fs.mkdtempSync(path.join(require("os").tmpdir(), "scrollMicrolangsFallback"))
+  const packageContacts = path.join(__dirname, "..", "microlangs", "contacts.parsers")
+  const cli = new ScrollCli().silence()
+  const load = async (filename, code) => {
+    fs.writeFileSync(filename, code)
+    const file = await cli.sfs.getFusedFile(filename)
+    await file.scrollProgram.load()
+    return file.scrollProgram
+  }
+
+  // Fallback: no local microlangs folder, so the package one is used. Separate temp folder, because the file system caches missing files.
+  const fallback = await load(path.join(fallbackFolder, "fallback.scroll"), "buildHtml\nmicrolangs/contacts.parsers\n")
+  areEqual(fallback.getAllErrors().length, 0, "microlangs/ import falls back to the running Scroll's microlangs folder")
+  areEqual(fallback.toString().includes("useParserPool " + packageContacts), true, "contacts microlang parser pool is loaded from the package microlangs folder")
+
+  // Local wins: a microlangs folder next to the importing file is used instead of the package one.
+  fs.mkdirSync(path.join(folder, "microlangs"))
+  const localContacts = path.join(folder, "microlangs", "contacts.parsers")
+  fs.writeFileSync(localContacts, fs.readFileSync(packageContacts, "utf8"))
+  const local = await load(path.join(folder, "local.scroll"), "buildHtml\nmicrolangs/contacts.parsers\n")
+  areEqual(local.getAllErrors().length, 0, "local microlangs/ import has no errors")
+  areEqual(local.toString().includes("useParserPool " + localContacts), true, "a local microlangs folder wins over the package one")
+
+  // Missing everywhere: the local folder has no such file and neither does the package. The error names the local path, as before.
+  const missing = await load(path.join(folder, "missing.scroll"), "microlangs/doesNotExist.parsers\n")
+  const missingErrors = missing.getAllErrors()
+  areEqual(missingErrors.length, 1, "missing microlangs file is an error")
+  areEqual(missing.toString().includes("imported " + path.join(folder, "microlangs", "doesNotExist.parsers")), true, "missing everywhere reports the local path")
+  fs.rmSync(folder, { recursive: true })
+  fs.rmSync(fallbackFolder, { recursive: true })
 }
 
 testParticles.quickImports = async equal => {

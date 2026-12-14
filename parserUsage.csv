@@ -1,7 +1,7 @@
 parserId,uses
-blankLineParser,1239
-versionParser,709
-newFeatureParser,702
+blankLineParser,1240
+versionParser,710
+newFeatureParser,703
 catchAllParagraphParser,314
 bugFixParser,277
 breakingChangeParser,248

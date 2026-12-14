@@ -14,9 +14,22 @@ importParser
   }
   get fullpath() {
     const {fileSystem, filePath} = this.root
+    if (this._resolvedFullpath) return this._resolvedFullpath
     return fileSystem.makeRelativePath(filePath, this.filename)
   }
+  async _resolveFullpath() {
+    // "microlangs/foo.parsers" is relative to the importing file first, then falls back to the microlangs folder of the Scroll that is running.
+    const filename = this.filename
+    if (!filename || !filename.startsWith("microlangs/")) return
+    const {fileSystem, filePath, microlangsPath} = this.root
+    if (!fileSystem.standardParserDirectory) return
+    const localPath = fileSystem.makeRelativePath(filePath, filename)
+    if (await fileSystem.exists(localPath)) return
+    const packagePath = fileSystem.join(microlangsPath, filename.slice("microlangs/".length))
+    if (await fileSystem.exists(packagePath)) this._resolvedFullpath = packagePath
+  }
   async wake() {
+    await this._resolveFullpath()
     const {fullpath} = this
     const {file} = this.root
     if (!file.importsFiles)

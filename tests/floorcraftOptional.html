@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<style>.fc-optionalTag{font-size:11px;padding:1px 6px;border:1px dashed #6b6256;border-radius:8px;color:#6b6256;margin-left:4px}.fc-optionalRow td{color:#6b6256;font-style:italic}.floorcraft{font-family:system-ui,-apple-system,sans-serif;color:#1d1a16;max-width:1200px;margin:1rem auto;}.floorcraft *{box-sizing:border-box;}.fc-3d{position:relative;height:62vh;min-height:360px;border:3px solid #2b2620;border-radius:8px;overflow:hidden;background:#9ccbf0;box-shadow:0 4px 0 #2b2620;}.fc-3d canvas{width:100%;height:100%;display:block;outline:none;touch-action:none;cursor:grab;}.fc-hud{position:absolute;top:8px;left:8px;display:flex;gap:6px;flex-wrap:wrap;}.fc-hud button{font:700 12px/1 ui-monospace,Menlo,monospace;padding:7px 10px;background:#c6c6c6;color:#222;border:2px solid #000;box-shadow:inset -2px -3px 0 #555,inset 2px 2px 0 #fff;cursor:pointer;}.fc-hud button.on{background:#7fb24a;color:#fff;box-shadow:inset -2px -3px 0 #3f6b1f,inset 2px 2px 0 #b8e08f;}.fc-help{position:absolute;left:10px;right:10px;bottom:8px;font:12px ui-monospace,Menlo,monospace;color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;}.fc-info{position:absolute;top:8px;right:8px;max-width:280px;background:rgba(20,18,14,.86);color:#fff;padding:10px 12px;font:12px/1.5 ui-monospace,Menlo,monospace;border:2px solid #000;}.fc-info[hidden]{display:none;}.fc-info a{color:#9fd3ff;}.fc-sketch{display:block;width:100%;height:auto;background:#fffdf8;border:1px solid #d9d2c3;border-radius:8px;margin:14px 0;}.fc-block:hover rect{stroke-width:1.6;}.fc-totals{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}.fc-stat{background:#2b2620;color:#fff;padding:8px 12px;border-radius:6px;font:600 13px ui-monospace,Menlo,monospace;}.fc-stat b{color:#ffd23f;font-size:16px;}.fc-bom{width:100%;border-collapse:collapse;font:13px ui-monospace,Menlo,monospace;margin:8px 0;}.fc-bom th,.fc-bom td{padding:5px 8px;border-bottom:1px solid #e4dccd;text-align:left;vertical-align:top;}.fc-bom .fc-num{text-align:right;}.fc-swatch{display:inline-block;width:10px;height:10px;margin-right:6px;border:1px solid #2b2620;}.fc-warnings{color:#9a3412;font:13px ui-monospace,Menlo,monospace;margin:8px 0;padding-left:1.2rem;}</style><div class="floorcraft" id="floorcraft86"><div class="fc-3d" data-fc-3d=""><canvas tabindex="0" aria-label="3D view of Shop"></canvas><div class="fc-hud"><button data-fc="orbit" class="on">Orbit</button><button data-fc="walk">Walk</button><button data-fc="top">Top</button><button data-fc="labels" class="on">Labels</button><button data-fc="reset">Reset</button></div><div class="fc-info" hidden></div><div class="fc-help"></div></div><script>(window.floorcraftLoadThree=window.floorcraftLoadThree||function(){return window.floorcraftThreePromise||(window.floorcraftThreePromise=window.THREE?Promise.resolve():new Promise(function(ok,fail){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js';s.onload=ok;s.onerror=fail;document.head.appendChild(s)}))})();(function(start,root,plan){var go=function(){window.floorcraftLoadThree().catch(function(){}).then(function(){start(root,plan)})};if(!window.IntersectionObserver)return go();var io=new IntersectionObserver(function(entries){if(entries.some(function(e){return e.isIntersecting})){io.disconnect();go()}},{rootMargin:'300px'});io.observe(root)})(function (root, plan) {
+  var THREE = window.THREE
+  var canvas = root.querySelector("canvas")
+  var info = root.querySelector(".fc-info")
+  var help = root.querySelector(".fc-help")
+  if (!THREE) {
+   help.textContent = "The 3D view needs three.js, which did not load. The 2D sketch below still works."
+   return
+  }
+  var S = 1 / 12
+  var room = plan.room
+  var W = room.width * S
+  var D = room.depth * S
+  var H = room.height * S
+  var T = 4.5 * S
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)) }
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, preserveDrawingBuffer: true })
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+  renderer.shadowMap.enabled = true
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap
+  var scene = new THREE.Scene()
+  scene.background = new THREE.Color("#9ccbf0")
+  scene.fog = new THREE.Fog("#9ccbf0", 80, 220)
+  var camera = new THREE.PerspectiveCamera(55, 1, 0.05, 600)
+  scene.add(new THREE.HemisphereLight("#ffffff", "#8d7f6a", 0.8))
+  var sun = new THREE.DirectionalLight("#fff4dd", 0.7)
+  sun.position.set(W * 0.3 - 12, 40, D * 0.2 - 10)
+  sun.target.position.set(W / 2, 0, D / 2)
+  scene.add(sun.target)
+  sun.castShadow = true
+  sun.shadow.mapSize.set(2048, 2048)
+  var extent = Math.max(W, D)
+  sun.shadow.camera.left = -extent
+  sun.shadow.camera.right = extent
+  sun.shadow.camera.top = extent
+  sun.shadow.camera.bottom = -extent
+  sun.shadow.camera.far = 150
+  scene.add(sun)
+  var textures = {}
+  function pixelTexture(hex, grid) {
+   var key = hex + (grid ? "g" : "")
+   if (textures[key]) return textures[key]
+   var size = 16
+   var c = document.createElement("canvas")
+   c.width = c.height = size
+   var ctx = c.getContext("2d")
+   var base = new THREE.Color(hex)
+   var seed = 7
+   for (var i = 0; i < hex.length; i++) seed = (seed * 31 + hex.charCodeAt(i)) % 9973
+   var rand = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280 }
+   for (var px = 0; px < size; px++) {
+    for (var py = 0; py < size; py++) {
+     var f = 0.86 + rand() * 0.2
+     if (grid && (px === 0 || py === 0)) f *= 0.78
+     ctx.fillStyle = "#" + base.clone().multiplyScalar(f).getHexString()
+     ctx.fillRect(px, py, 1, 1)
+    }
+   }
+   var t = new THREE.CanvasTexture(c)
+   t.magFilter = THREE.NearestFilter
+   t.minFilter = THREE.NearestFilter
+   t.wrapS = t.wrapT = THREE.RepeatWrapping
+   textures[key] = t
+   return t
+  }
+  function material(hex, grid, repeatX, repeatY) {
+   var t = pixelTexture(hex, grid)
+   if (repeatX) {
+    t = t.clone()
+    t.needsUpdate = true
+    t.repeat.set(repeatX, repeatY)
+   }
+   return new THREE.MeshLambertMaterial({ map: t })
+  }
+  function darker(hex, f) { return "#" + new THREE.Color(hex).multiplyScalar(f).getHexString() }
+  var grass = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), material("#6aa84f", true, 300, 300))
+  grass.rotation.x = -Math.PI / 2
+  grass.position.set(W / 2, -0.02, D / 2)
+  grass.receiveShadow = true
+  scene.add(grass)
+  var floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D), material(room.floor, true, room.width / 12, room.depth / 12))
+  floor.rotation.x = -Math.PI / 2
+  floor.position.set(W / 2, 0, D / 2)
+  floor.receiveShadow = true
+  scene.add(floor)
+  var walls = []
+  function addWall(name, x, z, w, d, nx, nz) {
+   var mesh = new THREE.Mesh(new THREE.BoxGeometry(w, H, d), material(room.walls, true, Math.max(w, d), H))
+   mesh.position.set(x, H / 2, z)
+   mesh.receiveShadow = true
+   mesh.userData = { wall: name, nx: nx, nz: nz }
+   scene.add(mesh)
+   walls.push(mesh)
+  }
+  addWall("north", W / 2, -T / 2, W + 2 * T, T, 0, -1)
+  addWall("south", W / 2, D + T / 2, W + 2 * T, T, 0, 1)
+  addWall("west", -T / 2, D / 2, T, D, -1, 0)
+  addWall("east", W + T / 2, D / 2, T, D, 1, 0)
+  function opening(o, color, bottom, opacity) {
+   var wall = walls.filter(function (m) { return m.userData.wall === o.wall })[0]
+   if (!wall) return
+   var along = (o.offset + o.width / 2) * S
+   var alongX = o.wall === "north" || o.wall === "south"
+   var geometry = alongX ? new THREE.BoxGeometry(o.width * S, o.height * S, T * 1.3) : new THREE.BoxGeometry(T * 1.3, o.height * S, o.width * S)
+   var mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color: color, transparent: opacity < 1, opacity: opacity }))
+   mesh.position.set(alongX ? along - W / 2 : 0, bottom * S + (o.height * S) / 2 - H / 2, alongX ? 0 : along - D / 2)
+   wall.add(mesh)
+  }
+  room.doors.forEach(function (o) { opening(o, o.width > 60 ? "#cfd4d8" : "#8a5a32", 0, 1) })
+  room.windows.forEach(function (o) { opening(o, "#bfe3ff", o.sill, 0.55) })
+  room.outlets.forEach(function (o) { opening({ wall: o.wall, offset: o.offset - 1.5, width: 3, height: 4.5 }, o.volts > 200 ? "#ff7a3d" : "#ffffff", 16, 1) })
+  var pickables = []
+  var labels = []
+  function makeLabel(text) {
+   var c = document.createElement("canvas")
+   var ctx = c.getContext("2d")
+   var fontSize = 44
+   var font = "bold " + fontSize + "px ui-monospace, Menlo, monospace"
+   ctx.font = font
+   var w = Math.ceil(ctx.measureText(text).width) + 28
+   c.width = w
+   c.height = fontSize + 22
+   ctx.font = font
+   ctx.fillStyle = "rgba(20,18,14,0.72)"
+   ctx.fillRect(0, 0, w, c.height)
+   ctx.fillStyle = "#ffffff"
+   ctx.textBaseline = "middle"
+   ctx.fillText(text, 14, c.height / 2 + 2)
+   var t = new THREE.CanvasTexture(c)
+   var sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true }))
+   var h = 0.75
+   sprite.scale.set((h * w) / c.height, h, 1)
+   sprite.renderOrder = 10
+   return sprite
+  }
+  plan.blocks.forEach(function (b) {
+   var group = new THREE.Group()
+   var w = b.width * S
+   var d = b.depth * S
+   var h = b.height * S
+   function part(pw, ph, pd, x, y, z, mat) {
+    var mesh = new THREE.Mesh(new THREE.BoxGeometry(pw, ph, pd), mat)
+    mesh.position.set(x, y, z)
+    mesh.castShadow = true
+    mesh.receiveShadow = true
+    mesh.userData.block = b
+    group.add(mesh)
+    pickables.push(mesh)
+   }
+   var fade = function (mat) {
+    if (b.optional) { mat.transparent = true; mat.opacity = 0.35 }
+    return mat
+   }
+   if (b.shelves > 0) {
+    var post = 1.5 * S
+    var plank = 0.75 * S
+    var postMaterial = fade(material(darker(b.color, 0.7), false))
+    var plankMaterial = fade(material(b.color, false))
+    var corners = [[-1, -1], [1, -1], [-1, 1], [1, 1]]
+    corners.forEach(function (c) { part(post, h, post, c[0] * (w / 2 - post / 2), h / 2, c[1] * (d / 2 - post / 2), postMaterial) })
+    for (var i = 0; i < b.shelves; i++) part(w, plank, d, 0, (i * h) / b.shelves + plank / 2, 0, plankMaterial)
+    part(w, plank, d, 0, h - plank / 2, 0, plankMaterial)
+   } else part(w, h, d, 0, h / 2, 0, fade(material(b.color, false)))
+   group.position.set(b.cx * S, b.elevation * S, b.cy * S)
+   group.rotation.y = (-b.rotation * Math.PI) / 180
+   scene.add(group)
+   if (!b.inside) {
+    var label = makeLabel(b.optional ? b.name + " (optional)" : b.name)
+    label.position.set(b.cx * S, (b.elevation + b.height) * S + 0.55 + (b.parent ? 0.5 : 0), b.cy * S)
+    scene.add(label)
+    labels.push(label)
+   }
+  })
+  var target = new THREE.Vector3(W / 2, 0, D / 2)
+  var home = { yaw: -0.65, pitch: 0.72, dist: Math.max(W, D) * 1.15 }
+  var orbit = { yaw: home.yaw, pitch: home.pitch, dist: home.dist }
+  var walk = { pos: new THREE.Vector3(W / 2, 5.5, D - 2), yaw: 0, pitch: -0.12 }
+  var mode = "orbit"
+  var keys = {}
+  var drag = null
+  function updateCamera() {
+   if (mode === "orbit") {
+    camera.position.set(target.x + orbit.dist * Math.cos(orbit.pitch) * Math.sin(orbit.yaw), target.y + orbit.dist * Math.sin(orbit.pitch), target.z + orbit.dist * Math.cos(orbit.pitch) * Math.cos(orbit.yaw))
+    camera.lookAt(target)
+   } else {
+    camera.position.copy(walk.pos)
+    var dir = new THREE.Vector3(-Math.sin(walk.yaw) * Math.cos(walk.pitch), Math.sin(walk.pitch), -Math.cos(walk.yaw) * Math.cos(walk.pitch))
+    camera.lookAt(walk.pos.clone().add(dir))
+   }
+   walls.forEach(function (m) {
+    if (mode === "walk") return (m.visible = true)
+    var dx = camera.position.x - W / 2
+    var dz = camera.position.z - D / 2
+    m.visible = !(m.userData.nx * dx + m.userData.nz * dz > (m.userData.nx ? W / 2 : D / 2))
+   })
+  }
+  var buttons = root.querySelectorAll("[data-fc]")
+  function setMode(next) {
+   mode = next
+   buttons.forEach(function (button) {
+    var action = button.getAttribute("data-fc")
+    if (action === "orbit" || action === "walk") button.classList.toggle("on", action === mode)
+   })
+   help.textContent = mode === "walk" ? "Walk: WASD or arrows to move · drag to look · Space to fly up · Shift to go down · Esc to orbit" : "Orbit: drag to spin · right-drag or Shift-drag to pan · scroll to zoom · click a block for details"
+   canvas.focus()
+  }
+  buttons.forEach(function (button) {
+   button.addEventListener("click", function () {
+    var action = button.getAttribute("data-fc")
+    if (action === "orbit" || action === "walk") setMode(action)
+    else if (action === "top") {
+     setMode("orbit")
+     orbit.yaw = 0
+     orbit.pitch = 1.55
+    } else if (action === "labels") {
+     var on = !button.classList.contains("on")
+     button.classList.toggle("on", on)
+     labels.forEach(function (l) { l.visible = on })
+    } else if (action === "reset") {
+     orbit.yaw = home.yaw
+     orbit.pitch = home.pitch
+     orbit.dist = home.dist
+     target.set(W / 2, 0, D / 2)
+     walk.pos.set(W / 2, 5.5, D - 2)
+     walk.yaw = 0
+     walk.pitch = -0.12
+     setMode("orbit")
+    }
+   })
+  })
+  var raycaster = new THREE.Raycaster()
+  var mouse = new THREE.Vector2()
+  function pick(e) {
+   var r = canvas.getBoundingClientRect()
+   mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1)
+   raycaster.setFromCamera(mouse, camera)
+   var hit = raycaster.intersectObjects(pickables.filter(function (m) { return m.visible }))[0]
+   if (!hit) return (info.hidden = true)
+   info.hidden = false
+   info.innerHTML = hit.object.userData.block.card
+  }
+  canvas.addEventListener("contextmenu", function (e) { e.preventDefault() })
+  canvas.addEventListener("pointerdown", function (e) {
+   canvas.focus()
+   drag = { button: e.button, shift: e.shiftKey, x: e.clientX, y: e.clientY, moved: 0 }
+   canvas.setPointerCapture(e.pointerId)
+  })
+  canvas.addEventListener("pointermove", function (e) {
+   if (!drag) return
+   var dx = e.clientX - drag.x
+   var dy = e.clientY - drag.y
+   drag.x = e.clientX
+   drag.y = e.clientY
+   drag.moved += Math.abs(dx) + Math.abs(dy)
+   if (mode === "walk") {
+    walk.yaw += dx * 0.005
+    walk.pitch = clamp(walk.pitch + dy * 0.005, -1.4, 1.4)
+   } else if (drag.button === 2 || drag.shift) {
+    var k = orbit.dist * 0.0016
+    target.x += (-Math.cos(orbit.yaw) * dx - Math.sin(orbit.yaw) * dy) * k
+    target.z += (Math.sin(orbit.yaw) * dx - Math.cos(orbit.yaw) * dy) * k
+   } else {
+    orbit.yaw -= dx * 0.006
+    orbit.pitch = clamp(orbit.pitch + dy * 0.006, 0.05, 1.55)
+   }
+  })
+  canvas.addEventListener("pointerup", function (e) {
+   if (drag && drag.moved < 5) pick(e)
+   drag = null
+  })
+  canvas.addEventListener(
+   "wheel",
+   function (e) {
+    e.preventDefault()
+    if (mode === "walk") {
+     var step = -Math.sign(e.deltaY) * 1.5
+     walk.pos.x -= Math.sin(walk.yaw) * step
+     walk.pos.z -= Math.cos(walk.yaw) * step
+    } else orbit.dist = clamp(orbit.dist * (e.deltaY > 0 ? 1.1 : 0.9), 3, 200)
+   },
+   { passive: false }
+  )
+  var gameKeys = ["KeyW", "KeyA", "KeyS", "KeyD", "KeyQ", "KeyE", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", "ShiftLeft", "ShiftRight"]
+  canvas.addEventListener("keydown", function (e) {
+   if (e.code === "Escape") return setMode("orbit")
+   if (e.code === "KeyF") return setMode(mode === "walk" ? "orbit" : "walk")
+   if (gameKeys.indexOf(e.code) === -1) return
+   e.preventDefault()
+   keys[e.code] = true
+  })
+  canvas.addEventListener("keyup", function (e) { keys[e.code] = false })
+  canvas.addEventListener("blur", function () { keys = {} })
+  var lastWidth = 0
+  var lastHeight = 0
+  var clock = performance.now()
+  function tick(now) {
+   var dt = Math.min((now - clock) / 1000, 0.1)
+   clock = now
+   var forward = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0)
+   var strafe = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0)
+   var turn = (keys.ArrowLeft || keys.KeyQ ? 1 : 0) - (keys.ArrowRight || keys.KeyE ? 1 : 0)
+   if (mode === "walk") {
+    var speed = 8 * dt
+    walk.yaw += turn * dt * 1.8
+    walk.pos.x += (-Math.sin(walk.yaw) * forward + Math.cos(walk.yaw) * strafe) * speed
+    walk.pos.z += (-Math.cos(walk.yaw) * forward - Math.sin(walk.yaw) * strafe) * speed
+    var rise = (keys.Space ? 1 : 0) - (keys.ShiftLeft || keys.ShiftRight ? 1 : 0)
+    walk.pos.y = clamp(walk.pos.y + rise * speed, 1, 80)
+   } else {
+    orbit.yaw -= (strafe + turn * -1) * dt * 1.5
+    orbit.dist = clamp(orbit.dist * (1 - forward * dt), 3, 200)
+   }
+   var w = canvas.clientWidth
+   var h = canvas.clientHeight
+   if (w !== lastWidth || h !== lastHeight) {
+    lastWidth = w
+    lastHeight = h
+    renderer.setSize(w, h, false)
+    camera.aspect = w / Math.max(h, 1)
+    camera.updateProjectionMatrix()
+   }
+   updateCamera()
+   if (visible) renderer.render(scene, camera)
+   requestAnimationFrame(tick)
+  }
+  var visible = true
+  if (window.IntersectionObserver) new IntersectionObserver(function (entries) { visible = entries[entries.length - 1].isIntersecting }).observe(root)
+  setMode("orbit")
+  canvas.blur()
+  root.floorcraft = { setMode: setMode, orbit: orbit, walk: walk, target: target }
+  requestAnimationFrame(tick)
+ },document.querySelector('#floorcraft86 .fc-3d'),{"room":{"name":"Shop","width":120,"depth":96,"height":96,"floor":"#a9a49b","walls":"#e7e0d4","doors":[],"windows":[],"outlets":[]},"blocks":[{"id":"bench","name":"bench","color":"#3a7bd5","width":48,"depth":24,"height":12,"cx":24,"cy":12,"elevation":0,"rotation":0,"shelves":0,"optional":false,"parent":"","inside":false,"card":"\u003cb>bench\u003c/b>\u003cbr>📐 4′ × 2′ × 1′\u003cbr>📍 at 0″, 0″\u003cbr>⚡ 50 W · 120 V · 0.4 A\u003cbr>💲 100"},{"id":"cardStation","name":"Card Station","color":"#9b59b6","width":36,"depth":24,"height":12,"cx":90,"cy":12,"elevation":0,"rotation":0,"shelves":0,"optional":true,"parent":"","inside":false,"card":"\u003cb>Card Station\u003c/b> (optional)\u003cbr>📐 3′ × 2′ × 1′\u003cbr>📍 at 6′, 0″\u003cbr>⚡ 200 W · 120 V · 1.7 A\u003cbr>💲 300"}]})</script><div class="fc-totals"><div class="fc-stat"><b>2</b> blocks</div><div class="fc-stat"><b>$400</b> total</div><div class="fc-stat"><b>250 W</b> if all 2 run at once</div><div class="fc-stat"><b>120 V</b> 2 tools · 2.1 A total · 1.7 A biggest</div><div class="fc-stat fc-optionalStat"><b>$100</b> without 1 optional · <b>$400</b> with optional</div><div class="fc-stat fc-optionalStat"><b>50 W</b> without optional · <b>250 W</b> with optional</div></div><svg class="fc-sketch" xmlns="http://www.w3.org/2000/svg" viewBox="-34 -34 188 164" font-family="ui-monospace, Menlo, Consolas, monospace"><defs><pattern id="floorcraft86Grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M 12 0 L 0 0 0 12" fill="none" stroke="#d9d2c3" stroke-width="0.5"/></pattern></defs><rect x="0" y="0" width="120" height="96" fill="#fbf8f1"/><rect x="0" y="0" width="120" height="96" fill="url(#floorcraft86Grid)"/><rect class="fc-walls" x="-2.25" y="-2.25" width="124.5" height="100.5" fill="none" stroke="#2b2620" stroke-width="4.5"/><g class="fc-block" data-id="bench"><title>bench — 4′ × 2′ × 1′ — $100</title><rect x="0" y="0" width="48" height="24" rx="1" fill="#3a7bd5" fill-opacity="0.78" stroke="#2b2620" stroke-width="0.9"/></g><g class="fc-block fc-optional" data-id="cardStation"><title>Card Station (optional) — 3′ × 2′ × 1′ — $300</title><rect x="72" y="0" width="36" height="24" rx="1" fill="#9b59b6" fill-opacity="0.78" stroke="#2b2620" stroke-width="0.9" stroke-dasharray="3 2" fill-opacity="0.3"/></g><g class="fc-labels"><text x="24" y="11.26" font-size="7" font-weight="700" text-anchor="middle" fill="#1d1a16" stroke="#fffdf8" stroke-width="1.54" paint-order="stroke">bench</text><text x="24" y="17.73" font-size="5.25" font-weight="400" text-anchor="middle" fill="#1d1a16" stroke="#fffdf8" stroke-width="1.16" paint-order="stroke">4′ × 2′</text><text x="90" y="11.49" font-size="4.8" font-weight="700" text-anchor="middle" fill="#1d1a16" stroke="#fffdf8" stroke-width="1.06" paint-order="stroke">Card Station</text><text x="90" y="15.93" font-size="3.6" font-weight="400" text-anchor="middle" fill="#1d1a16" stroke="#fffdf8" stroke-width="0.79" paint-order="stroke">3′ × 2′</text></g><line x1="0" y1="-16" x2="120" y2="-16" stroke="#6b6358" stroke-width="0.6"/><line x1="0" y1="-20" x2="0" y2="-12" stroke="#6b6358" stroke-width="0.6"/><line x1="120" y1="-20" x2="120" y2="-12" stroke="#6b6358" stroke-width="0.6"/><text x="60" y="-19" font-size="6" text-anchor="middle" fill="#3b352d">10′</text><line x1="-16" y1="0" x2="-16" y2="96" stroke="#6b6358" stroke-width="0.6"/><line x1="-20" y1="0" x2="-12" y2="0" stroke="#6b6358" stroke-width="0.6"/><line x1="-20" y1="96" x2="-12" y2="96" stroke="#6b6358" stroke-width="0.6"/><text x="-19" y="48" font-size="6" text-anchor="middle" fill="#3b352d" transform="rotate(-90 -19 48)">8′</text><text x="0" y="113" font-size="6.5" font-weight="700" fill="#1d1a16">Shop</text><text x="120" y="113" font-size="5" text-anchor="end" fill="#6b6358">1 block = 1 ft · ceiling 8′</text><text x="140" y="-14" font-size="7" font-weight="700" text-anchor="middle" fill="#1d1a16">N</text><line x1="140" y1="-12" x2="140" y2="2" stroke="#1d1a16" stroke-width="1"/><path d="M 137 -9 L 140 -13 L 143 -9" fill="none" stroke="#1d1a16" stroke-width="1"/></svg><table class="fc-bom"><thead><tr><th>Block</th><th>W × D × H</th><th>Where</th><th>Power</th><th class="fc-num">Price</th></tr></thead><tbody><tr><td><span class="fc-swatch" style="background:#3a7bd5"></span>bench</td><td>4′ × 2′ × 1′</td><td>at 0″, 0″</td><td>50 W · 120 V · 0.4 A</td><td class="fc-num">$100</td></tr><tr class="fc-optionalRow"><td><span class="fc-swatch" style="background:#9b59b6"></span>Card Station <span class="fc-optionalTag">optional</span></td><td>3′ × 2′ × 1′</td><td>at 6′, 0″</td><td>200 W · 120 V · 1.7 A</td><td class="fc-num">$300</td></tr></tbody></table><ul class="fc-warnings"><li>⚠️ bench has no x or y, so it starts at 0.</li><li>⚠️ Card Station has no x or y, so it starts at 0.</li></ul></div>
+</body>
+</html>
