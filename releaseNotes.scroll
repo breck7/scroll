@@ -22,6 +22,12 @@ ciBadges.scroll
 br
 thinColumns
 
+📦 180.8.0 12/14/2026
+🎉 New `timeseries` parser for multi series time series charts: one colored line per numeric column against a date column, with a clickable legend, a shared hover tooltip, a date aware x axis, and responsive sizing. Options include `x`, `y` (one or more columns), `title`, `subtitle`, `caption`, `yLabel`, `colors`, `curve`, `area`, `window` (moving average), `stack` and `facet` (small multiples). See tests/timeseries.scroll.
+🎉 `y` can now list several columns, for `timeseries`.
+🎉 New Floorcraft microlang (`microlangs/floorcraft.parsers`) for 3D floor plans as plain text, Minecraft style: a `room` with walls, doors, windows and outlets, and `block` lines for the things in it, with lengths in in, ft, cm, mm or m. `floorcraft` renders a navigable 3D view (orbit, or Walk with WASD), a 2D sketch, and price and power totals.
+📚 Data Science with Scroll blog post: new "Inline CSV Data" section showing `datatable` with a `data` block, and new "Time Series" section showing `timeseries`.
+
 📦 180.7.0 12/12/2026
 🎉 New `meme` parser for images: overlays top and bottom all-caps meme text. The line after `meme` is the top text; the nested line is the bottom text.
 
