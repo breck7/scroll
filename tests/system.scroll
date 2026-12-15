@@ -1,0 +1,119 @@
+buildHtml
+title The System Theme
+authors Breck Yunits
+ https://breck.lol Breck Yunits
+date 12/15/2026
+theme system
+assertHtmlIncludes system.css
+
+script
+ // Optional light/dark toggle. Runs before the page paints, so a saved choice never flashes.
+ const savedTheme = localStorage.getItem("theme")
+ if (savedTheme) document.documentElement.dataset.theme = savedTheme
+ function toggleTheme() {
+  const root = document.documentElement
+  const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches
+  const current = root.dataset.theme || (prefersDark ? "dark" : "light")
+  root.dataset.theme = current === "dark" ? "light" : "dark"
+  localStorage.setItem("theme", root.dataset.theme)
+ }
+assertHtmlIncludes localStorage.setItem("theme"
+
+container 720px
+printTitle
+printAuthors
+
+nav
+ a Home
+  href index.html
+ a Blog
+  href index.html
+ a About
+  href index.html
+
+This page uses the *system* theme. It follows your operating system's light or dark setting automatically, with no JavaScript required. Links look like this.^why Inline code looks like `theme system`.
+ https://scroll.surf Links look like this
+
+# Let readers choose
+Want a switch anyway? The button below flips between light and dark and remembers the choice in localStorage. Clearing it goes back to the OS setting.
+
+<button class="scrollButton" id="themeToggle" onclick="toggleTheme()">Toggle light / dark</button> <button class="scrollButton" id="themeReset" onclick="localStorage.removeItem('theme'); delete document.documentElement.dataset.theme">Use my OS setting</button>
+
+Copy this into any page that uses `theme system`. Put the script near the top so it runs before the page paints.
+code
+ script
+  const savedTheme = localStorage.getItem("theme")
+  if (savedTheme) document.documentElement.dataset.theme = savedTheme
+  function toggleTheme() {
+   const root = document.documentElement
+   const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches
+   const current = root.dataset.theme || (prefersDark ? "dark" : "light")
+   root.dataset.theme = current === "dark" ? "light" : "dark"
+   localStorage.setItem("theme", root.dataset.theme)
+  }
+ 
+ <button onclick="toggleTheme()">Toggle light / dark</button>
+
+# Headings and lists
+## A second level heading
+### And a third
+
+- Readable system fonts
+- A comfortable line height
+- Colors that pass WCAG AA in both modes
+
+1. Write plain text
+2. Pick a theme
+3. Publish
+
+> Simplicity is prerequisite for reliability.
+ - Edsger Dijkstra
+
+code
+ title Hello world
+ theme system
+ printTitle
+
+***
+
+# Data
+dashboard
+ 2 Color schemes
+ 0 Toggles needed
+ AA Contrast
+
+datatable
+ printTable
+ data
+  theme,mode,font
+  gazette,light,serif
+  prestige,light,serif
+  dark,dark,sans
+  system,auto,system-ui
+
+expander Why does this theme exist?
+Readers choose light or dark for their whole device. Respecting that choice is polite.
+
+chat
+ Does it follow my OS setting?
+ Yes, automatically.
+
+../evolutionOfScroll.png
+ caption Images get rounded corners and a subdued caption.
+
+# Forms
+nameParser
+ extends abstractIdParser
+ description Your name
+emailParser
+ extends abstractEmailMeasureParser
+ description you@example.com
+
+classicForm hello@example.com Say hello
+
+scrollButton Get started
+ link https://scroll.surf
+
+****
+
+^why Footnotes use the link color and stay readable in dark mode.

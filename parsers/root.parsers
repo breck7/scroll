@@ -396,7 +396,7 @@ scrollParser
   }
   get scrollVersion() {
     // Keep in sync with package.json; checked by the scrollVersion test.
-    return "181.0.0"
+    return "181.1.0"
   }
   // Use the first paragraph for the description
   // todo: add a particle method version of get that gets you the first particle. (actulaly make get return array?)

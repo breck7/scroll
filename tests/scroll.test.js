@@ -598,6 +598,19 @@ testParticles.timeseries = async areEqual => {
   areEqual(resolve(rows, { y: ["nope"] }).series.join(" "), "a b", "unknown y columns fall back to all numeric columns")
 }
 
+testParticles.systemTheme = async areEqual => {
+  const cli = new ScrollCli().silence()
+  const html = await cli.scrollToHtml("theme system\n# Hello")
+  areEqual(html.includes('href=".system.css"'), true, "theme system links its stylesheet")
+  areEqual(html.indexOf(".system.css") < html.indexOf(".scroll.css"), true, "the theme loads before the base stylesheet")
+  const css = fs.readFileSync(path.join(__dirname, "..", "external", ".system.css"), "utf8")
+  areEqual(css.includes("color-scheme: light dark"), true, "system follows the OS light or dark setting by default")
+  areEqual(css.includes("light-dark("), true, "each color is defined once for both modes")
+  areEqual(css.includes(':root[data-theme="dark"]') && css.includes(':root[data-theme="light"]'), true, "data-theme on html overrides the OS setting")
+  const demo = fs.readFileSync(path.join(__dirname, "system.scroll"), "utf8")
+  areEqual(demo.includes('localStorage.setItem("theme"') && demo.includes("toggleTheme()"), true, "the demo shows a toggle that saves the choice")
+}
+
 testParticles.microlangsImports = async areEqual => {
   // "microlangs/x" resolves next to the importing file first, then falls back to the microlangs folder of the Scroll that is running.
   const folder = fs.mkdtempSync(path.join(require("os").tmpdir(), "scrollMicrolangs"))

@@ -394,7 +394,7 @@ Yes. By default the first image and first paragraph of an article will be used f
  https://linkpreview.xyz/ LinkPreview
 
 ? Does Scroll support themes and templates?
-Yes! Scroll includes a simple API for changing the style of your site. This is an active area of development so please reach out if you'd like to customize the look of your Scroll.
+Yes! Scroll includes a simple API for changing the style of your site. Write `theme gazette`, `roboto`, `dark`, `tufte`, `prestige` or `system`. The `system` theme follows the reader's operating system and switches between light and dark automatically. This is an active area of development so please reach out if you'd like to customize the look of your Scroll.
 
 ? How can I build a scroll from a Twitter account?
 Hopefully someone will build a package or site that does this. For now, on your Twitter settings, download an archive of your data and convert the tweets JSON into scroll files. Or to experiment faster use this tool to grab some tweets as a TSV.
