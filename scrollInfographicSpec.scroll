@@ -99,7 +99,7 @@ Scroll is a **single-pass language** (since v177, April 2025). The whole file is
 - `moveToFooter` — pull an import to the bottom
 - Circular imports are detected and reported
 - Macros: `replace YEAR 2022`, plus `replaceJs SUM 1+1`
-- Themes are just CSS: `roboto · gazette · dark · tufte · prestige`
+- Themes are just CSS: `roboto · gazette · dark · tufte · prestige · system`
 - `buildTxt` / `buildHtml` / `buildCsv` / `buildTsv` / `buildJson` / `buildRss`
 - RSS via a `feed.scroll`; sitemap via `sitemap.scroll`; custom 404 via `404.scroll`
 - Open Graph auto-fills from the article's first image and first paragraph

@@ -779,7 +779,7 @@ tagWithOptionalFolderAtom
  description A group name optionally combined with a folder path. Only used when referencing tags, not in posts.
  extends stringAtom
 scrollThemeAtom
- enum roboto gazette dark tufte prestige
+ enum roboto gazette dark tufte prestige system
  paint constant
 abstractScrollParser
  atoms cueAtom
@@ -8330,7 +8330,7 @@ scrollParser
   }
   get scrollVersion() {
     // Keep in sync with package.json; checked by the scrollVersion test.
-    return "181.0.0"
+    return "181.1.0"
   }
   // Use the first paragraph for the description
   // todo: add a particle method version of get that gets you the first particle. (actulaly make get return array?)

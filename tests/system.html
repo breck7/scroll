@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<link rel="stylesheet" type="text/css" href=".system.css">
+<link rel="stylesheet" type="text/css" href=".scroll.css">
+<script>// Optional light/dark toggle. Runs before the page paints, so a saved choice never flashes.
+const savedTheme = localStorage.getItem("theme")
+if (savedTheme) document.documentElement.dataset.theme = savedTheme
+function toggleTheme() {
+ const root = document.documentElement
+ const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches
+ const current = root.dataset.theme || (prefersDark ? "dark" : "light")
+ root.dataset.theme = current === "dark" ? "light" : "dark"
+ localStorage.setItem("theme", root.dataset.theme)
+}</script>
+<div id="particle10" class="scrollContainerParser" style="width: 100%; box-sizing: border-box; max-width: 720px; margin: 0 auto;">
+<div class="scrollSection"><h1 id="particle11" class="printTitleParser"><a href="system.html">The System Theme</a></h1>
+<p id="particle2" class="printAuthorsParser">by <a href="https://breck.lol">Breck Yunits</a></p>
+</div>
+<nav id="particle14" ><a id="particle0" href="index.html" >Home</a>
+<a id="particle1" href="index.html" >Blog</a>
+<a id="particle2" href="index.html" >About</a></nav>
+<p id="particle16" class="scrollParagraph">This page uses the <strong>system</strong> theme. It follows your operating system's light or dark setting automatically, with no JavaScript required. <a href="https://scroll.surf">Links look like this</a>.<a href="#note1" class="scrollNoteLink" id="noteUsage1"><sup>[1]</sup></a> Inline code looks like <code class="scrollInlineCode">theme system</code>.</p>
+<div class="scrollSection"><h1 id="particle18" class="scrollParagraph">Let readers choose</h1>
+<p id="particle19" class="scrollParagraph">Want a switch anyway? The button below flips between light and dark and remembers the choice in localStorage. Clearing it goes back to the OS setting.</p>
+</div>
+<button class="scrollButton" id="themeToggle" onclick="toggleTheme()">Toggle light / dark</button> <button class="scrollButton" id="themeReset" onclick="localStorage.removeItem('theme'); delete document.documentElement.dataset.theme">Use my OS setting</button>
+<p id="particle23" class="scrollParagraph">Copy this into any page that uses <code class="scrollInlineCode">theme system</code>. Put the script near the top so it runs before the page paints.</p>
+<code class="scrollCodeBlock">script
+ const savedTheme = localStorage.getItem("theme")
+ if (savedTheme) document.documentElement.dataset.theme = savedTheme
+ function toggleTheme() {
+  const root = document.documentElement
+  const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches
+  const current = root.dataset.theme || (prefersDark ? "dark" : "light")
+  root.dataset.theme = current === "dark" ? "light" : "dark"
+  localStorage.setItem("theme", root.dataset.theme)
+ }
+
+&lt;button onclick="toggleTheme()">Toggle light / dark&lt;/button></code>
+<div class="scrollSection"><h1 id="particle26" class="scrollParagraph">Headings and lists</h1>
+<div class="scrollSection"><h2 id="particle27" class="scrollParagraph">A second level heading</h2>
+<div class="scrollSection"><h3 id="particle28" class="scrollParagraph">And a third</h3>
+</div>
+</div>
+</div>
+<ul ><li id="particle30" >Readable system fonts</li>
+<li id="particle31" >A comfortable line height</li>
+<li id="particle32" >Colors that pass WCAG AA in both modes</li></ul>
+<ol  start="1."><li id="particle34" >Write plain text</li>
+<li id="particle35" >Pick a theme</li>
+<li id="particle36" >Publish</li></ol>
+<blockquote id="particle38" class="scrollQuote">Simplicity is prerequisite for reliability.<ul ><li id="particle0" >Edsger Dijkstra</li></ul></blockquote>
+<code class="scrollCodeBlock">title Hello world
+theme system
+printTitle</code>
+<div class="abstractDinkusParser"><span>*</span></div>
+<div class="scrollSection"><h1 id="particle44" class="scrollParagraph">Data</h1>
+<table class="scrollDashboard"><tr><td>2<span>Color schemes</span></td>
+<td>0<span>Toggles needed</span></td>
+<td>AA<span>Contrast</span></td></tr>
+</table>
+</div>
+<table id="table103" class="scrollTable">
+ <thead><tr><th>theme</th>
+
+<th>mode</th>
+
+<th>font</th>
+</tr></thead>
+ <tbody><tr><td>gazette</td>
+<td>light</td>
+<td>serif</td>
+</tr>
+<tr><td>prestige</td>
+<td>light</td>
+<td>serif</td>
+</tr>
+<tr><td>dark</td>
+<td>dark</td>
+<td>sans</td>
+</tr>
+<tr><td>system</td>
+<td>auto</td>
+<td>system-ui</td>
+</tr></tbody>
+ </table>
+<details><summary id="particle49" >Why does this theme exist?</summary>
+<p id="particle50" class="scrollParagraph">Readers choose light or dark for their whole device. Respecting that choice is polite.</p>
+</details>
+<div style="text-align: left;" class="scrollChat scrollChatLeft"><span>Does it follow my OS setting?</span></div><div style="text-align: right;" class="scrollChat scrollChatRight"><span>Yes, automatically.</span></div>
+<figure class="scrollCaptionedFigure" style="width:628px; margin: auto;"><a href="../evolutionOfScroll.png" target="_blank"  ><img src="../evolutionOfScroll.png" width="628" height="784" loading="lazy"></a><figcaption><p id="particle0" class="scrollParagraph">Images get rounded corners and a subdued caption.</p></figcaption></figure>
+<div class="scrollSection"><h1 id="particle56" class="scrollParagraph">Forms</h1>
+</div>
+<script>
+sendFormViaEmail = form => {
+  const mailto = new URL("mailto:")
+  const params = []
+  const { value, title } = form.querySelector('button[type="submit"]')
+  params.push(`subject=${encodeURIComponent(value)}`)
+  params.push(`to=${encodeURIComponent(title)}`)
+  const oneTextarea = form.querySelector('textarea[title="oneTextarea"]')
+  const body = oneTextarea ? codeMirrorInstance.getValue() : Array.from(new FormData(form)).map(([name, value]) => `${name} ${value}`).join("\n")
+  params.push(`body=${encodeURIComponent(body)}`)
+  mailto.search = params.join("&")
+  window.open(mailto.href, '_blank')
+}
+</script><style> .scrollFormParser {
+    font-family: "Gill Sans", "Bitstream Vera Sans", sans-serif;
+  }
+.scrollFormParser input , .scrollFormParser textarea{
+padding: 10px;
+margin-bottom: 10px;
+width: 100%;
+box-sizing: border-box;
+} .scrollFormParser label {
+  display: block;
+  margin-bottom: 5px;
+}
+</style><form onsubmit='sendFormViaEmail(this); return false;' class="scrollFormParser"><div><label for="name" title="Required">Name*:</label><input placeholder="Your name" type="text" id="name" name="name" required></div>
+<div><label for="email" title="">Email:</label><input placeholder="you@example.com" type="email" id="email" name="email" ></div><button value="Say hello" title="hello@example.com" class="scrollButton" type="submit">Submit via email</button></form>
+<button id="particle62" onclick="window.location='https://scroll.surf'"class="scrollButton"><a href="https://scroll.surf">Get started</a></button>
+<div class="abstractDinkusParser"><span>⁂</span></div>
+<p id="note1" class="scrollParagraph"><a class="scrollFootNoteUsageLink" href="#noteUsage1">[1]</a> Footnotes use the link color and stay readable in dark mode.</p></div>
+</body>
+</html>

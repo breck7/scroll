@@ -1,0 +1,463 @@
+/* system: a modern theme that follows the reader's OS light or dark setting.
+   Every color is light-dark(light, dark), and the browser picks a side from color-scheme.
+   To let readers override the OS, set data-theme="light" or data-theme="dark" on <html>.
+   See tests/system.scroll for a toggle that saves the choice to localStorage. */
+:root {
+  color-scheme: light dark;
+
+  --scrollColorBackground: light-dark(#fcfcfb, #0f1115);
+  --scrollColorText: light-dark(#1f2328, #e6e8eb);
+  --scrollColorLink: light-dark(#0a5cc2, #78b6ff);
+  --scrollColorSubdued: light-dark(#59636e, #9aa4b1);
+
+  --systemHeading: light-dark(#111418, #f5f7fa);
+  --systemSurface: light-dark(#f2f4f6, #171a21);
+  --systemSurfaceStrong: light-dark(#e7eaee, #20242c);
+  --systemBorder: light-dark(#d6dbe1, #2d333b);
+  --systemBorderStrong: light-dark(#8c959f, #5b6470);
+  --systemAccent: light-dark(#0a5cc2, #2f6fd6);
+  --systemAccentHover: light-dark(#084b9e, #3d7de3);
+  --systemAccentSoft: light-dark(rgba(10, 92, 194, 0.12), rgba(120, 182, 255, 0.16));
+  --systemOnAccent: #ffffff;
+  --systemCodeText: light-dark(#24292f, #e6e8eb);
+  --systemShadowNear: light-dark(rgba(15, 23, 42, 0.06), rgba(0, 0, 0, 0.4));
+  --systemShadowFar: light-dark(rgba(15, 23, 42, 0.06), rgba(0, 0, 0, 0.3));
+  --systemShadow: 0 1px 2px var(--systemShadowNear), 0 4px 16px var(--systemShadowFar);
+
+  /* Typography */
+  --scrollFontPrimary: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --scrollFontUi: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --scrollFontMono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --scrollBaseFontSize: 17px;
+  --scrollLineHeight: 1.65;
+}
+
+/* A saved choice beats the OS setting. No attribute means follow the OS. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* .scroll.css builds these from RGB triplets, which light-dark() can't hold, so set them here.
+   html:root outranks the :root rule in .scroll.css, which loads after this file. */
+html:root {
+  --scrollColorPrimary: light-dark(rgba(10, 92, 194, 0.8), rgba(77, 148, 255, 0.8));
+  --scrollColorPrimaryHover: light-dark(rgba(10, 92, 194, 0.9), rgba(77, 148, 255, 0.9));
+  --scrollColorPrimaryActive: light-dark(rgb(10, 92, 194), rgb(77, 148, 255));
+  --scrollColorSurface: light-dark(rgba(208, 215, 222, 0.4), rgba(61, 68, 77, 0.4));
+  --scrollColorSurfaceAlt: light-dark(rgba(208, 215, 222, 0.6), rgba(61, 68, 77, 0.6));
+  --scrollColorBorder: light-dark(rgba(208, 215, 222, 0.8), rgba(61, 68, 77, 0.8));
+}
+
+/* Selectors start with html so they win over .scroll.css, which loads after this file. */
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  hyphens: manual;
+}
+
+html body {
+  line-height: var(--scrollLineHeight);
+}
+
+html ::selection {
+  background: var(--systemAccentSoft);
+}
+
+/* Headings */
+html h1,
+html h2,
+html h3,
+html h4 {
+  font-family: var(--scrollFontUi);
+  color: var(--systemHeading);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+html h1 {
+  font-size: 1.75rem;
+  margin: 2rem 0 0.75rem;
+}
+
+html h2 {
+  font-size: 1.35rem;
+  margin: 1.75rem 0 0.5rem;
+}
+
+html h3 {
+  font-size: 1.12rem;
+  margin: 1.5rem 0 0.4rem;
+}
+
+html h4 {
+  font-size: 1rem;
+  margin: 1.25rem 0 0.25rem;
+}
+
+html .scrollSection h1,
+html .scrollSection h2,
+html .scrollSection h3,
+html .scrollSection h4 {
+  text-align: left;
+}
+
+html h1.printTitleParser {
+  font-size: 2.35rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  text-align: center;
+  margin: 1.5rem auto 0.5rem;
+}
+
+html h1.printTitleParser a {
+  color: var(--systemHeading);
+  text-decoration: none;
+}
+
+html .printAuthorsParser,
+html .printDateParser,
+html .scrollDateline {
+  color: var(--scrollColorSubdued);
+  font-style: normal;
+  font-size: 0.9rem;
+}
+
+/* Paragraphs and lists */
+html p,
+html .scrollParagraph {
+  line-height: var(--scrollLineHeight);
+  margin: 0.25rem 0 0.9rem;
+  text-align: left;
+}
+
+html center .scrollParagraph {
+  text-align: center;
+}
+
+html li {
+  line-height: var(--scrollLineHeight);
+  margin-top: 0.25rem;
+}
+
+html ol,
+html ul {
+  padding-left: 1.4rem;
+  margin: 0.25rem 0 0.9rem;
+}
+
+/* Links */
+html a {
+  color: var(--scrollColorLink);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 0.15s ease, color 0.15s ease;
+}
+
+html a:hover {
+  text-decoration-color: currentColor;
+}
+
+html a:focus-visible,
+html button:focus-visible,
+html summary:focus-visible,
+html input:focus-visible,
+html textarea:focus-visible,
+html select:focus-visible {
+  outline: 2px solid var(--scrollColorLink);
+  outline-offset: 2px;
+}
+
+/* Code */
+html code,
+html pre,
+html kbd {
+  font-family: var(--scrollFontMono);
+}
+
+html .scrollCodeBlock {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--systemCodeText);
+  background: var(--systemSurface);
+  border: 1px solid var(--systemBorder);
+  border-left: 3px solid var(--systemAccent);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin: 0.9rem 0;
+}
+
+html .codeHeader {
+  background: var(--systemSurfaceStrong);
+  border-color: var(--systemBorder);
+  color: var(--scrollColorSubdued);
+  border-radius: 8px 8px 0 0;
+}
+
+html .scrollInlineCode,
+html :not(pre) > code:not(.scrollCodeBlock) {
+  font-size: 0.88em;
+  background: var(--systemSurfaceStrong);
+  border-radius: 5px;
+  padding: 0.1em 0.35em;
+}
+
+html kbd {
+  font-size: 0.85em;
+  border: 1px solid var(--systemBorder);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 0.05em 0.4em;
+  background: var(--systemSurface);
+}
+
+/* Quotes */
+html blockquote,
+html .scrollQuote {
+  color: var(--scrollColorText);
+  background: var(--systemSurface);
+  border-left: 3px solid var(--systemAccent);
+  border-radius: 0 8px 8px 0;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  font-style: normal;
+}
+
+/* Dinkus and rules */
+html .abstractDinkusParser {
+  color: var(--scrollColorSubdued);
+  letter-spacing: 0.4em;
+}
+
+html hr {
+  border: 0;
+  border-top: 1px solid var(--systemBorder);
+  margin: 1.5rem 0;
+}
+
+/* Footnotes and notes */
+html .scrollNoteLink,
+html .scrollFootNoteUsageLink {
+  opacity: 1;
+  color: var(--scrollColorLink);
+  font-size: 0.8em;
+}
+
+html .scrollHoverNote {
+  text-decoration: underline dotted 1px var(--systemBorderStrong);
+}
+
+/* Expander */
+html details {
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--systemBorder);
+  border-radius: 10px;
+  background: var(--systemSurface);
+}
+
+html summary {
+  font-weight: 600;
+  color: var(--systemHeading);
+}
+
+html details[open] summary {
+  margin-bottom: 0.4rem;
+}
+
+/* Tables */
+html .scrollTable {
+  font-size: 0.88rem;
+  border: 1px solid var(--systemBorder);
+  border-radius: 8px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+html .scrollTable td,
+html .scrollTable th {
+  padding: 0.45rem 0.6rem;
+}
+
+html .scrollTable th {
+  color: var(--systemHeading);
+  background: var(--systemSurface);
+  border-bottom: 1px solid var(--systemBorderStrong);
+  font-weight: 600;
+}
+
+html .scrollTable tr:nth-child(even) {
+  background: var(--systemSurface);
+}
+
+html .scrollTable.expandedTable {
+  background: var(--scrollColorBackground);
+}
+
+html .dt-container,
+html table.dataTable {
+  color: var(--scrollColorText);
+}
+
+html .dt-container .dt-search input,
+html .dt-container .dt-length select {
+  color: var(--scrollColorText);
+  background: var(--scrollColorBackground);
+  border: 1px solid var(--systemBorder);
+  border-radius: 6px;
+  padding: 0.25rem 0.5rem;
+}
+
+html .dt-container .dt-paging .dt-paging-button,
+html .dt-container .dt-info {
+  color: var(--scrollColorSubdued) !important;
+}
+
+/* Dashboard */
+html .scrollDashboard {
+  border-collapse: separate;
+  border-spacing: 0.5rem;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--systemHeading);
+}
+
+html .scrollDashboard td {
+  border: 1px solid var(--systemBorder);
+  border-radius: 12px;
+  background: var(--systemSurface);
+  padding: 0.9rem 0.5rem;
+  box-shadow: var(--systemShadow);
+}
+
+html .scrollDashboard span {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--scrollColorSubdued);
+  margin-top: 0.25rem;
+}
+
+/* Images and captions */
+html img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+html .scrollCaptionedFigure {
+  margin: 1.25rem 0;
+}
+
+html .scrollCaptionedFigure figcaption {
+  color: var(--scrollColorSubdued);
+  font-size: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+/* Buttons and forms */
+html .scrollButton,
+html button[type="submit"] {
+  background: var(--systemAccent);
+  color: var(--systemOnAccent);
+  border: 0;
+  border-radius: 8px;
+  padding: 0.6rem 1.15rem;
+  font: 600 0.95rem var(--scrollFontUi);
+  cursor: pointer;
+  box-shadow: var(--systemShadow);
+  transform: none;
+  transition: background 0.15s ease;
+}
+
+html .scrollButton:hover,
+html button[type="submit"]:hover {
+  background: var(--systemAccentHover);
+  transform: none;
+}
+
+html .scrollButton a {
+  color: var(--systemOnAccent);
+  text-shadow: none;
+}
+
+html input,
+html textarea,
+html select {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--scrollColorText);
+  background: var(--scrollColorBackground);
+  border: 1px solid var(--systemBorderStrong);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+}
+
+html input::placeholder,
+html textarea::placeholder {
+  color: var(--scrollColorSubdued);
+  opacity: 1;
+}
+
+html label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Chat */
+html .scrollChat span {
+  font-family: var(--scrollFontUi);
+}
+
+html .scrollChatLeft span {
+  background: var(--systemSurfaceStrong);
+  color: var(--scrollColorText);
+}
+
+html .scrollChatRight span {
+  background: var(--systemAccent);
+  color: var(--systemOnAccent);
+}
+
+/* Header, nav and footer */
+html nav a,
+html .abstractTextLinkParser a {
+  color: var(--scrollColorSubdued);
+}
+
+html nav a:hover,
+html .abstractTextLinkParser a:hover {
+  color: var(--scrollColorLink);
+}
+
+html footer {
+  color: var(--scrollColorSubdued);
+  border-top: 1px solid var(--systemBorder);
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+}
+
+html .subdued {
+  color: var(--scrollColorSubdued);
+}
+
+/* Nav and button spacing */
+html nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+  margin: 0.5rem 0 1.5rem;
+  font-family: var(--scrollFontUi);
+  font-size: 0.95rem;
+}
+
+html .scrollButton,
+html form button[type="submit"] {
+  margin: 0.5rem 0.5rem 0.5rem 0;
+}

@@ -1,5 +1,12 @@
 [
   {
+    "version": "181.1.0",
+    "releaseDate": "12/15/2026",
+    "bugFixes": 0,
+    "newFeatures": 3,
+    "breakingChanges": 1
+  },
+  {
     "version": "181.0.0",
     "releaseDate": "12/14/2026",
     "bugFixes": 0,
