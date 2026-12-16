@@ -2,7 +2,7 @@ parserId,uses
 blankLineParser,1241
 versionParser,711
 newFeatureParser,706
-catchAllParagraphParser,314
+catchAllParagraphParser,318
 bugFixParser,277
 breakingChangeParser,249
 lineOfCodeParser,226

@@ -107,8 +107,10 @@ class WebSocketServer extends EventEmitter {
         const body = http.STATUS_CODES[426];
 
         res.writeHead(426, {
+          Connection: 'Upgrade',
           'Content-Length': body.length,
-          'Content-Type': 'text/plain'
+          'Content-Type': 'text/plain',
+          Upgrade: 'websocket'
         });
         res.end(body);
       });
@@ -253,7 +255,9 @@ class WebSocketServer extends EventEmitter {
 
     if (req.method !== 'GET') {
       const message = 'Invalid HTTP method';
-      abortHandshakeOrEmitwsClientError(this, req, socket, 405, message);
+      abortHandshakeOrEmitwsClientError(this, req, socket, 405, message, {
+        Allow: 'GET'
+      });
       return;
     }
 

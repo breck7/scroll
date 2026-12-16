@@ -27,6 +27,10 @@ thinColumns
 🎉 tests/system.scroll demos the `system` theme on every common element, including a few line script and button that let readers toggle light and dark and save the choice to localStorage, ready to copy and paste.
 ⚠️ BREAKING: Floorcraft (`microlangs/floorcraft.parsers`) is now a `datatable` chart instead of `room` and `block` lines. Each row is a thing and each layout is a column whose value places it ("x y", "x y rotate 90", "on workbench", "in shelf level 2") or overrides a property for that layout ("6in 6in width 36in price 120"). The room is set on the chart with `room`, so one set of rows can feed several floor plans on one page (use `where <layout> notEmpty`).
 🎉 Floorcraft: an `optional` column marks things you might add. They are drawn dashed and tagged, and totals show price and power with and without them. The 3D view now starts when it scrolls into view.
+📚 How to make a page a Twitter/X player card with `twitterPlayerMetaTags` (added in 180.5.0): add `twitterPlayerMetaTags` to the page, plus `buildHtml`, a `title`, a `description`, `baseUrl https://yourdomain/` (so the player and image URLs are absolute) and `twitter @yourhandle`. Scroll writes the 8 player meta tags into `<head>`. `twitter:player` is the page URL (`baseUrl` + `permalink`, by default the file name + .html), and `twitter:image` is that same name with a .png extension, so put a preview image there (for example `index.png` next to `index.html`). Then build and deploy. Example:
+ baseUrl https://try.scroll.surf/
+ twitter @breckyunits
+ twitterPlayerMetaTags
 
 📦 181.0.0 12/14/2026
 🎉 Importing `microlangs/<file>` (for example `microlangs/contacts.parsers`) now falls back to the `microlangs` folder of the Scroll that is running when there is no such file next to the importing file, so any .scroll file can use a bundled microlang without knowing where Scroll is installed. A `microlangs/` folder beside the script still wins.
