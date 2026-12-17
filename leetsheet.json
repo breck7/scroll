@@ -712,6 +712,12 @@
     "example": "form\n input"
   },
   {
+    "id": "gitNew",
+    "description": "List the files in a folder with the git commit time each was first added, as a datatable. Renames keep the original added time. Columns: id, name, file, added, addedDate.",
+    "popularity": 214,
+    "example": "datatable\n printTable\n data\n  year,count\n  1900,10\n  2000,122\n  2020,23"
+  },
+  {
     "id": "h1",
     "description": "HTML tag.",
     "popularity": 0,

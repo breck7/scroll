@@ -3,13 +3,13 @@
 <head>
  <meta charset="utf-8">
  <title>Maps</title>
- <script>/* This HTML was generated from maps.scroll by 📜 Scroll v181.1.0. https://scroll.surf */</script>
+ <script>/* This HTML was generated from maps.scroll by 📜 Scroll v181.2.0. https://scroll.surf */</script>
  <style>@media print {.doNotPrint {display: none !important;}}</style>
  <link rel="canonical" href="https://scroll.surf/tests/maps.html?canonLinkTest=true">
  <meta name="viewport" content="width=device-width,initial-scale=1">
  <meta name="description" content="Kitchen sink test site.">
  
- <meta name="generator" content="Scroll v181.1.0">
+ <meta name="generator" content="Scroll v181.2.0">
  <meta property="og:title" content="Maps">
  <meta property="og:description" content="Kitchen sink test site.">
  <meta property="og:image" content="">
@@ -29,7 +29,7 @@
 <script src=".leaflet.js"></script>
 <script src=".scrollLibs.js"></script>
 
-<div id="map93" style="height: 500px;"></div>
+<div id="map94" style="height: 500px;"></div>
 <script>
  {
     if (!window.maps) window.maps = {}
@@ -37,13 +37,13 @@
       if (!navigator.geolocation) return
       navigator.geolocation.getCurrentPosition((position) => {
           const { latitude, longitude } = position.coords
-          window.maps.map93.setView([latitude, longitude])
+          window.maps.map94.setView([latitude, longitude])
           L.circleMarker([latitude, longitude], {
               fillOpacity: 0.8,
               radius: 20,
               weight: 4
           })
-          .addTo(window.maps.map93)
+          .addTo(window.maps.map94)
       }, () => {})
     }
   const lat = 37.8
@@ -55,8 +55,8 @@
   const hover = '<b>{title}</b><br>{description}'
   const template = {}
   const points = []
-  window.maps.map93 = L.map("map93").setView([lat, long], zoomLevel)
-  const map = window.maps.map93
+  window.maps.map94 = L.map("map94").setView([lat, long], zoomLevel)
+  const map = window.maps.map94
   const tileOptions = {
   "default": {
       baseLayer: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
@@ -84,7 +84,7 @@
 </div>
 <div class="scrollSection"><h1 id="particle22" class="scrollParagraph">Custom</h1>
 </div>
-<div id="map94" style="height: 500px;"></div>
+<div id="map95" style="height: 500px;"></div>
 <script>
  {
     if (!window.maps) window.maps = {}
@@ -92,13 +92,13 @@
       if (!navigator.geolocation) return
       navigator.geolocation.getCurrentPosition((position) => {
           const { latitude, longitude } = position.coords
-          window.maps.map94.setView([latitude, longitude])
+          window.maps.map95.setView([latitude, longitude])
           L.circleMarker([latitude, longitude], {
               fillOpacity: 0.8,
               radius: 20,
               weight: 4
           })
-          .addTo(window.maps.map94)
+          .addTo(window.maps.map95)
       }, () => {})
     }
   const lat = 37.0854
@@ -211,8 +211,8 @@
     "fillOpacity": null
   }
 ]
-  window.maps.map94 = L.map("map94").setView([lat, long], zoomLevel)
-  const map = window.maps.map94
+  window.maps.map95 = L.map("map95").setView([lat, long], zoomLevel)
+  const map = window.maps.map95
   const tileOptions = {
   "default": {
       baseLayer: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
@@ -237,7 +237,7 @@
   })
  }
 </script>
-<div id="map95" style="height: 500px;"></div>
+<div id="map96" style="height: 500px;"></div>
 <script>
  {
     if (!window.maps) window.maps = {}
@@ -245,13 +245,13 @@
       if (!navigator.geolocation) return
       navigator.geolocation.getCurrentPosition((position) => {
           const { latitude, longitude } = position.coords
-          window.maps.map95.setView([latitude, longitude])
+          window.maps.map96.setView([latitude, longitude])
           L.circleMarker([latitude, longitude], {
               fillOpacity: 0.8,
               radius: 20,
               weight: 4
           })
-          .addTo(window.maps.map95)
+          .addTo(window.maps.map96)
       }, () => {})
     }
   const lat = 37.0854
@@ -364,8 +364,8 @@
     "fillOpacity": null
   }
 ]
-  window.maps.map95 = L.map("map95").setView([lat, long], zoomLevel)
-  const map = window.maps.map95
+  window.maps.map96 = L.map("map96").setView([lat, long], zoomLevel)
+  const map = window.maps.map96
   const tileOptions = {
   "default": {
       baseLayer: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',

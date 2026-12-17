@@ -202,6 +202,13 @@ footer,,HTML tag.,0,"footer
 p Made with love",
 form,,HTML tag.,0,"form
 input",
+gitNew,,"List the files in a folder with the git commit time each was first added, as a datatable. Renames keep the original added time. Columns: id, name, file, added, addedDate.",214,"datatable
+printTable
+data
+ year,count
+ 1900,10
+ 2000,122
+ 2020,23",
 h1,,HTML tag.,0,"main
 h1 Title",
 h2,,HTML tag.,0,"main

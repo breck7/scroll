@@ -22,6 +22,9 @@ ciBadges.scroll
 br
 thinColumns
 
+📦 181.2.0 12/17/2026
+🎉 New `gitNew` parser: lists the files in a folder as a datatable with the git commit time each was first added (`added`, plus `addedDate`). Renames keep the original added time, and files not committed yet count as added now. Combine with `orderBy -added` and `limit` to show the newest files, for example the newest parsers: `gitNew ../parsers`. See tests/gitNew.scroll.
+
 📦 181.1.0 12/15/2026
 🎉 New `system` theme: system fonts, a calm palette and WCAG AA contrast. It follows the reader's operating system light or dark setting automatically. Every color is a CSS `light-dark()` pair, and `data-theme="light"` or `data-theme="dark"` on `<html>` overrides the OS. Write `theme system`.
 🎉 tests/system.scroll demos the `system` theme on every common element, including a few line script and button that let readers toggle light and dark and save the choice to localStorage, ready to copy and paste.

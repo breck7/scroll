@@ -40,6 +40,7 @@ https://scroll.surf/floorcraftTwoCharts.html
 https://scroll.surf/fonts.html
 https://scroll.surf/footer.html
 https://scroll.surf/gazette.html
+https://scroll.surf/gitNew.html
 https://scroll.surf/haml.html
 https://scroll.surf/heatrix.html
 https://scroll.surf/html.html

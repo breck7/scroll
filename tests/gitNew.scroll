@@ -1,0 +1,16 @@
+buildHtml
+title gitNew
+
+theme gazette
+container
+printTitle
+
+gitNew ../parsers
+ where file endsWith .parsers
+  orderBy -added
+   limit 0 10
+    assertRowCount 10
+    select file addedDate
+     printTable
+assertHtmlIncludes addedDate
+tableSearch

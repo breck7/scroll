@@ -117,6 +117,7 @@ fileNav - Titles and links in group(s).
 font - Quickly set font family.
 footer - HTML tag.
 form - HTML tag.
+gitNew - List the files in a folder with the git commit time each was first added, as a datatable. Renames keep the original added time. Columns: id, name, file, added, addedDate.
 h1 - HTML tag.
 h2 - HTML tag.
 h3 - HTML tag.
@@ -263,4 +264,4 @@ Links - Try Scroll · r/WorldWideScroll · Parsers LeetSheet · Particles LeetSh
 Parser usage rankings
 A rough _estimate_ of the parser usage in Scroll. Not all parsers have stats available yet.
 
-Built with Scroll v181.1.0
+Built with Scroll v181.2.0
